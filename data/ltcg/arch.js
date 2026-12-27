@@ -1,0 +1,11 @@
+// Archetypen (Paar aus dem Limitless-Namen, Reihenfolge egal), typische Liste je Archetyp, Bilanz
+const {lade,BY}=require('./daten.js'); const LT={Grass:0,Fire:1,Water:2,Lightning:3,Psychic:4,Fighting:5,Darkness:6,Metal:7};
+function key(l){ if(!l.q||!l.dn) return null; const N=[...new Set(l.q.filter(q=>!BY.get(q).u).map(q=>BY.get(q).n))].sort((a,b)=>b.length-a.length); let s=' '+l.dn.replace(/’/g,"'")+' '; const r=[]; for(const n of N){ const m=' '+n.replace(/’/g,"'")+' '; if(s.includes(m)){ r.push(n); s=s.replace(m,'  '); } } return r.sort().join(' + ')||l.dn; }
+const cnt=q=>{ const m=new Map(); for(const x of q) m.set(BY.get(x).n+'|'+(BY.get(x).u?'':x),(m.get(BY.get(x).n+'|'+(BY.get(x).u?'':x))||0)+1); return m; };
+const ov=(a,b)=>{ let s=0; for(const [k,v] of a) s+=Math.min(v,b.get(k)||0); return s; };
+function medoid(ls){ // Liste mit der größten Überschneidung zu den anderen, gute Bilanzen und neuere Listen zählen mehr
+ const X=ls.slice().sort((a,b)=>(b.w-b.l)-(a.w-a.l)).slice(0,160).map(l=>({l,c:cnt(l.q),g:((l.w+1)/(l.w+l.l+l.e+2))*(l.d>='2026-12-20'?1:0.6)})); let best=null; for(const x of X){ let s=0; for(const y of X) if(y!==x) s+=y.g*ov(x.c,y.c); s=s*(0.9+0.2*x.g); if(!best||s>best[0]) best=[s,x.l]; } return best[1]; }
+function energy(l){ const e=(l.en||[]).map(x=>LT[x]).filter(x=>x!==undefined); return e.length?e:null; }
+function bau(set,o){ o=o||{}; const D=lade(); const A=new Map(); D.L.forEach((l,i)=>{ l.i=i; l.k=key(l); if(set&&l.s!==set||!l.k) return; let a=A.get(l.k); if(!a) A.set(l.k,a={k:l.k,ls:[],w:0,l:0,e:0}); a.ls.push(l); a.w+=l.w; a.l+=l.l; a.e+=l.e; }); for(const a of A.values()){ a.n=a.ls.length; a.g=a.w+a.l+a.e; a.wr=(a.w+a.e/2)/a.g; } return {...D,A}; }
+module.exports={bau,key,medoid,energy,cnt,ov,BY};
+if(require.main===module){ const {A,L}=bau(process.argv[2]||'C2'); const rec=l=>l.d>='2026-12-24'?1:l.d>='2026-12-20'?0.7:0.2; let tot=0; for(const a of A.values()){ a.rw=a.ls.reduce((s,l)=>s+rec(l),0); tot+=a.rw; } const S=[...A.values()].sort((x,y)=>y.rw-x.rw); let cum=0; for(const a of S.slice(0,+process.argv[3]||40)){ cum+=a.rw/tot; const m=medoid(a.ls); console.log((100*a.rw/tot).toFixed(1).padStart(5)+'%',(100*cum).toFixed(0).padStart(3)+'%',String(a.n).padStart(4),(100*a.wr).toFixed(1),a.k,'| E',energy(m),m.w+'-'+m.l+'-'+m.e,m.d); } console.log(A.size,'Archetypen'); }

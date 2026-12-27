@@ -1,0 +1,9 @@
+// Startet für jedes vorgeschlagene Paar die Suche und prüft, ob sie anläuft (Teil von mehreren parallelen Läufen)
+const {chromium}=require('playwright'); const [part,of]=process.argv.slice(2).map(Number);
+(async()=>{ const b=await chromium.launch(); const c=await b.newContext({viewport:{width:390,height:844}}); const p=await c.newPage(); const er=[]; p.on('pageerror',e=>er.push('FEHLER '+e.message)); await p.addInitScript(()=>Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>2}));
+ await p.goto('http://localhost:8123/index.html#finden'); await p.waitForSelector('[data-act=go]'); await p.click('[data-act=fd][data-v="0"]');
+ const n=await p.evaluate(async()=>(await (await fetch('pairs.json')).json()).length); const P=await p.evaluate(async()=>(await (await fetch('pairs.json')).json()));
+ for(let i=part;i<n;i+=of){ const q=P[i]; await p.evaluate(m=>{ const e=document.createElement('button'); e.dataset.act='pair'; e.dataset.m=m; e.id='tst'; document.body.append(e); e.click(); e.remove(); },String(q.m));
+  let ok='?'; for(let k=0;k<130;k++){ await p.waitForTimeout(150); const s=await p.evaluate(()=>({b:document.querySelector('#fbox').innerText.replace(/\n+/g,' | ').slice(0,110),t:document.querySelector('#toast').className.includes('on')?document.querySelector('#toast').textContent:'',l:document.querySelectorAll('#fbox .tile').length})); if(s.t){ ok='TOAST '+s.t; break; } if(/[1-9][\d.]* von etwa/.test(s.b)){ ok='läuft: '+s.b; break; } }
+  console.log(i,ok); await p.evaluate(()=>document.querySelector('[data-act=stop]')?.click()); await p.waitForFunction(()=>!document.querySelector('[data-act=stop]'),null,{timeout:20000}).catch(()=>{}); await p.waitForTimeout(100); await p.evaluate(()=>document.querySelector('#toast').classList.remove('on')); }
+ if(er.length) console.log(er.join(' | ')); await b.close(); })().catch(e=>{ console.log('Abbruch',e.message.slice(0,300)); process.exit(1); });

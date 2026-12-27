@@ -1,0 +1,15 @@
+{
+  "name": "pocket-deckfinder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deckfinder für Pokémon-Sammelkartenspiel-Pocket mit Simulator und QR-Codes",
+  "scripts": {
+    "start": "python3 -m http.server 8123 --directory app",
+    "test": "bash tool/kurztest.sh",
+    "test:ui": "bash tool/alle_tests.sh"
+  },
+  "devDependencies": {
+    "jsqr": "1.4.0",
+    "playwright": "1.63.0"
+  }
+}

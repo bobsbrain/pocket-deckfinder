@@ -1,0 +1,8 @@
+// Team-Rocket-Karten: Deckbauer darf keine fehlende Vorstufe melden, wenn sie da ist, muss sie aber melden, wenn sie fehlt; Kartenfenster nennt die Vorstufe auf Deutsch
+const {chromium}=require('playwright');
+(async()=>{ const b=await chromium.launch(); const p=await (await b.newContext({viewport:{width:390,height:844}})).newPage(); const LISTE={"name": "Test", "q": [17440, 17460, 17460, 21710, 21720, 10740, 10000030, 10000030, 10000040, 10000040, 10000170, 10000320, 10000610, 10000990, 10001040, 10001060, 10001060, 10001140, 10001350, 10001740], "ez": [5]}; await p.addInitScript(d=>{ if(!sessionStorage.getItem('t')){ sessionStorage.setItem('t','1'); localStorage.setItem('pdf.draft',JSON.stringify(d)); } },LISTE); const er=[]; p.on('pageerror',e=>er.push('FEHLER '+e.message));
+ await p.goto('http://localhost:8123/index.html#bauen'); await p.waitForSelector('#bdeck h3');
+ const t=()=>p.evaluate(()=>document.querySelector('#bdeck').innerText); const a=await t(); if(/braucht/.test(a)) er.push('falscher Hinweis: '+a.match(/.*braucht.*/)[0]);
+ await p.click('[data-act=del][data-q="21710"]'); await p.waitForTimeout(150); const c=await t(); const h=c.match(/.*braucht.*/); if(!h||!/Mauzi/.test(h[0])) er.push('Hinweis fehlt oder ohne deutschen Namen: '+h); else console.log('ohne Mauzi: '+h[0]);
+ await p.evaluate(()=>document.querySelector('[data-act=card][data-q="21720"]').click()); await p.waitForTimeout(150); const d=await p.evaluate(()=>document.querySelector('#dlg').innerText.match(/Entwickelt sich aus.*/)?.[0]); console.log(d?.slice(0,90)); if(!/Mauzi/.test(d||'')) er.push('Kartenfenster ohne deutsche Vorstufe');
+ console.log(er.length?er.join(' | '):'in Ordnung'); await b.close(); process.exit(er.length?1:0); })();

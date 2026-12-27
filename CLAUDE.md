@@ -1,0 +1,48 @@
+# Hinweise für die Arbeit an diesem Projekt
+
+Antworten, Oberfläche und Texte sind auf Deutsch. Kartennamen immer mit dem deutschen Namen aus `app/cards.json` (Feld `d`). Ziel des Projekts: neue und bewährte Decks für Pokémon-Sammelkartenspiel-Pocket finden, ehrlich bewerten und als QR-Code ausgeben.
+
+## Regeln, auf die sich alles stützt
+
+20 Karten, höchstens 2 gleichen Namens, 3 Punkte zum Sieg (normales Pokémon 1, ex 2, Mega ex 3), Bank mit 3 Plätzen, Starthand 5 Karten mit mindestens einem Basis-Pokémon. Wer anfängt, bekommt im ersten Zug keine Energie. In den ersten beiden Zügen keine Entwicklung. Pro Zug ein Unterstützer, ein Stadion, ein Rückzug. Schwäche +20.
+
+## Nummern und Formate
+
+- Energie im Simulator (`ez`, `t`): 0 Pflanze, 1 Feuer, 2 Wasser, 3 Elektro, 4 Psycho, 5 Kampf, 6 Finsternis, 7 Metall. Im Deckcode steht jeweils eins mehr (1 bis 8). Nie Drache (10) schreiben, das Spiel stürzt damit im Kampf ab.
+- `app/cards.json`: eine Karte je Zeile. `q` Nummer, `n` englisch, `d` deutsch, `h` KP, `s` Entwicklungsstufe, `t` Typ (8 farblos, 9 Drache), `r` Rückzug, `f` entwickelt sich aus, `w` Schwäche, `a` Fähigkeit, `m` Attacken, `u` Trainerart, `x` Textnummer. Texte liegen in `app/texts.json` als [englisch, deutsch].
+- Turnierlisten in `data/ltcg/alle.json` (C1, C2) und `alle_alt.json` (B3 bis B4b): `L` = [Set, Deck, Spieler, 20 Karten, Datum, Teilnehmer, Platz, Siege, Niederlagen, Unentschieden, Energien, Turnier], `M` = [Liste A, Liste B, Ergebnis]. Deck und Karten können `null` sein.
+- `umf*.json` (Ergebnis von `sim/umfeld.js`): Schlüssel `Karten|Energie`, darin `by` = {Gegner: [Siege, Partien]} und `z` = Zählwerk (Start, Tempo).
+
+## Simulator
+
+- Standard-KI: Netz `data/v5d.json` mit `CFG='{"beam":14,"depth":10,"smp":2,"maxN":1000,"ds":4,"ef":7,"nch":1,"mz":3}'`. Zweite KI zur Gegenprobe: `LWF=v5b.json` mit `{"beam":8,"depth":10,"smp":2,"maxN":500,"ds":4,"ef":7,"nch":1,"mz":3}`. Endwerte immer aus beiden mitteln (`pool7.py`, `bewertung.py`).
+- Umgebungsvariablen von `umfeld.js`: `CFG`, `LWF`, `SEED`, `W` (Prozessorkerne).
+- Nach Änderungen an Regeln oder Karten: `npm test`. Neue Karteneffekte bekommen einen Test in `sim/effekt_neu_test.js`, geprüft gegen den deutschen Kartentext.
+- `sim/engine.js`, `trainers.js` und `play.js` verweisen auf die Dateien in `app/`. Es gibt nur diese eine Fassung.
+
+## Bewertung der Decks
+
+- `modell6.py` eicht den Simulator an 130.291 echten Partien (`eichung6.json`). `vorhersage6.py` rechnet Simulatorwerte in Siegquoten gegen das heutige Feld um.
+- Neue Decks: `bewertung.py` zieht einen Punkt ab (gemessen an 491 seltenen Turnierdecks, die nicht in der Eichung stecken) und schrumpft Ausreißer. Unsicherheit etwa ±1,6 Punkte.
+- Auswahlglück prüfen: Die Besten einer Suche immer mit neuem `SEED` nachspielen, bevor sie ins Tool kommen.
+- „Unangenehmstes Drittel“ (Beständigkeit) hängt von der Zahl der Partien ab. Nur Decks mit ähnlich vielen Partien vergleichen, neue Decks mit mindestens 180 je Gegner.
+- Der Simulator kann kleine Änderungen an bekannten Meta-Listen nicht bewerten (gemessene Steigung −0,08 ±0,30). Solche Aussagen nie machen.
+
+## Schon geprüft und verworfen
+
+Mehr gute Trainer als üblich helfen nicht. Kein Deck belohnt gutes Spiel messbar stärker als ein anderes. Decks mit vielen verschiedenen Pokémon werden nicht überschätzt. Neue Decks für Feuer, Pflanze und Metall kamen bisher nicht über 50 Prozent. In echten Turnieren schwach waren Omot mit Hoopa und Mega Zobiris, Suicune mit Rattikarl, Palkia mit Ho-Oh, Baojian mit Plinfa.
+
+## Daten im Tool erneuern
+
+1. Neue Turniere einlesen (siehe README), dann `bestand.py`, `feld.js`, `rang.py`, `szen7.py` und `startvorteil.py` in `data/ltcg`.
+2. Auswahl der neuen Decks steht in `data/ltcg/wahl7.json`, `endauswahl.py` schreibt daraus `neu2.json` und `tipp_modern.json`.
+3. Decktexte: `tool/texte2.js` (Meta), `texte_tipp.js` (Comebacks), `texte_neu.js` und `texte_vier.js` (neue Decks), Seite „Wissen“: `info2.js`.
+4. In `tool`: `node build_v2.js`, `node wirkung.js "$PWD/wirkung.json" 6`, noch einmal `node build_v2.js`, dann `python3 werte_check.py` und `npm run test:ui`.
+
+## Texte
+
+Kurze, vollständige Sätze ohne Fachjargon und ohne Übertreibung. Jeden Spieltipp gegen den Kartentext prüfen (`python3 data/karten.py q <Nummer>`) und nur Karten nennen, die in der Liste stehen (`tool/textpruef.py`). Unsicherheit und Grenzen offen nennen.
+
+## Veröffentlichte Fassung
+
+Das Tool läuft als privates Claude-Artifact „Pocket Deckfinder“: https://claude.ai/artifact/4b35wGXMMAYSWvPHYKCgFf (Kennung `1d0bfd38-bb01-4eb1-a970-17c565a48b06`). Hochgeladen werden genau die Dateien aus `app/`. Die Zeile `claude:search` in `index.html` muss bleiben. Freigegebene Fähigkeiten: Downloads und eine Datenbank `partien` für das Spieltagebuch, die nur der Besitzer lesen und schreiben darf.

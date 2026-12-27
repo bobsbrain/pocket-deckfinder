@@ -1,0 +1,5 @@
+# Auswertung und Vorhersage
+numpy>=2.0
+scipy>=1.14
+# nur für das Training der KI (sim/train4.py, sim/train5.py)
+jax>=0.7

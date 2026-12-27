@@ -1,0 +1,19 @@
+node_modules/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+# entpackte Rohdaten, Zwischenstände und Testbilder
+data/ltcg/st/
+data/ltcg/pa/
+data/ltcg/st_alt/
+data/ltcg/pa_alt/
+data/ltcg/_pool.json
+data/mats*.json
+data/t*/
+data/repos/
+tool/shots/
+tool/tlog/
+tool/bilder/
+py/
+py2/

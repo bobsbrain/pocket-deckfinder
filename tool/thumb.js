@@ -1,0 +1,2 @@
+/* Vorschaubild der Seite (1200x630), ohne eigene Angaben */
+const {chromium}=require('playwright'); (async()=>{ const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1200,height:630},deviceScaleFactor:1,colorScheme:'light'}); const p=await c.newPage(); await p.goto('http://localhost:8123/index.html#decks'); await p.waitForSelector('[data-act=pick]'); await p.waitForTimeout(700); await p.screenshot({path:'shots/thumb.png'}); await b.close(); console.log('fertig'); })();
