@@ -51,10 +51,11 @@ Mehr gute Trainer als üblich helfen nicht. Kein Deck belohnt gutes Spiel messba
 - `app/gegner.json` für die Seite `#gegner` baut `tool/gegner.js`, `build_v2.js` ruft es mit auf. Neue Trainerkarten, die den Gegner treffen oder einen K.o. verhindern, dort in `WIRKUNG` eintragen, geprüft gegen den Kartentext. `node gegner.js` nennt Trainerkarten ohne Eintrag. Die angezeigte Sicherheit ist Treffer durch (Listen + 1), das stimmt mit der echten Trefferquote überein.
 - Auswertung nach dem Selbstspielen: `auswerten` in `app/film.js`. Verluste werden mit drei Vierteln angezeigt, weil Nachspielen im Schnitt so viel ergab (`tool/auswtest.js`, dort werden die unbekannten Karten des Gegners jedes Mal neu verteilt).
 
-## Booster und Teilen
+## Booster, Teilen, Sammlung
 
 - `app/sets.json` nennt bei Sets mit mehreren Boostern als fünften Eintrag, welche Karte in welchem steckt. `python3 -I data/booster.py <cards.json von flibustier>` schreibt ihn; neue Boosternamen dort in `NAME` übersetzen. Die Deluxepacks (A4b, B4b) und SP1 gelten als zeitlich begrenzt und zählen in `app.js` (`KURZ`) nicht als Quelle.
 - „Teilen“ verschickt das QR-Bild und einen Link `#bauen/<Deckcode>/<Name>` auf die öffentliche Seite. Der Link öffnet das Deck im Deckbauer, der alte Entwurf bleibt über „Rückgängig“ erreichbar.
+- `S.hab` (gespeichert als `pdf.hab`) hält nur Karten fest, von denen weniger als zwei da sind; alles andere gilt als vorhanden. Seite `#sammlung`, Kartenfenster, Rangliste, Finder und Boosterübersicht benutzen dieselben Angaben.
 
 ## Neue Decks suchen
 

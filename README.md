@@ -12,6 +12,7 @@ Findet starke Decks für Pokémon-Sammelkartenspiel-Pocket und erzeugt auf Knopf
 - **Finden:** Sucht im Browser nach neuen Listen, zum Beispiel rund um ein bestimmtes Pokémon.
 - **Bauen:** Deck aus einem QR-Bild oder Code einlesen, testen, verbessern, fehlende Karten ersetzen und als Bild oder Link teilen.
 - **Selbst spielen:** Partien gegen die KI mit Tipp und Siegchance. Danach zeigt eine Auswertung, welche Züge am meisten gekostet haben.
+- **Sammlung:** Antippen, welche Karten fehlen, und sehen, welche Decks sofort baubar sind, welche fast fertig sind und welcher Booster sich lohnt.
 - **Karten:** Alle Karten mit deutschen Texten, den Decks, in denen sie stecken, und den Boostern, aus denen sie kommen.
 
 ## Loslegen
