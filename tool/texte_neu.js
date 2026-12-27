@@ -1,5 +1,5 @@
 /* Texte für neue Decks (Ergebnis der Suche) und Geheimtipps, dazu die Einleitungen. neu: Schlüssel = k in neu2.json, tipp: Auswahl aus texte_tipp.js */
-const T=require('./texte_tipp.js'); const WAHL=['Darkrai ex + Hoopa ex + Indeedee ex + Mega Absol ex','Bombirdier + Hydreigon + Mega Absol ex + Roaring Moon','Entei ex','Darkrai + Gourgeist + Igglybuff + Mega Altaria ex','Lugia ex + Milotic ex + Suicune ex','Chingling + Comfey + Gourgeist + Jirachi + Mega Altaria ex','Dedenne ex + Indeedee ex + Oricorio + Teal Mask Ogerpon ex','Castform Sunny Form + Heatmor + Mega Blaziken ex','Mega Manectric ex + Zeraora','Chien-Pao ex + Cramorant + Mega Sharpedo ex','Chingling + Mega Sableye ex + Umbreon','Pheromosa + Teal Mask Ogerpon ex + Vespiquen ex'].map(k=>'Kern: '+k);
+const T=require('./texte_tipp.js'); const WAHL=['Darkrai ex + Hoopa ex + Indeedee ex + Mega Absol ex','Bombirdier + Hydreigon + Mega Absol ex + Roaring Moon','Entei ex','Darkrai + Gourgeist + Igglybuff + Mega Altaria ex','Lugia ex + Milotic ex + Suicune ex','Chingling + Comfey + Gourgeist + Jirachi + Mega Altaria ex','Dedenne ex + Indeedee ex + Oricorio + Teal Mask Ogerpon ex','Castform Sunny Form + Heatmor + Mega Blaziken ex','Mega Manectric ex + Zeraora','Heliolisk + Mega Manectric ex','Chien-Pao ex + Cramorant + Mega Sharpedo ex','Chingling + Mega Sableye ex + Umbreon'].map(k=>'Kern: '+k);
 /* Spieltipps für die mit neuen Karten verbesserten Fassungen: ersetzt nur die Punkte, deren Karten nicht mehr in der Liste stecken */
 const TAUSCH={
 'Kern: Darkrai ex + Hoopa ex + Indeedee ex + Mega Absol ex':[['Das Feld des Anfangs','Evolith an Hoopa ex oder Mega Absol ex: Jeder Angriff des Gegners macht 20 weniger Schaden.']],
@@ -12,7 +12,7 @@ const NOV={'Kern: Lugia ex + Milotic ex + Suicune ex':'Ganz frisch: Seit Heiliga
 const neuer=k=>{ const t=NOV[k]?Object.assign({},T[k],{nov:NOV[k]}):T[k], x=TAUSCH[k]; if(!x) return t; return Object.assign({},t,{play:t.play.map(p=>{ const r=x.find(y=>p.startsWith(y[0])); return r?r[1]:p; })}); };
 module.exports={
 meta:'So oft gewinnt jedes Deck gegen die Mischung, die gerade in Turnieren gespielt wird, wenn beide Spieler gleich gut sind. Grundlage sind die echten Turnierpartien seit dem 16. Dezember und mehr als eine halbe Million Partien im Simulator.',
-neuText:'Gefunden unter 88.000 Kombinationen und danach in rund 8.000 Partien je Deck gegen das heutige Feld geprüft.',
+neuText:'Gefunden unter mehr als {NK} Kombinationen und danach in {P} Partien je Deck gegen das heutige Feld geprüft.' /* {NK} aus nk.json, {P} aus neu2.json, füllt build_v2.js */,
 neu:{
 'Hoopa ex + Mega Sableye ex + Indeedee ex':{id:'hoopa-mega-zobiris-servol',name:'Hoopa, Mega Zobiris und Servol',core:['Hoopa ex','Mega Sableye ex'],line:'Wer hier angreift, verletzt sich selbst',
 why:'Mega Zobiris ex macht 80 Schaden, und wer es danach angreift, bekommt selbst 40 ab. Servol ex heilt jeden Zug 20, Hoopa ex trifft vorn und auf der Bank zugleich. Alle vier Pokémon sind Basis-Pokémon, nichts muss sich entwickeln.',

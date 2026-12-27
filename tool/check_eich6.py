@@ -33,6 +33,7 @@ for o,(p,k),g in zip(out,ref,inp):
     else: mx=max(mx,d)
 # Comebacks: Deckbauer und Deckseite müssen dieselben Werte je Gegner liefern
 GEM=json.load(open('gem.json')); UP=json.load(open('gem7/umf_pool.json' if os.path.exists('gem7/umf_pool.json') else 'gem7/umf_plus.json')); KP={k['k']:k for k in json.load(open('gem7/kerne_plus.json'))}; ci=[]; cr=[]
+KP.update({k['k']:k for k in json.load(open('gross/kerne.json'))}); UP.update(json.load(open('gross/umf_pool.json'))) # früher sehr häufige Decks (über 420 Listen)
 for d in D:
     if d['group']!='tipp': continue
     o=next((o for o in GEM if o['q']==d['q']),None)

@@ -30,18 +30,28 @@ Antworten, Oberfläche und Texte sind auf Deutsch. Kartennamen immer mit dem deu
 - Auswahlglück prüfen: Die Besten einer Suche immer mit neuem `SEED` nachspielen, bevor sie ins Tool kommen.
 - Gruppen im Tool, `build_v2.js` zählt sie selbst aus: **nie** (Bereich „Neue Decks“, alle End-Pokémon zusammen in keiner Turnierliste seit Oktober 2025), **selten** (ebenda, in höchstens 100 Listen), **tipp** (Comeback, früher öfter gespielt, steht unter „Decks“). „Nie gespielt“ nie ohne diese Zählung behaupten. Gegenprobe: `haeufig.py` (nur seit B3).
 - „Unangenehmstes Drittel“ (Beständigkeit) hängt von der Zahl der Partien ab. Nur Decks mit ähnlich vielen Partien vergleichen, neue Decks mit mindestens 180 je Gegner.
-- Der Simulator kann kleine Änderungen an bekannten Meta-Listen nicht bewerten (gemessene Steigung −0,08 ±0,30). Solche Aussagen nie machen.
+- Der Simulator kann kleine Änderungen an bekannten Meta-Listen nicht bewerten (`innen.py`, zuletzt Steigung −0,29 ±0,30). Solche Aussagen nie machen. Bei aufgefrischten Comebacks zählt der Vorsprung der neuen Liste im Simulator deshalb nur halb (`SIMT` in `bewertung.py`).
+- Comebacks mit ihren bekannten Geschwistern vergleichen: `python3 geschwister.py`. Ein Deck, das in denselben Sets deutlich schwächer war als eine bekannte Fassung mit fast gleichen Pokémon, kommt nicht ins Tool. So fiel Mega Altaria mit Darkrai und Fluffeluff ohne Psiana heraus (2,7 ±1,6 Punkte schwächer als mit Psiana).
 
 ## Schon geprüft und verworfen
 
-Mehr gute Trainer als üblich helfen nicht. Kein Deck belohnt gutes Spiel messbar stärker als ein anderes. Decks mit vielen verschiedenen Pokémon werden nicht überschätzt. Neue Decks für Feuer, Pflanze und Metall kamen bisher nicht über 50 Prozent. In echten Turnieren schwach waren Omot mit Hoopa und Mega Zobiris, Suicune mit Rattikarl, Palkia mit Ho-Oh, Baojian mit Plinfa.
+Mehr gute Trainer als üblich helfen nicht. Kein Deck belohnt gutes Spiel messbar stärker als ein anderes. Decks mit vielen verschiedenen Pokémon werden nicht überschätzt. Neue Decks je Energie, Stand 27. Dezember 2026: Finsternis bis 55, Elektro bis 54, Psycho bis 54 (ohne Mega Altaria 51), Wasser bis 53, Kampf bis 51, Pflanze bis 49, Feuer und Metall nur um 45. Kapoera mit Mega Lucario verliert ohne Schlaf zu viele Duelle hoch. In echten Turnieren schwach waren Omot mit Hoopa und Mega Zobiris, Suicune mit Rattikarl, Palkia mit Ho-Oh, Baojian mit Plinfa.
 
 ## Daten im Tool erneuern
 
 1. In `data/ltcg`: `python3 hol_neu.py` (neue Turniere laden), `./erneuern.sh` (Eichung, Feld, Rangliste, Wochenprognose), `./bewerten.sh` (neue Decks und Comebacks). Kommt ein Deck neu ins Feld, meldet `feld.js` das: Dann müssen alle Listen erst gegen dieses Deck simuliert werden (`sim/umfeld.js`).
-2. Auswahl der neuen Decks steht in `data/ltcg/wahl7.json`, `endauswahl.py` schreibt daraus `neu2.json` und `tipp_modern.json`.
-3. Decktexte: `tool/texte2.js` (Meta), `texte_tipp.js` und `tipp_neu.js` (Comebacks und seltene Decks), `texte_neu.js` und `texte_vier.js` (neue Decks), Seite „Wissen“: `info2.js`. Zahlen nicht von Hand eintragen, sondern mit Platzhaltern, die `build_v2.js` füllt: `{S:Hoopa ex+Mega Absol ex}` (Turniersiege eines Paars), `{t.n}` und `{t.sp}` (Listen und Leute eines Comebacks). Gesamtzahlen und Anteile für „Wissen“ kommen aus `zahlen8.py`.
+2. Auswahl der neuen Decks steht in `data/ltcg/wahl7.json` (`Kern#Liste`), `endauswahl.py` schreibt daraus `neu2.json` und `tipp_modern.json`. Keine zwei Decks aufnehmen, die sich nur in einem Pokémon unterscheiden und gleich gespielt werden, sonst wird die Liste eintönig. Welche Comebacks erscheinen, steht in `WAHL` in `tool/texte_neu.js`.
+3. Decktexte: `tool/texte2.js` (Meta), `texte_tipp.js` und `tipp_neu.js` (Comebacks und seltene Decks), `texte_neu.js` und `texte_vier.js` (neue Decks), Seite „Wissen“: `info2.js`. Zahlen nicht von Hand eintragen, sondern mit Platzhaltern, die `build_v2.js` füllt: `{S:Hoopa ex+Mega Absol ex}` (Turniersiege eines Paars), `{t.n}` und `{t.sp}` (Listen und Leute eines Comebacks), `{NK}` und `{P}` (geprüfte Kombinationen, Partien je neues Deck). Welche Energien wie weit kamen, rechnet `build_v2.js` selbst aus (`typ` in `meta.json`). Gesamtzahlen und Anteile für „Wissen“ kommen aus `zahlen8.py`.
 4. In `tool`: `node build_v2.js`, `node wirkung.js "$PWD/wirkung.json" 6`, noch einmal `node build_v2.js`, dann `python3 werte_check.py` und `npm run test:ui`. Zum Schluss `node thumb.js` für das Vorschaubild (braucht `npm start`).
+
+## Neue Decks suchen
+
+1. `sim/sweep9.js` prüft Zweier, Dreier und Vierer aus den stärksten Pokémon-Linien je Energie (`TOPT` legt fest, wie viele je Energie weiterkommen, `MENGE=<Datei>` schreibt nur die Kombinationen auf). Ergebnisse: `data/sweep*.json`. Zahl der verschiedenen Kombinationen von Hand in `data/ltcg/nk.json`.
+2. `data/kerne9.py kerne` wählt die besten Kerne, `sim/opt4.js` stimmt je Kern vier Listen ab (`data/opt11.json`), `python3 kerne9.py finder` erneuert die Vorschläge im Finder.
+3. `sim/umfeld.js` lässt die besten Listen mit neuem `SEED` und beiden KIs gegen das Feld spielen, `bewertung.py` rechnet daraus die Vorhersage. Für das Tool zählt nur ein letzter Lauf, der nicht für die Auswahl benutzt wurde (zuletzt `kand12.json`, `best12.json`).
+4. `gross/` enthält Decks, die früher in über 420 Listen standen. `kernsim.py` überspringt solche, darum sind sie eigens geprüft.
+
+Der Finder bietet Trainerkarten eines Energietyps nur an, wenn das Deck ihn wirklich spielt (`trainerPool` in `app/finder.js`, Test `tool/pooltest.js`).
 
 ## Texte
 

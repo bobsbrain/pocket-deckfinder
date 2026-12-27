@@ -1,7 +1,8 @@
 """Endgültige Werte für neue Decks und modernisierte Comebacks aus allen Läufen zusammen, mit Abzug für Auswahlglück.
    python3 bewertung.py <kandidaten.json> <v5d1,v5d2,...> <v5b1,v5b2,...> <aus.json> [Mittel] [Streuung]
    Neue Decks: Wert = Mittel der Grundgesamtheit + k*(gemessen - Mittel), k = Streuung²/(Streuung²+Rauschen²) ; Mittel und Streuung aus allen feinabgestimmten neuen Listen (rauschen.py-Messung: 50,2 und 1,57)
-   Comebacks: ursprüngliche Liste = gem.json (echte Partien stecken schon drin); neue Fassung = Original + k*(Unterschied im Simulator + Unterschied im Listenwert)"""
+   Comebacks: ursprüngliche Liste = gem.json (echte Partien stecken schon drin); neue Fassung = Original + k*(Unterschied im Simulator * SIMT + Unterschied im Listenwert)
+   SIMT 0,5: Die neue Fassung wurde im Simulator feinabgestimmt und nutzt dabei auch dessen Schwächen. An echten Partien ließ sich ein Vorteil einzelner Listen desselben Decks bisher nicht bestätigen (innen.py), deshalb zählt der Gewinn nur halb."""
 import os; WURZEL=os.path.abspath(__file__).rsplit('/',3)[0]+'/'
 import json,sys,math,subprocess,os
 from collections import Counter
@@ -9,7 +10,7 @@ from vorhersage6 import Vorhersage6,sg,lg
 from vorhersage import serie
 from rauschen import Rauschen
 D=WURZEL+'data/ltcg/'; KF,FD,FB,OUT=sys.argv[1:5]; MU=float(sys.argv[5]) if len(sys.argv)>5 else 50.2; TAU=float(sys.argv[6]) if len(sys.argv)>6 else 1.57
-subprocess.run([sys.executable,'pool7.py','_pool.json',FD,FB],check=True,cwd=D); U=json.load(open(D+'_pool.json')); K=json.load(open(D+KF)); V=Vorhersage6(); R=Rauschen(V); C=V.C; key=lambda q,ez:','.join(map(str,sorted(q)))+'|'+','.join(map(str,sorted(ez))); TW=sum(f['w'] for f in V.F); de=lambda q:C[q].get('d') or C[q]['n']; REST=float(os.environ.get('REST','1.5'))
+subprocess.run([sys.executable,'pool7.py','_pool.json',FD,FB],check=True,cwd=D); U=json.load(open(D+'_pool.json')); K=json.load(open(D+KF)); V=Vorhersage6(); R=Rauschen(V); C=V.C; key=lambda q,ez:','.join(map(str,sorted(q)))+'|'+','.join(map(str,sorted(ez))); TW=sum(f['w'] for f in V.F); de=lambda q:C[q].get('d') or C[q]['n']; REST=float(os.environ.get('REST','1.5')); SIMT=float(os.environ.get('SIMT','0.5'))
 GEM={}
 for o in json.load(open(D+'gem.json')):
     if o['k'] not in GEM or o['m'][0]>GEM[o['k']]['m'][0]: GEM[o['k']]=o
@@ -29,7 +30,7 @@ for d in K:
     if d['k'].startswith('CB: '):
         G=GEM.get('Kern: '+d['k'][4:]); own=G['own']/25; P=[sg(lg(p)+own) for p in V.neu(r,d['q'])]; m0=100*V.mittel(P,0); rr=U.get(key(G['q'],G['ez'])); neu=key(G['q'],G['ez'])!=key(d['q'],d['ez'])
         if neu:
-            ref=100*V.mittel([sg(lg(p)+own) for p in V.neu(rr,G['q'])],0); lt=25*(V.listenteil(d['q'],d['ez'])-V.listenteil(G['q'],G['ez'])); s2=R.sd(r,d['q'],d['ez'],own)**2+R.sd(rr,G['q'],G['ez'],own)**2; k=1.5**2/(1.5**2+s2); m=100*G['m'][0]+k*(m0-ref+lt); info=f"Original {100*G['m'][0]:.1f}, Simulator {m0-ref:+.1f}, Listenwert {lt:+.1f}, k {k:.2f}"
+            ref=100*V.mittel([sg(lg(p)+own) for p in V.neu(rr,G['q'])],0); lt=25*(V.listenteil(d['q'],d['ez'])-V.listenteil(G['q'],G['ez'])); s2=R.sd(r,d['q'],d['ez'],own)**2+R.sd(rr,G['q'],G['ez'],own)**2; k=1.5**2/(1.5**2+s2); m=100*G['m'][0]+k*(SIMT*(m0-ref)+lt); info=f"Original {100*G['m'][0]:.1f}, Simulator {m0-ref:+.1f} (zählt x{SIMT}), Listenwert {lt:+.1f}, k {k:.2f}"
         else: m=m0; k=1; info='Original'
         sd=R.sd(r,d['q'],d['ez'],own); se=math.sqrt(max(REST,G['se'])**2+(sd*k)**2) if neu else G['se']
     else:

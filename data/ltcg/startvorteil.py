@@ -4,7 +4,7 @@ import os; WURZEL=os.path.abspath(__file__).rsplit('/',3)[0]+'/'
 import json,glob,os
 os.chdir(WURZEL+'data/ltcg'); F={f['k'] for f in json.load(open('feld_c2.json'))}; key=lambda q,ez:','.join(map(str,sorted(q)))+'|'+','.join(map(str,sorted(ez)))
 O={}; files=[]; seen=set()
-for f in sorted(glob.glob('*.json')+glob.glob('gem7/*.json')):
+for f in sorted(glob.glob('*.json')+glob.glob('gem7/*.json')+glob.glob('gross/*.json')+glob.glob('loh/*.json')):
     if os.path.getsize(f)<500 or not os.path.basename(f).startswith(('umf','_pool')): continue
     try: U=json.load(open(f))
     except Exception: continue

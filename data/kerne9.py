@@ -16,7 +16,7 @@ def f(mons,ez):
     N=[C[q]['n'] for q in mons]; return sum(wert(n,ez) for n in N)+E['stage'][max(C[q]['s'] for q in mons)]+sum(v for a,b,v in SYN if a in N and b not in N)
 def lade():
     S={}; nk=0
-    for name in ['sweep9.json','sweep8.json','sweep7.json']+[f'sweep7t_{t}.json' for t in range(8)]:
+    for name in ['sweep9.json','sweep9t.json','sweep8.json','sweep7.json']+[f'sweep7t_{t}.json' for t in range(8)]:
         if not os.path.exists(D+name): continue
         for p in json.load(open(D+name)):
             if not p.get('mons') or not p.get('q'): continue
