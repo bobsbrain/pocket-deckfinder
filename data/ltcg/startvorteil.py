@@ -22,4 +22,4 @@ R={k:[round(a/b,4),round(c/d,4),b+d] for k,(a,b,c,d) in O.items()}; json.dump(R,
 D=json.load(open(WURZEL+'app/decks.json')); fehlt=[d['id'] for d in D if key(d['q'],d['ez']) not in R]; print('ohne Wert:',fehlt)
 for d in D:
     r=R.get(key(d['q'],d['ez']))
-    if r: print(f"{d['id']:38s} Erster {100*r[0]:.1f} Zweiter {100*r[1]:.1f} aus {r[2]} | Unterschied {100*(r[0]-r[1]):+.1f} | bisher {d['z']['a']} {d['z']['b']}")
+    if r: print(f"{d['id']:38s} Erster {100*r[0]:.1f} Zweiter {100*r[1]:.1f} aus {r[2]} | Unterschied {100*(r[0]-r[1]):+.1f} | bisher {d['z'].get('a')} {d['z'].get('b')}")

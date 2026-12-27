@@ -4,7 +4,7 @@ import json,re
 C={c['q']:c for c in json.load(open(WURZEL+'app/cards.json'))}; D=json.load(open(WURZEL+'app/decks.json')); N=sorted({c['d'] for c in C.values() if c.get('d')},key=len,reverse=True)
 AL={'Pokéball':'Pokéball'}
 for d in D:
-    if d['group'] not in ('top','neu','tipp'): continue
+    if d['group'] not in ('top','nie','selten','tipp'): continue
     t=' '.join([d.get('why') or '',d.get('line') or '']+(d.get('play') or [])); own={C[q]['d'] for q in d['q']}; rest=t; miss=[]
     for n in N:
         if len(n)<4: continue

@@ -7,7 +7,7 @@ for f in $L/*.log; do [ -e "$f" ] && : > "$f"; done
 lauf(){ n=$1; shift; timeout 280 "$@" > $L/$n.log 2>&1; echo $? > $L/$n.code; }
 # Runde 1: kurze Tests ohne Simulation nebeneinander
 lauf uidecks node uidecks.js & lauf qrtest node qrtest.js & lauf qrtest2 node qrtest2.js & lauf textpruef python3 textpruef.py & lauf werte python3 werte_check.py & lauf habtest node habtest.js 4 & wait
-lauf uijump node uijump.js & lauf uikonst node uikonst.js & lauf uinz node uinz.js & lauf uiimport node uiimport.js & lauf uikonter node uikonter.js & lauf uirocket node uirocket.js & lauf uikarten node uikarten.js & lauf uilog node uilog.js & lauf uiturnier node uiturnier.js & lauf uikraft node uikraft.js & wait
+lauf uijump node uijump.js & lauf uikonst node uikonst.js & lauf uinz node uinz.js & lauf uiimport node uiimport.js & lauf uikonter node uikonter.js & lauf uirocket node uirocket.js & lauf uikarten node uikarten.js & lauf uilog node uilog.js & lauf uiturnier node uiturnier.js & lauf uikraft node uikraft.js & lauf uineu node uineu.js & wait
 # Runde 2: Tests mit Simulation
 lauf uibuild node uibuild.js & lauf uifind node uifind.js & lauf uihab node uihab.js & wait
 lauf uimix node uimix.js & wait
@@ -17,7 +17,7 @@ lauf uispiel node uispiel.js 2 & lauf uiserie node uiserie.js & lauf spielzufall
 # Runde 3: jeder Vorschlag im Finder läuft an
 for i in 0 1; do lauf uipairs$i node uipairs.js $i 2 & done; wait
 [ -n "$P" ] && kill -CONT $P 2>/dev/null
-for f in uidecks qrtest qrtest2 textpruef werte habtest uihab uimix uikarten uilog uiturnier uikraft uijump uikonst uinz uiimport uikonter uirocket uibuild uifind uiueblich check uifilm uifilm2 filmtest uispiel uiserie spielzufall spieltipp; do echo "== $f (Code $(cat $L/$f.code)): $(tail -n ${Z:-2} $L/$f.log | cut -c1-400 | tr '\n' ' ')"; done
+for f in uidecks qrtest qrtest2 textpruef werte habtest uihab uimix uikarten uilog uiturnier uikraft uineu uijump uikonst uinz uiimport uikonter uirocket uibuild uifind uiueblich check uifilm uifilm2 filmtest uispiel uiserie spielzufall spieltipp; do echo "== $f (Code $(cat $L/$f.code)): $(tail -n ${Z:-2} $L/$f.log | cut -c1-400 | tr '\n' ' ')"; done
 echo "== uipairs: $(cat $L/uipairs?.log | grep -c läuft) Kerne laufen an, auffällig: $(cat $L/uipairs?.log | grep -v läuft | cut -c1-160 | tr '\n' ';')"
 echo "== Texte: $(grep "^??" $L/textpruef.log | tr '\n' ';')"
 echo "TESTS FERTIG $(date -u +%T)"

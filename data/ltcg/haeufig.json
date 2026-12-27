@@ -29,6 +29,26 @@
   "c2": 0,
   "voll": 68565
  },
+ "hoopa-mega-zobiris-servol": {
+  "n": 4,
+  "g": 0,
+  "w": 12,
+  "l": 11,
+  "t": 0,
+  "sp": 3,
+  "c2": 0,
+  "voll": 68565
+ },
+ "hoopa-mega-absol-servol-donnersichel": {
+  "n": 0,
+  "g": 0,
+  "w": 0,
+  "l": 0,
+  "t": 0,
+  "sp": 0,
+  "c2": 0,
+  "voll": 68565
+ },
  "suicune-baojian-servol-mega-tohaido": {
   "n": 0,
   "g": 0,
@@ -56,6 +76,36 @@
   "l": 3,
   "t": 0,
   "sp": 1,
+  "c2": 0,
+  "voll": 68565
+ },
+ "hoopa-mega-absol-giratina": {
+  "n": 0,
+  "g": 0,
+  "w": 0,
+  "l": 0,
+  "t": 0,
+  "sp": 0,
+  "c2": 0,
+  "voll": 68565
+ },
+ "hoopa-mega-absol-zeraora": {
+  "n": 0,
+  "g": 0,
+  "w": 0,
+  "l": 0,
+  "t": 0,
+  "sp": 0,
+  "c2": 0,
+  "voll": 68565
+ },
+ "mega-altaria-servol-tauros": {
+  "n": 0,
+  "g": 0,
+  "w": 0,
+  "l": 0,
+  "t": 0,
+  "sp": 0,
   "c2": 0,
   "voll": 68565
  },
@@ -97,6 +147,16 @@
   "t": 4,
   "sp": 3,
   "c2": 0,
+  "voll": 68565
+ },
+ "mega-lohgock-furnifrass-formeo": {
+  "n": 1705,
+  "g": 485,
+  "w": 5038,
+  "l": 5005,
+  "t": 346,
+  "sp": 649,
+  "c2": 7,
   "voll": 68565
  },
  "milotic-suicune-lugia": {

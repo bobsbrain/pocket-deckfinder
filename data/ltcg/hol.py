@@ -18,5 +18,5 @@ for n,(k,a) in enumerate(Q):
             except Exception as e: print('kein JSON',out,e,flush=True)
         print('Antwort',code,out,'warte',flush=True); time.sleep(max(20,t+2) if code=='429' else 15)
     if n%20==0: print(n,'von',len(Q),per(a['date']),a['players'],rest,t,flush=True)
-    time.sleep(t+1 if rest<=1 else 1.0 if rest>25 else 6.2)
+    time.sleep(t+1 if rest<=1 else 6.2) # festes Tempo: der Zähler des Servers gilt je Adresse, und die kann wechseln
 print('fertig',flush=True)

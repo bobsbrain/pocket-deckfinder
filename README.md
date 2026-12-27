@@ -55,6 +55,18 @@ Python braucht die Pakete aus `requirements.txt`. Der Simulator nutzt mit der Um
 2. `tournaments.json` von der Limitless-Schnittstelle aktualisieren und `python3 hol.py` starten. Es hält die Grenze von 50 Abfragen in 5 Minuten selbst ein.
 3. `node daten.js` prüft die Daten. Danach bauen `bestand.py`, `feld.js`, `rang.py` und `szen7.py` Meta und Prognose neu.
 
+Für die Frage, ob eine Kombination schon einmal gespielt wurde, zählen auch die Turniere vor Set B3. `python3 hol_b1.py <Ordner>` lädt sie, `node zaehl_b1.js <Ordner>` schreibt daraus die Zählung `kerne_b1.json`.
+
+## Nie gespielt, selten gespielt, Comeback
+
+Das Tool zählt für jedes Deck, in wie vielen echten Turnierlisten seit Oktober 2025 seine Pokémon zusammen standen (`tool/build_v2.js`). Vorstufen zählen nicht mit.
+
+| Gruppe | Bedeutung | Bereich im Tool |
+| --- | --- | --- |
+| Noch nie gespielt | in keiner Liste, auch nicht zusammen mit weiteren Pokémon | Neue Decks |
+| Selten gespielt | in höchstens 100 Listen | Neue Decks |
+| Comeback | früher öfter gespielt, heute kaum noch | Decks |
+
 ## Wie die Siegquoten entstehen
 
 1. Der Simulator spielt jede Liste gegen die 30 häufigsten Turnierdecks. Eine KI sucht dabei jeden Zug nach der besten Folge von Aktionen, ein kleines neuronales Netz bewertet die Stellung.

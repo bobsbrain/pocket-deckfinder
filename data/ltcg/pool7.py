@@ -12,7 +12,7 @@ def addiere(fs):
                 else: o['by'][x]=[w,n]
             for x in a['z']: o['z'][x]=o['z'].get(x,0)+a['z'][x]
     return O
-A=addiere(sys.argv[2].split(',')); B=addiere(sys.argv[3].split(',')) if len(sys.argv)>3 else {}; n2=0
+A=addiere(sys.argv[2].split(',')); B=addiere(sys.argv[3].split(',')) if len(sys.argv)>3 and sys.argv[3] else {}; n2=0
 for k,a in A.items():
     b=B.get(k)
     if not b: continue
