@@ -15,13 +15,21 @@ for g in G[:60]:
     ns={r['by'][k][1] for k in fk}
     if len(ns)>1: continue
     p=dict(zip([f['k'] for f in V.F],V.neu(r,g['q'],ez=g['ez']))); inp.append(dict(q=g['q'],ez=g['ez'],by=[r['by'][k][0]/r['by'][k][1] for k in fk],n=ns.pop())); ref.append(([p[k] for k in fk],g.get('k')))
+NM={}
+for c in V.C.values(): NM.setdefault(c['n'],c)
+def ende(n): # Namen ohne alle Vorstufen, wie kernVon in app.js
+    pre=set()
+    for x in n:
+        f=NM[x].get('f')
+        while f and f not in pre: pre.add(f); f=(NM.get(f) or {}).get('f')
+    return set(n)-pre
 o=subprocess.run(['node','-e',js],input=json.dumps(inp),capture_output=True,text=True)
 if o.returncode: sys.exit(o.stderr[:1500])
 out=json.loads(o.stdout); mx=0; own=0; mk=0
 for o,(p,k),g in zip(out,ref,inp):
     d=max(abs(a-b) for a,b in zip(o,p)); n={V.C[x]['n'] for x in g['q'] if x<1e7}
     if k and META['ex'].get('|'.join(sorted(k.replace('Kern: ','').split(' + ')))): own+=1; continue # Comeback mit eigener Stärke: wird unten gegen gem.json geprüft
-    if any(all(y in n for y in z[0].split('|')) for z in META['own']): own+=1; mk=max(mk,d) # bekannte Kerne haben in app.js die eigene Stärke des Archetyps
+    if any(all(y in n for y in z[0].split('|')) and ende(n)<=set(z[0].split('|'))|set(z[7]) for z in META['own']) and '|'.join(sorted(ende(n))) not in META['ex']: own+=1; mk=max(mk,d) # bekannte Decks ohne ungewöhnliche Zusätze haben in app.js die eigene Stärke des Archetyps
     else: mx=max(mx,d)
 # Comebacks: Deckbauer und Deckseite müssen dieselben Werte je Gegner liefern
 GEM=json.load(open('gem.json')); UP=json.load(open('gem7/umf_pool.json' if os.path.exists('gem7/umf_pool.json') else 'gem7/umf_plus.json')); KP={k['k']:k for k in json.load(open('gem7/kerne_plus.json'))}; ci=[]; cr=[]
