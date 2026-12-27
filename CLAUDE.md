@@ -42,13 +42,25 @@ Mehr gute Trainer als üblich helfen nicht. Kein Deck belohnt gutes Spiel messba
 1. In `data/ltcg`: `python3 hol_neu.py` (neue Turniere laden), `./erneuern.sh` (Eichung, Feld, Rangliste, Wochenprognose), `./bewerten.sh` (neue Decks und Comebacks). Kommt ein Deck neu ins Feld, meldet `feld.js` das: Dann müssen alle Listen erst gegen dieses Deck simuliert werden (`sim/umfeld.js`).
 2. Auswahl der neuen Decks steht in `data/ltcg/wahl7.json` (`Kern#Liste`), `endauswahl.py` schreibt daraus `neu2.json` und `tipp_modern.json`. Keine zwei Decks aufnehmen, die sich nur in einem Pokémon unterscheiden und gleich gespielt werden, sonst wird die Liste eintönig. Welche Comebacks erscheinen, steht in `WAHL` in `tool/texte_neu.js`.
 3. Decktexte: `tool/texte2.js` (Meta), `texte_tipp.js` und `tipp_neu.js` (Comebacks und seltene Decks), `texte_neu.js` und `texte_vier.js` (neue Decks), Seite „Wissen“: `info2.js`. Zahlen nicht von Hand eintragen, sondern mit Platzhaltern, die `build_v2.js` füllt: `{S:Hoopa ex+Mega Absol ex}` (Turniersiege eines Paars), `{t.n}` und `{t.sp}` (Listen und Leute eines Comebacks), `{NK}` und `{P}` (geprüfte Kombinationen, Partien je neues Deck). Welche Energien wie weit kamen, rechnet `build_v2.js` selbst aus (`typ` in `meta.json`). Gesamtzahlen und Anteile für „Wissen“ kommen aus `zahlen8.py`.
-4. In `tool`: `node build_v2.js`, `node wirkung.js "$PWD/wirkung.json" 6`, noch einmal `node build_v2.js`, dann `python3 werte_check.py` und `npm run test:ui`. Zum Schluss `node thumb.js` für das Vorschaubild (braucht `npm start`).
+4. In `tool`: `node build_v2.js`, `node ../sim/start.js "$PWD/start.json" 4000` (Startvergleich, rechnet nur neue oder geänderte Listen, etwa 40 Sekunden je Deck), `node wirkung.js "$PWD/wirkung.json" 6`, noch einmal `node build_v2.js`, dann `python3 werte_check.py`, `python3 textpruef.py` und `npm run test:ui`. Meldet der Bau „kein Startvergleich“ oder „keine Wirkung“, fehlt einer der beiden Läufe. Zum Schluss `node thumb.js` für das Vorschaubild (braucht `npm start`).
+
+## Startvergleich, Gegnererkennung, Auswertung
+
+- `sim/start.js` spielt dieselbe Starthand mit jedem möglichen Basis-Pokémon als aktivem Pokémon durch. `build_v2.js` macht daraus `sa` in `decks.json` (Tabelle „Womit anfangen?“, Tipp beim Selbstspielen). `textpruef.py` meldet Spieltipps, die ein deutlich schlechteres Startpokémon empfehlen.
+- `en` in `decks.json` (Wohin mit den ersten drei Energien) zählt `wirkung.js` mit.
+- `app/gegner.json` für die Seite `#gegner` baut `tool/gegner.js`, `build_v2.js` ruft es mit auf. Neue Trainerkarten, die den Gegner treffen oder einen K.o. verhindern, dort in `WIRKUNG` eintragen, geprüft gegen den Kartentext. `node gegner.js` nennt Trainerkarten ohne Eintrag. Die angezeigte Sicherheit ist Treffer durch (Listen + 1), das stimmt mit der echten Trefferquote überein.
+- Auswertung nach dem Selbstspielen: `auswerten` in `app/film.js`. Verluste werden mit drei Vierteln angezeigt, weil Nachspielen im Schnitt so viel ergab (`tool/auswtest.js`, dort werden die unbekannten Karten des Gegners jedes Mal neu verteilt).
+
+## Booster und Teilen
+
+- `app/sets.json` nennt bei Sets mit mehreren Boostern als fünften Eintrag, welche Karte in welchem steckt. `python3 -I data/booster.py <cards.json von flibustier>` schreibt ihn; neue Boosternamen dort in `NAME` übersetzen. Die Deluxepacks (A4b, B4b) und SP1 gelten als zeitlich begrenzt und zählen in `app.js` (`KURZ`) nicht als Quelle.
+- „Teilen“ verschickt das QR-Bild und einen Link `#bauen/<Deckcode>/<Name>` auf die öffentliche Seite. Der Link öffnet das Deck im Deckbauer, der alte Entwurf bleibt über „Rückgängig“ erreichbar.
 
 ## Neue Decks suchen
 
 1. `sim/sweep9.js` prüft Zweier, Dreier und Vierer aus den stärksten Pokémon-Linien je Energie (`TOPT` legt fest, wie viele je Energie weiterkommen, `MENGE=<Datei>` schreibt nur die Kombinationen auf). Ergebnisse: `data/sweep*.json`. Zahl der verschiedenen Kombinationen von Hand in `data/ltcg/nk.json`.
 2. `data/kerne9.py kerne` wählt die besten Kerne, `sim/opt4.js` stimmt je Kern vier Listen ab (`data/opt11.json`), `python3 kerne9.py finder` erneuert die Vorschläge im Finder.
-3. `sim/umfeld.js` lässt die besten Listen mit neuem `SEED` und beiden KIs gegen das Feld spielen, `bewertung.py` rechnet daraus die Vorhersage. Für das Tool zählt nur ein letzter Lauf, der nicht für die Auswahl benutzt wurde (zuletzt `kand12.json`, `best12.json`).
+3. `sim/umfeld.js` lässt die besten Listen mit neuem `SEED` und beiden KIs gegen das Feld spielen, `bewertung.py` rechnet daraus die Vorhersage. Für das Tool zählt nur ein letzter Lauf, der nicht für die Auswahl benutzt wurde (zuletzt `kand12.json`, `best12.json`, für die beiden Hoopa-Decks mit Darkrai ex `kand14.json`, `best14.json`).
 4. `gross/` enthält Decks, die früher in über 420 Listen standen. `kernsim.py` überspringt solche, darum sind sie eigens geprüft.
 
 Der Finder bietet Trainerkarten eines Energietyps nur an, wenn das Deck ihn wirklich spielt (`trainerPool` in `app/finder.js`, Test `tool/pooltest.js`).

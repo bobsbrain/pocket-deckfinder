@@ -37,7 +37,7 @@ E.film=(d0,d1,first,cfg)=>{ const id=nummern(), R=schreiber(id); let start=null;
   R.ende(s); E.mitschnitt(null,null); return {erster:first,sieger:s.win,start,z:R.fertig()}; };
 
 /* Selbst spielen. Braucht ein Effekt eine Entscheidung von dir (Nachrücker, neues aktives Pokémon), bricht der Schritt ab, stellt den alten Stand samt Zufallsfolge wieder her und fragt nach. Mit der Antwort läuft derselbe Schritt noch einmal. */
-E.spiel=(d0,d1,first,cfg,seed)=>{ const G={...cfg,lw:E.LW}, id=nummern(); let s=null, opt=[], phase='start', letzte=null; class Frage{ constructor(o){ Object.assign(this,o); } }
+E.spiel=(d0,d1,first,cfg,seed)=>{ const G={...cfg,lw:E.LW}, id=nummern(); let s=null, opt=[], phase='start', letzte=null, wert=null; const FALL=[], FALLAB=cfg.fall||.08; /* Aktionen, nach denen die Siegchance um mindestens FALLAB fiel */ class Frage{ constructor(o){ Object.assign(this,o); } }
   let ANT=[]; const frage=(L,o)=>{ if(ANT.length){ const x=ANT.shift(); if(L.includes(x)) return x; } throw new Frage(o); };
   const ki=R=>{ while(!s.over&&s.cur===1){ R.zug(s,1); E.playTurn(s,1,G); } R.ende(s); };
   function schritt(fn,ant){ const vor=s&&id.kopie(s), sd=E.getSeed(), R=schreiber(id), h0=s?s.p[0].hand.slice():[]; ANT=(ant||[]).slice();
@@ -45,8 +45,9 @@ E.spiel=(d0,d1,first,cfg,seed)=>{ const G={...cfg,lw:E.LW}, id=nummern(); let s=
     catch(e){ if(!(e instanceof Frage)) throw e; s=vor; E.setSeed(sd); return {frage:{art:e.art,L:e.L,b:e.b,roh:e.roh},z:R.fertig()}; }
     finally{ E.mitschnitt(null,null); E.waehler(null,null); E.startHook=null; }
     const z=R.fertig(); return Object.assign(lage(),{z,neu:z.length&&z[z.length-1].p===1&&phase==='zug'?weg(s.p[0].hand,letzte||[]).filter(c=>c>=0).map(Q):[]}); }
+  const wk=v=>v>50000?1:v<-50000?0:1/(1+Math.exp(-v/100));
   /* v: Siegchance bei bestem weiterem Spiel, laut Zugsuche */
-  const lage=()=>{ opt=s.over?[]:moeglich(); let v; if(!s.over&&phase==='zug'){ const sd=E.getSeed(); v=E.plan(clone(s),0,G).v; v=v>50000?1:v<-50000?0:1/(1+Math.exp(-v/100)); E.setSeed(sd); } return {b:bild(s,id),v,t:s.turn,ec:s.p[0].ec,over:s.over,win:s.win,phase,opt:opt.map(o=>o[1])}; };
+  const lage=()=>{ opt=s.over?[]:moeglich(); let v; if(!s.over&&phase==='zug'){ const sd=E.getSeed(); v=E.plan(clone(s),0,G).v; v=wk(v); E.setSeed(sd); } wert=v; return {b:bild(s,id),v,t:s.turn,ec:s.p[0].ec,over:s.over,win:s.win,phase,opt:opt.map(o=>o[1])}; };
   /* Auf welcher Seite liegt das Ziel t dieser Aktion? Auf einer Kopie ausprobieren und nachsehen, welcher Platz sich ändert */
   const seite=(a,t)=>{ const x=clone(s), sd=E.getSeed(), k=p=>{ const m=x.p[p].m[t]; return [m,m?[m.c,m.d,m.e,m.t,m.t2,m.st].join():'']; }, v=[k(0),k(1)]; x.sim=1; try{ E.apply(x,0,a); }catch{ } E.setSeed(sd); const w=[0,1].map(p=>{ const n=k(p); return n[0]!==v[p][0]||n[1]!==v[p][1]; }); return w[1]&&!w[0]?1:0; };
   const ziel=(a,t,f)=>{ if(!f) return {}; const q=String(f); if(q.includes('energies(')) return {z:[0,t/10|0],y:t%10}; if(t===9) return {z:[2,0]}; return {z:[seite(a,t),t]}; };
@@ -59,20 +60,30 @@ E.spiel=(d0,d1,first,cfg,seed)=>{ const G={...cfg,lw:E.LW}, id=nummern(); let s=
     for(let i=0;i<4;i++) if(pl.m[i]&&CARDS[pl.m[i].c].fossil&&(i||E.benchCount(pl))) r.push([[A.DISC,i],{a:'raus',q:c(i),v:i}]);
     const L=pl.m[0]?E.attackList(s,0,pl.m[0]):[]; for(const a of E.attacks(s,0)) r.push([a,{a:'atk',q:c(0),n:L[a[1]].name,k:a[1],...(a[2]>=0?{z:[1,a[2]]}:{})}]);
     r.push([[A.END],{a:'end'}]); return r; }
+  /* Vorschlag der KI für diese Lage: Aktionen bis zur ersten, die verdeckte Karten aufdeckt (danach sieht alles anders aus) */
+  function vorschlag(s){ const x=clone(s), sd=E.getSeed(), L=[]; let stop=false, roh=null, lb=-1; class Halt{}
+      /* Basis-Pokémon legt die KI ohne eigene Aktion auf die Bank: am neuen Pokémon erkennen und als Schritt nennen */ const kenn=new Set(x.p[0].m), bank=y=>{ for(const m of y.p[0].m) if(m&&!kenn.has(m)){ kenn.add(m); if(m.c!==lb){ L.push({a:'bank',q:Q(m.c)}); roh=roh||[A.BENCH,m.c,0]; } } lb=-1; };
+      E.mitschnitt(x,(y,p,a)=>{ if(stop) throw new Halt(); bank(y); if(!a) throw new Halt(); if(a[0]===A.END) return; if(a[0]===A.BENCH) lb=a[1]; const o=akt(y,p,a); if(o){ roh=roh||a.slice(); L.push(o); } if(E.verdeckt(y,a)) stop=true; });
+      let v=null; try{ v=E.plan(clone(s),0,G).v; E.playTurn(x,0,G); }catch(e){ if(!(e instanceof Halt)) throw e; } finally{ E.mitschnitt(null,null); E.setSeed(sd); } return {l:L,v:v===null?null:wk(v),mehr:stop,roh}; }
+  /* Siegchance nach dieser Aktion, mit neuem Zufall */
+  const ende=s=>s.win===0?1:s.win<0?.5:0;
+  function danach(s,a){ const x=clone(s); if(a[0]===A.END) x.done=1; else E.apply(x,0,a); if(x.over) return ende(x); if(!x.done) return wk(E.plan(clone(x),0,G).v); E.endTurn(x); return x.over?ende(x):chance(x,0); }
   return {
     neu(ant){ s=null; phase='start'; E.setSeed(seed); return schritt(R=>{ E.startHook=(x,p,L,b)=>p?b:L.length<2?L[0]:frage(L,{art:'start',L:L.map(Q),b:null,roh:L}); s=E.newGame(d0,d1,first,G,G);
       /* deine Bank legst du selbst: automatisch gelegte Basis-Pokémon zurück auf die Hand */ const pl=s.p[0]; for(let i=1;i<4;i++) if(pl.m[i]){ pl.hand.push(pl.m[i].c); pl.m[i]=null; } if(first===0) phase='zug'; },ant); },
     tu(i,ant){ const a=opt[i][0]; if(phase==='start'){ if(a[0]!==A.END) return schritt(()=>{ E.apply(s,0,a); },ant); phase='zug'; letzte=s.p[0].hand.slice(); const r=schritt(ki,ant); if(r.frage) phase='start'; return r; }
-      return schritt(R=>{ R.zug(s,0); if(a[0]===A.END) s.done=1; else E.apply(s,0,a); if(s.over||!s.done) return R.ende(s); letzte=s.p[0].hand.slice(); E.endTurn(s); ki(R); },ant); },
+      const vor=wert===undefined?null:{s:id.kopie(s),a,v:wert}, r=schritt(R=>{ R.zug(s,0); if(a[0]===A.END) s.done=1; else E.apply(s,0,a); if(s.over||!s.done) return R.ende(s); letzte=s.p[0].hand.slice(); E.endTurn(s); ki(R); },ant);
+      if(!r.frage&&vor){ const z=r.z.find(z=>z.p===0), n=!s.over&&s.cur===0&&s.turn===vor.s.turn?r.v:z&&z.v!==undefined?z.v:s.over?ende(s):null; if(n!==null&&vor.v-n>=FALLAB) FALL.push({...vor,n}); } return r; },
+    /* Nach der Partie: Wo hat dich eine Aktion Siegchance gekostet? Die größten Einbrüche werden nachgerechnet: dieselbe Aktion 16-mal mit neuem Zufall, damit Pech beim Ziehen und bei Münzen nicht als Fehler zählt. Nachgespielt kosteten solche Fehler im Schnitt drei Viertel davon (tool/auswtest.js), so viel wird angezeigt.
+       -> [{t: Zug, was: deine Aktion, statt: Aktionen der KI, von, auf: Siegchance vorher und nachher}], in der Reihenfolge der Partie */
+    auswerten(max){ const sd=E.getSeed(), L=[]; for(const f of FALL.slice().sort((x,y)=>(y.v-y.n)-(x.v-x.n)).slice(0,10)){ const tp=vorschlag(f.s); if(!tp) continue; const g=tp.roh; if(g?g[0]===f.a[0]&&g[1]===f.a[1]&&(g[2]||0)===(f.a[2]||0):f.a[0]===A.END) continue; let m=0; for(let k=0;k<16;k++) m+=danach(f.s,f.a)/16; if(f.v-m<FALLAB) continue; L.push({t:f.s.turn,was:akt(f.s,0,f.a)||{a:'end'},statt:tp.l,mehr:tp.mehr,von:f.v,auf:f.v-.75*(f.v-m),...(cfg.fall?{roh:[f.s,f.a]}:{})}); }
+      E.setSeed(sd); return L.sort((x,y)=>(y.von-y.auf)-(x.von-x.auf)).slice(0,max||4).sort((x,y)=>x.t-y.t); },
     /* für die Prüfung: Kartenzahl je Spieler und Nummer der Aktion zum ersten Schritt eines Tipps */
 karten:()=>{ const k=c=>c>=0&&CARDS[c].sub==='Stadium'?0:1; return s.p.map((x,p)=>{ let n=0; for(const L of [x.deck,x.hand,x.disc]) for(const c of L) n+=k(c); for(const m of x.m) if(m){ n+=1+(m.un?m.un.length:0)+(m.t?1:0)+(m.t2?1:0); } return n-(p?d1:d0).cards.reduce((q,c)=>q+k(c),0); }); },
     index:tp=>tp.roh?opt.findIndex(([a])=>a[0]===tp.roh[0]&&a[1]===tp.roh[1]&&(a[2]||0)===(tp.roh[2]||0)):-1,
-    /* Vorschlag der KI: Aktionen bis zur ersten, die verdeckte Karten aufdeckt (danach sieht alles anders aus) */
-    tipp(){ if(!s||s.over||s.cur!==0) return null; const x=clone(s), sd=E.getSeed(), L=[]; let stop=false, roh=null, lb=-1; class Halt{}
-      /* Basis-Pokémon legt die KI ohne eigene Aktion auf die Bank: am neuen Pokémon erkennen und als Schritt nennen */ const kenn=new Set(x.p[0].m), bank=y=>{ for(const m of y.p[0].m) if(m&&!kenn.has(m)){ kenn.add(m); if(m.c!==lb){ L.push({a:'bank',q:Q(m.c)}); roh=roh||[A.BENCH,m.c,0]; } } lb=-1; };
-      E.mitschnitt(x,(y,p,a)=>{ if(stop) throw new Halt(); bank(y); if(!a) throw new Halt(); if(a[0]===A.END) return; if(a[0]===A.BENCH) lb=a[1]; const o=akt(y,p,a); if(o){ roh=roh||a.slice(); L.push(o); } if(E.verdeckt(y,a)) stop=true; });
-      let v=null; try{ v=E.plan(clone(s),0,G).v; E.playTurn(x,0,G); }catch(e){ if(!(e instanceof Halt)) throw e; } finally{ E.mitschnitt(null,null); E.setSeed(sd); } return {l:L,v:v===null?null:v>50000?1:v<-50000?0:1/(1+Math.exp(-v/100)),mehr:stop,roh}; }
-  }; };
+    tipp(){ return !s||s.over||s.cur!==0?null:vorschlag(s); }
+  };
+ };
 }
 if(typeof module!=='undefined'&&module.exports) module.exports=install; else root.PFilm=install;
 })(typeof globalThis!=='undefined'?globalThis:this);

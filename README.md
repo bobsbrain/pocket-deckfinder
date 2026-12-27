@@ -4,6 +4,16 @@ Findet starke Decks für Pokémon-Sammelkartenspiel-Pocket und erzeugt auf Knopf
 
 **Direkt öffnen: https://bobsbrain.github.io/pocket-deckfinder/** – auf dem Handy über „Zum Startbildschirm hinzufügen“ auch als App und ohne Internet.
 
+## Was es kann
+
+- **Decks und neue Decks:** Meta-Decks aus aktuellen Turnieren, vergessene Decks und eigene Kombinationen, die noch niemand oder kaum jemand gespielt hat. Zu jedem gibt es die erwartete Siegquote, Spieltipps, das beste Startpokémon und den QR-Code.
+- **Meta:** Rangliste für lange Siegesserien, für Beständigkeit und für Turniere, eine Prognose für die nächste Woche, eine eigene Gegnermischung und ein Spieltagebuch.
+- **Gegner erkennen:** Gesehene Pokémon antippen und erfahren, welches Deck der Gegner wahrscheinlich spielt und welche Karten noch kommen.
+- **Finden:** Sucht im Browser nach neuen Listen, zum Beispiel rund um ein bestimmtes Pokémon.
+- **Bauen:** Deck aus einem QR-Bild oder Code einlesen, testen, verbessern, fehlende Karten ersetzen und als Bild oder Link teilen.
+- **Selbst spielen:** Partien gegen die KI mit Tipp und Siegchance. Danach zeigt eine Auswertung, welche Züge am meisten gekostet haben.
+- **Karten:** Alle Karten mit deutschen Texten, den Decks, in denen sie stecken, und den Boostern, aus denen sie kommen.
+
 ## Loslegen
 
 Das Tool läuft komplett im Browser. So startest du es auf dem eigenen Rechner:
@@ -28,7 +38,7 @@ npm run test:ui    # alle Oberflächentests, etwa fünf Minuten
 | Ordner | Inhalt |
 | --- | --- |
 | `app/` | Das Tool. `engine.js`, `trainers.js` und `play.js` sind Regelwerk und KI, `qr.js` schreibt die Deckcodes, `app.js` ist die Oberfläche. Die `.json`-Dateien erzeugt `tool/build_v2.js`. |
-| `sim/` | Der Simulator für die Kommandozeile: Decks gegeneinander antreten lassen, Listen optimieren, KI trainieren. |
+| `sim/` | Der Simulator für die Kommandozeile: Decks gegeneinander antreten lassen, Listen optimieren, Startpokémon vergleichen, KI trainieren. |
 | `data/` | Kartendaten, KI-Gewichte (`v5d.json`, `v5b.json`) und die Suche nach neuen Kombinationen. |
 | `data/ltcg/` | Turnierdaten und alles, was darauf aufbaut: Meta, Prognose, Eichung, Bewertung der Decks. |
 | `tool/` | Bau der Tool-Daten, Decktexte, die öffentliche Seite (`seite/`, `seite_bauen.js`) und alle Tests. |
