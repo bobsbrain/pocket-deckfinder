@@ -17,11 +17,13 @@ const SKIP=new Set(['Hand Scope','Pokédex','Rotom Dex','Looker','Hiker','Morty'
 /* Vorwissen aus den ausgewerteten Turnierlisten: so üblich ist das 1. und 2. Exemplar */
 const PRIOR={'Poké Ball':[3.2,3],"Professor's Research":[3,2.4],'Copycat':[2,0.6],'Cyrus':[1.4,-0.2],'Sabrina':[0.9,-1],"Serena's Choice":[1.4,-3],'Rare Candy':[3,2.6],'Mars':[0.4,-1]};
 
-/* Welche Trainerkarten kommen für diese Pokémon überhaupt in Frage? */
-function trainerPool(poke){
+/* Welche Trainerkarten kommen für diese Pokémon überhaupt in Frage? Karten, die an einen Energietyp gebunden sind (etwa die Trügerische Nadel), nur
+   wenn das Deck diese Energie spielt, sein Mega-Pokémon-ex den Typ hat oder mindestens die Hälfte seiner Pokémon (ohne Vorstufen). Ein einzelner Helfer reicht nicht. */
+function trainerPool(poke,ez){
   const cs=[...new Set(poke)].map(i=>CARDS[i]), nm=new Set(cs.map(c=>c.name)), ty=new Set(), st=new Set(cs.map(c=>c.stage)), out=[], seen=new Set();
   cs.forEach(c=>{ ty.add(c.ty); if(c.ty2>=0) ty.add(c.ty2); });
-  const some=f=>cs.some(f), eevee=E.nid('Eevee');
+  const some=f=>cs.some(f), eevee=E.nid('Eevee'), pre=new Set(cs.map(c=>c.from)), end=[...new Map(cs.filter(c=>!pre.has(c.n)).map(c=>[c.n,c])).values()], halb=f=>2*end.filter(f).length>=end.length;
+  const typ=t=>c=>c.ty===t||c.ty2===t, nutzt=t=>ty.has(t)&&(!ez||ez.includes(t)||halb(typ(t))||end.some(c=>typ(t)(c)&&(c.mega||(t===8&&/ ex$/.test(c.name)))));
   CARDS.forEach((c,i)=>{
     if(c.P||c.fossil||seen.has(c.n)) return; seen.add(c.n);
     if(SKIP.has(c.name)||c.name==='Draco Meteor') return;
@@ -29,7 +31,7 @@ function trainerPool(poke){
     if(c.name==='Eevee Bag'){ if(!some(d=>d.from===eevee)) return; }
     else if(named.length&&!named.some(n=>nm.has(n))) return;
     const ts=[...x.matchAll(/\[([GRWLPFDMC])\]/g)].map(m=>LT[m[1]]);
-    if(ts.length&&!ts.some(t=>ty.has(t))&&c.name!=='Wally') return;
+    if(ts.length&&!ts.some(nutzt)&&c.name!=='Wally') return;
     if(/Ultra Beast/.test(x)&&!some(d=>d.ub)) return;
     if(/Ancient Pok/.test(x)&&!some(d=>d.anc)) return;
     if(/Future Pok/.test(x)&&!some(d=>d.fut)) return;
@@ -37,7 +39,7 @@ function trainerPool(poke){
     if(/Mega Evolution/.test(x)&&!some(d=>d.mega)&&c.name!=='Bounded Field') return;
     if(/Puppy Pile/.test(x)) return;
     if(/Stage 2 Pok/.test(x)&&!st.has(2)) return;
-    if(/Stage 1 Pok/.test(x)&&!st.has(1)) return;
+    if(/Stage 1 Pok/.test(x)&&!end.some(d=>d.stage===1)&&!(st.has(1)&&!/attached to|used by/.test(x))) return;
     if(['Eviolite','Small Balloon','Starting Plains','Young Expeditioner'].includes(c.name)&&!some(d=>d.stage===0&&d.hp>=70)) return;
     if(c.name==='Lisia'&&!some(d=>d.stage===0&&d.hp<=50)) return;
     if(c.name==='Rare Candy'&&!st.has(2)) return;
@@ -94,7 +96,7 @@ class Optimizer{
     for(const [i,a,b] of core) for(const v of variants(i)) add(v,v===i?a:0,b);
     for(const i of tech||[]) add(i,0,2);
     const mons=core.map(x=>x[0]).concat((start||[]).filter(c=>CARDS[c].P));
-    for(const t of trainerPool(mons)) add(t,0,CARDS[t].sub==='Stadium'?1:2);
+    for(const t of trainerPool(mons,ez)) add(t,0,CARDS[t].sub==='Stadium'?1:2);
     for(const c of new Set(start||[])) add(c,0,2);
     this.candy=trainer('Rare Candy'); if(mons.some(i=>CARDS[i].stage===2)&&g.has(CARDS[this.candy].n)) g.get(CARDS[this.candy].n).min=1;
     this.groups=[...g.values()]; this.id=new Map(); this.V=[]; for(const x of this.groups) for(const i of x.v){ this.id.set(i,this.V.length); this.V.push(i); }
