@@ -12,7 +12,7 @@ const NOV={'Kern: Lugia ex + Milotic ex + Suicune ex':'Ganz frisch: Seit Heiliga
 const neuer=k=>{ const t=NOV[k]?Object.assign({},T[k],{nov:NOV[k]}):T[k], x=TAUSCH[k]; if(!x) return t; return Object.assign({},t,{play:t.play.map(p=>{ const r=x.find(y=>p.startsWith(y[0])); return r?r[1]:p; })}); };
 module.exports={
 meta:'So oft gewinnt jedes Deck gegen die Mischung, die gerade in Turnieren gespielt wird, wenn beide Spieler gleich gut sind. Grundlage sind die echten Turnierpartien seit dem 16. Dezember und mehr als eine halbe Million Partien im Simulator.',
-neuText:'Diese Mischungen hat in 73.057 Turnierlisten niemand oder fast niemand gespielt. Gefunden unter 67.000 Kombinationen, dann mit zwei verschiedenen KIs je rund 5.400 Partien gegen das heutige Feld geprüft. Der Wert rechts ist unsicherer als bei Decks, die schon oft in Turnieren standen.',
+neuText:'Diese Mischungen hat in 73.057 Turnierlisten niemand oder fast niemand gespielt. Gefunden unter 88.000 Kombinationen. Jedes Deck hat danach mit zwei verschiedenen KIs rund 8.400 Partien gegen das heutige Feld gespielt. Der Wert rechts ist unsicherer als bei Decks, die schon oft in Turnieren standen.',
 neu:{
 'Hoopa ex + Mega Sableye ex + Indeedee ex':{id:'hoopa-mega-zobiris-servol',name:'Hoopa, Mega Zobiris und Servol',core:['Hoopa ex','Mega Sableye ex'],line:'Wer hier angreift, verletzt sich selbst',
 why:'Mega Zobiris ex macht 80 Schaden, und wer es danach angreift, bekommt selbst 40 ab. Servol ex heilt jeden Zug 20, Hoopa ex trifft vorn und auf der Bank zugleich. Alle vier Pokémon sind Basis-Pokémon, nichts muss sich entwickeln.',
@@ -53,7 +53,8 @@ nov:'Snobilikat stand in 73.057 Turnierlisten noch nie neben Mega Lucario ex. Me
 'Tapu Koko ex + Indeedee ex + Oricorio':{id:'kapu-riki-servol-choreogel',name:'Kapu-Riki, Servol und Choreogel',core:['Indeedee ex','Tapu Koko ex'],line:'Lädt sich selbst auf, Choreogel sperrt Pokémon-ex aus',
 why:'Kapu-Riki ex legt sich mit seinem ersten Angriff selbst eine Energie an und macht danach 90 Schaden. Choreogel nimmt von Pokémon-ex gar keinen Schaden. Zwei Servol ex heilen dazu 40 pro Zug.',
 play:['Kapu-Riki ex nach vorn: Der erste Angriff macht 20 Schaden und legt eine Energie dazu, im nächsten Zug folgen 90.','Hat der Gegner nur Pokémon-ex als Angreifer, stell Choreogel nach vorn. Es nimmt von ihnen keinen Schaden und macht 50.','Beide Servol ex heilen von der Bank aus dein aktives Pokémon.','Die zwei Zyrus holen verletzte Pokémon nach vorn, bevor sie wieder geheilt sind.'],
-nov:'Kapu-Riki ex und Servol ex standen in 73.057 Turnierlisten noch nie zusammen. Servol ex mit Choreogel gewann zuletzt am 19. Dezember ein Turnier mit 322 Teilnehmern.'}
+nov:'Kapu-Riki ex und Servol ex standen in 73.057 Turnierlisten noch nie zusammen. Servol ex mit Choreogel gewann zuletzt am 19. Dezember ein Turnier mit 322 Teilnehmern.'},
+...require('./texte_vier.js')
 },
 tipp:Object.fromEntries(WAHL.map(k=>[k,neuer(k)]))
 };
