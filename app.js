@@ -36,7 +36,7 @@ function qrCanvas(d,o){
   return cv;
 }
 const qrSrc=d=>qrCanvas(d,{px:8}).toDataURL('image/png');
-const fig=(d,cap)=>`<figure class="qr"><img src="${qrSrc(d)}" alt="QR-Code für das Deck ${esc(d.name)}"><figcaption>${cap||'Bild speichern und im Spiel beim Einlesen eines Decks auswählen. Auch gedrückt halten geht.'}</figcaption></figure>`;
+const fig=(d,cap)=>`<figure class="qr"><img src="${qrSrc(d)}" alt="QR-Code für das Deck ${esc(d.name)}"><figcaption>${cap||'Bild speichern, Gedrückthalten geht auch. Dann im Spiel ein Deck „Neu erstellen“, auf „Code scannen“ tippen und das Bild auswählen.'}</figcaption></figure>`;
 const slug=s=>plain(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'deck';
 async function save(d){
   const cv=qrCanvas(d,{px:12,title:true}), blob=await new Promise(r=>cv.toBlob(r,'image/png')), filename=slug(d.name)+'.png';
@@ -91,7 +91,7 @@ const lgt=p=>Math.log(p/(1-p)), sig=x=>1/(1+Math.exp(-x)), kernVon=q=>{ const N=
 const abw=(q,ref)=>{ const v=META.lw.v, n={}; for(const x of q) if(v[x]!=null) n[x]=(n[x]||0)+1; let s=0,g=0; for(const k of new Set([...Object.keys(n),...Object.keys(ref)])){ const d=(v[k]||0)*((n[k]||0)-(ref[k]||0)); if(d<0) s+=d; else g+=d; } return [s,g]; };
 const stufe=q=>Math.max(0,...q.map(x=>BY.get(x)).filter(c=>c&&!c.u).map(c=>c.s)), typRef=(q,ez)=>META.lw.typ[(ez[0]??0)+'|'+stufe(q)]||{};
 /* Diese Kartenwerte gelten nur mit der eigenen Energie: Zeraora kann ohne Elektro nie angreifen, Entei ex ohne Feuer nur Karten ziehen */
-const FREMD={Zeraora:[3,0],'Entei ex':[1,0.3]}, wert=(n,ez)=>{ const w=META.w[n]||0, t=FREMD[n]; return t&&w>0&&!ez.includes(t[0])?w*t[1]:w; };
+const FREMD={Zeraora:[3,0],'Entei ex':[1,0.3]}, wert=(n,ez)=>{ const w=META.w[n]||0, t=FREMD[n], T=META.wt&&META.wt[n]; if(w<=0) return w; if(t) return ez.includes(t[0])?w:w*t[1]; return T==null||ez.some(e=>T.includes(e))?w:0; }; /* wt: Energietypen, in denen sich das Pokémon in echten Listen bewährt hat */
 const own=(q,ez)=>{ const L=META.lw, b=bekannt(q); if(b){ if(!b[4]) return b[1]; const [s,g]=abw(q,b[4]); return b[1]+(L.negA*s+L.posA*g-b[5])/25; } const cs=[...new Set(q)].map(x=>BY.get(x)).filter(c=>c&&!c.u), n=new Set(cs.map(c=>c.n)), pre=new Set(cs.map(c=>c.f)), [s,g]=abw(q,typRef(q,ez)); return [...n].reduce((a,x)=>a+(pre.has(x)?0:wert(x,ez)),0)+(META.st[stufe(q)]||0)+(META.syn||[]).reduce((a,[x,y,v])=>a+(n.has(x)&&!n.has(y)?v:0),0)+L.f*(L.n*(s-L.m[0])+L.p*(g-L.m[1]))/25; };
 /* Vergleich mit der üblichen Liste desselben Decks (nur bei bekannten Kernen) */
 const und=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a[a.length-1];

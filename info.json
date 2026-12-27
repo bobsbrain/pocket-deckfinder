@@ -59,8 +59,8 @@
   "t": "Punkte Siegquote gegenüber der üblichen Liste desselben Decks, aus 42.600 Turnierlisten seit Ende April. Das Können der Spieler ist herausgerechnet. Jeder Wert kann um etwa einen Punkt danebenliegen. Bei allen übrigen Karten ist kein klarer Unterschied messbar."
  },
  "bau": {
-  "n": 2629,
-  "mon": 7.5,
+  "n": 2706,
+  "mon": 7.4,
   "bas": 4.9,
   "sup": 6.3,
   "ein": 97
@@ -69,7 +69,7 @@
   [
    10000040,
    0.983,
-   1.88
+   1.87
   ],
   [
    10000030,
@@ -78,17 +78,17 @@
   ],
   [
    10000990,
-   0.725,
+   0.723,
    1.47
   ],
   [
    10001740,
-   0.626,
+   0.629,
    1.3
   ],
   [
    10000320,
-   0.615,
+   0.613,
    1.06
   ],
   [
@@ -98,53 +98,58 @@
   ],
   [
    10000170,
-   0.317,
+   0.313,
    1
   ],
   [
    10001060,
-   0.245,
+   0.247,
    1.24
   ],
   [
    10001700,
-   0.237,
+   0.238,
    1.69
   ],
   [
    10000430,
-   0.222,
+   0.223,
    1.02
   ],
   [
    10001730,
-   0.195,
-   1.57
+   0.197,
+   1.56
   ],
   [
    10001280,
-   0.17,
+   0.171,
    1.01
   ],
   [
    10001590,
-   0.153,
+   0.156,
    1.26
   ],
   [
    10001830,
    0.152,
-   1.7
+   1.69
   ],
   [
    10001520,
-   0.141,
+   0.142,
    1.86
   ],
   [
    10000020,
-   0.135,
+   0.137,
    1.14
+  ],
+  [
+   10000910,
+   0.132,
+   1.9
   ],
   [
    10001270,
@@ -152,14 +157,9 @@
    1.06
   ],
   [
-   10000910,
-   0.13,
-   1.89
-  ],
-  [
    10001160,
-   0.124,
-   1.87
+   0.125,
+   1.88
   ],
   [
    10001030,
@@ -168,32 +168,32 @@
   ],
   [
    10001410,
-   0.11,
-   1.01
-  ],
-  [
-   10000290,
-   0.107,
+   0.109,
    1.01
   ],
   [
    10000610,
-   0.107,
+   0.108,
+   1.01
+  ],
+  [
+   10000290,
+   0.106,
    1.01
   ],
   [
    10001810,
-   0.105,
+   0.106,
    1.94
   ],
   [
    10001430,
-   0.101,
-   1.34
+   0.1,
+   1.35
   ],
   [
    10000370,
-   0.087,
+   0.09,
    1
   ],
   [
@@ -203,17 +203,17 @@
   ],
   [
    10001580,
-   0.075,
+   0.074,
    1.1
   ],
   [
    10001350,
-   0.073,
+   0.072,
    1.01
   ],
   [
    10001000,
-   0.06,
+   0.061,
    1.04
   ],
   [
@@ -223,7 +223,7 @@
   ],
   [
    10001140,
-   0.056,
+   0.055,
    1.01
   ],
   [
@@ -233,13 +233,13 @@
   ],
   [
    10001150,
-   0.038,
+   0.037,
    1.04
   ],
   [
    10001290,
    0.035,
-   1.76
+   1.77
   ],
   [
    10000970,
@@ -257,17 +257,17 @@
    1.14
   ],
   [
-   10001340,
-   0.024,
-   1.71
+   10001570,
+   0.023,
+   1.06
   ],
   [
-   10000300,
-   0.024,
-   1.34
+   10001340,
+   0.023,
+   1.71
   ]
  ],
- "nl": 133993,
+ "nl": 161582,
  "plan": [
   "Kern festlegen: ein Angreifer, der für ein oder zwei Energie Druck macht, und ein Partner, der ihm Energie, Heilung oder Reichweite gibt.",
   "Der beste Partner braucht die Energie des Zugs nicht. Quajutsu, Magnezone, Trikephalo, Giratina und Espinodon tauchen deshalb seit vielen Sets immer wieder neben neuen Angreifern auf.",
@@ -283,27 +283,27 @@
  "meta": [
   {
    "h": "Am besten belegt: Entei mit Glurak",
-   "t": "56,6 % Siege in 122 Listen, an 9 von 10 Turniertagen über 50 %, drei Turniersiege. Das ist die beste Bilanz aller viel gespielten Decks im aktuellen Set."
+   "t": "56,7 % Siege in 126 Listen, an 10 von 11 Turniertagen über 50 %, drei Turniersiege. Das ist die beste Bilanz aller viel gespielten Decks im aktuellen Set."
   },
   {
    "h": "Am wenigsten vom Losglück abhängig: Entei mit Glurak und Trikephalo mit Mega Absol",
-   "t": "Selbst gegen das unangenehmste Drittel der Gegner gewinnen beide voraussichtlich noch rund 47 % der Partien. Bei den übrigen Decks der Top 10 sind es höchstens 43 %. Trikephalo mit Mega Absol war seit Oktober 2025 in elf Sets oben dabei."
+   "t": "Selbst gegen das unangenehmste Drittel der Gegner gewinnen beide voraussichtlich noch rund 47 % der Partien. Bei den übrigen Decks der Top 10 sind es höchstens 44 %. Trikephalo mit Mega Absol war seit Oktober 2025 in elf Sets oben dabei."
   },
   {
    "h": "Im Kommen: Mega Mewtu X",
-   "t": "Mega Mewtu X ex mit Mega Diancie ex wuchs seit dem 24. Dezember von 2 auf 9 % aller Listen und holte fünf Turniersiege, so viele wie kein anderes Deck."
+   "t": "Bis zum 23. Dezember spielten Mega Mewtu X ex mit Mega Diancie ex nur 1 %, seit dem 24. Dezember sind es 8 % aller Listen. Im aktuellen Set hat das Deck fünf Turniersiege, mehr als jedes andere."
   },
   {
    "h": "Blick auf die nächste Woche",
-   "t": "Decks mit guter Bilanz werden nachgebaut. Zulegen dürften Trikephalo mit Mega Absol (von 7,2 auf 8,6 % des Metas), Entei mit Glurak (von 4,9 auf 5,8 %) und Mega Glurak Y mit Entei (von 6,0 auf 6,7 %). Seltener werden Rameidon mit Tauboss, Miraidon mit Magnezone und Mega Diancie mit Rocara."
+   "t": "Decks mit guter Bilanz werden nachgebaut. Zulegen dürften Trikephalo mit Mega Absol (von 7,3 auf 8,6 % des Metas), Entei mit Glurak (von 4,9 auf 5,9 %) und Mega Glurak Y mit Entei (von 6,4 auf 6,9 %). Seltener werden Rameidon mit Tauboss, Miraidon mit Magnezone und Mega Diancie mit Rocara."
   },
   {
    "h": "Welcher Typ das Meta trifft",
-   "t": "Kein Typ dominiert. Gegen Pflanze sind 20 % der Meta-Decks schwach, gegen Kampf 19 %, gegen Metall 18 % und gegen Wasser 16 %. Feuer und Psycho treffen mit je rund 3 % am seltensten auf eine Schwäche."
+   "t": "Kein Typ dominiert. Gegen Pflanze sind 20 % der Meta-Decks schwach, gegen Kampf 19 %, gegen Metall 17 % und gegen Wasser 16 %. Feuer und Psycho treffen mit je rund 3 % am seltensten auf eine Schwäche."
   },
   {
    "h": "Viel gespielt, wenig Ertrag",
-   "t": "Suicune ex mit Turtok (44,0 %), Rameidon mit Tauboss (37,6 %) und Lugia ex mit Plinfa ex (37,2 %) verlieren deutlich öfter, als sie gewinnen."
+   "t": "Suicune ex mit Turtok (44,3 %), Rameidon mit Tauboss (37,6 %) und Lugia ex mit Plinfa ex (36,6 %) verlieren deutlich öfter, als sie gewinnen."
   },
   {
    "h": "Siegesserien in echt",
@@ -331,9 +331,10 @@
  "sim": [
   "Eigener Regelsimulator mit allen 2.573 Karten: Energiezone, Entwicklung, Schwäche +20, Zustände, Punkte, drei Bankplätze, Unentschieden nach Zug 30.",
   "Die KI plant jeden Zug als Ganzes. Sie vergleicht bis zu 1.000 Zugfolgen und rechnet Münzwürfe genau aus. Wie gut eine Stellung ist, sagt ihr ein neuronales Netz, das aus 377.549 eigenen Partien mit Decks aus acht Sets gelernt hat. Bei gleichen Decks schlägt sie die vorige Fassung dieser Seite in 61 % der Partien.",
-  "Gegner sind die 30 häufigsten Decks aus 2.629 vollständigen Turnierlisten seit dem 16. Dezember. Sie machen 73 % des Metas aus, neuere Listen zählen stärker.",
-  "Geeicht habe ich den Simulator an 130.291 echten Turnierpartien aus acht Sets. Dabei ist herausgerechnet, wie gut die Spieler sind und ob ihrer Liste übliche Karten fehlten.",
-  "Gegenprobe mit 491 seltenen Turnierdecks, die nicht in die Eichung eingingen: Bei der schwächsten Gruppe hatte der Simulator 34,5 % Siege vorhergesagt, echt waren es 33,8 %. Bei der stärksten waren es 50,6 % und 50,4 %. Grundlage sind 12.746 echte Partien.",
+  "Gegner sind die 30 häufigsten Decks aus 2.706 vollständigen Turnierlisten seit dem 16. Dezember. Sie machen 73 % des Metas aus, neuere Listen zählen stärker.",
+  "Geeicht habe ich den Simulator an 130.432 echten Turnierpartien aus acht Sets. Dabei ist herausgerechnet, wie gut die Spieler sind und ob ihrer Liste übliche Karten fehlten.",
+  "Gegenprobe mit 491 seltenen Turnierdecks, die nicht in die Eichung eingingen: Bei der schwächsten Gruppe hatte der Simulator 34,5 % Siege vorhergesagt, echt waren es 33,8 %. Bei der stärksten waren es 50,6 % und 50,4 %. Grundlage sind 12.754 echte Partien.",
+  "Bei dieser Gegenprobe gewannen seltene Decks mit Mega Altaria ex oder Mega Zobiris ex weniger als vorhergesagt, solche mit Giratina ex oder Milotic ex mehr. Das rechne ich bei neuen Decks jetzt mit ein, aber nur zu einem kleinen Teil: Je Pokémon sind es bisher erst 344 bis 454 Partien.",
   "Suche nach neuen Decks: rund 88.000 Kombinationen aus bewährten Bausteinen, den stärksten Pokémon und allen neuen Karten, in vier Runden ausgesiebt. Die besten hat ein Optimierer Karte für Karte verfeinert. Danach spielten zwei verschiedene KIs mit frischen Zufallszahlen je Deck rund 8.400 Partien.",
   "Prognose für nächste Woche: Wer über 50 % gewinnt, wird öfter nachgebaut. In acht Sets wuchs der Anteil eines Decks je Punkt über 50 % um etwa 5 % pro Woche. Früheres Wachstum sagt dagegen nichts voraus.",
   "Die Siegchance beim Zusehen und Selbstspielen stimmt mit dem Ausgang überein. In 17.302 geprüften Zügen gewann, wer laut Anzeige bei 20 bis 30 % stand, in 25 % der Fälle, und bei 70 bis 80 % in 74 %.",
@@ -351,7 +352,7 @@
   [
    "Limitless: Turnierdaten über die offene Schnittstelle",
    "https://play.limitlesstcg.com/api/tournaments?game=POCKET&limit=50",
-   "73.057 Listen und 195.027 Partien aus 602 Turnieren seit Ende April, Stand 26. Dezember 2026. Was schon einmal gespielt wurde, habe ich zusätzlich an 65.428 älteren Listen ab Oktober 2025 geprüft"
+   "73.187 Listen und 195.387 Partien aus 604 Turnieren seit Ende April, Stand 27. Dezember 2026. Was schon einmal gespielt wurde, habe ich zusätzlich an 92.940 älteren Listen ab Oktober 2025 geprüft"
   ],
   [
    "Limitless: Pocket-Decks",
