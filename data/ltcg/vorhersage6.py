@@ -21,7 +21,11 @@ class Vorhersage6:
         n=sum(v for a,v in s.ngs.items() if a.split('|',1)[1]==k and not a.startswith(s.st+'|')); r2=s.E['sd']['rest']**2; a2=s.E['sd']['arch']**2+s.E['sd']['mon']**2; return math.sqrt(r2+1/(1/a2+(1/(r2+4/n) if n else 0)))
     def feld_own(s,k): return s.own.get(s.st+'|'+k,0.0)
     def wert(s,n,ez=None):
-        w=s.E['w'].get(n,0.0); t=FREMD.get(n); return w*t[1] if t and ez and t[0] not in ez and w>0 else w
+        w=s.E.get('wn',s.E['w']).get(n,0.0); t=FREMD.get(n); # wn: Kartenwerte für Decks außerhalb der Eichung, mit dem Befund aus seltenen Turnierdecks (seltenpkm.py)
+        
+        if w<=0 or not ez: return w
+        if t: return w if t[0] in ez else w*t[1]
+        T=s.E.get('wt',{}).get(n); return w if T is None or any(e in T for e in ez) else 0.0 # wt: Energietypen, in denen sich das Pokémon in echten Listen bewährt hat
     def merkmale(s,q,ez=None):
         m={s.C[x]['n']:s.C[x] for x in q if x<1e7}; pre={c.get('f') for c in m.values()}; return sum(s.wert(n,ez) for n in m if n not in pre)+s.E['stage'][max(c['s'] for c in m.values())]+syn(m)
     def listenteil(s,q,ez):

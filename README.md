@@ -1,6 +1,6 @@
 # Pocket Deckfinder
 
-Findet starke Decks für Pokémon-Sammelkartenspiel-Pocket und erzeugt auf Knopfdruck den QR-Code fürs Spiel. Dahinter stecken ein eigener Kampfsimulator mit KI und die Ergebnisse von 602 Turnieren auf Limitless.
+Findet starke Decks für Pokémon-Sammelkartenspiel-Pocket und erzeugt auf Knopfdruck den QR-Code fürs Spiel. Dahinter stecken ein eigener Kampfsimulator mit KI und die Ergebnisse von über 600 Turnieren auf Limitless.
 
 **Direkt öffnen: https://bobsbrain.github.io/pocket-deckfinder/** – auf dem Handy über „Zum Startbildschirm hinzufügen“ auch als App und ohne Internet.
 
@@ -42,6 +42,7 @@ Alle aus dem jeweils genannten Ordner starten.
 | Decklisten gegen das heutige Turnierfeld testen | in `data/ltcg`: `node ../../sim/umfeld.js kand8.json feld_c2.json aus.json 40` |
 | Ergebnisse in Siegquoten umrechnen | in `data/ltcg`: `python3 bewertung.py kand8.json umf8_d.json umf8_b.json best8.json` |
 | Übersicht mit Turnierchancen | in `data/ltcg`: `python3 sicht.py best8.json` |
+| Vergessene Decks aus Oktober 2025 bis April 2026 finden | in `data/ltcg`: `python3 hol_b1.py st_b1` (Rohdaten laden, dauert Stunden), dann `node vergessen.js st_b1 kandidaten.json` |
 | Wurde eine Kombination schon gespielt? | in `data/ltcg`: `python3 belege.py "Hoopa ex + Mega Absol ex"` |
 | Karte nachschlagen | in `data`: `python3 karten.py q 20640` |
 | Daten des Tools neu bauen | in `tool`: `node build_v2.js` |
@@ -51,9 +52,13 @@ Python braucht die Pakete aus `requirements.txt`. Der Simulator nutzt mit der Um
 
 ## Neue Turniere einlesen
 
-1. In `data/ltcg` das Archiv `roh/rohdaten_c1_c2.tar.xz` entpacken (`tar -xJf roh/rohdaten_c1_c2.tar.xz`).
-2. `tournaments.json` von der Limitless-Schnittstelle aktualisieren und `python3 hol.py` starten. Es hält die Grenze von 50 Abfragen in 5 Minuten selbst ein.
-3. `node daten.js` prüft die Daten. Danach bauen `bestand.py`, `feld.js`, `rang.py` und `szen7.py` Meta und Prognose neu.
+1. In `data/ltcg` einmal das Archiv `roh/rohdaten_c1_c2.tar.xz` entpacken (`tar -xJf roh/rohdaten_c1_c2.tar.xz`).
+2. `python3 hol_neu.py` lädt alle Turniere nach, die noch fehlen. Es hält die Grenze von 50 Abfragen in 5 Minuten selbst ein.
+3. `./erneuern.sh` rechnet sie in Eichung, Gegnerfeld, Rangliste und Wochenprognose ein. Neue Listen spielen dabei gegen das ganze Feld.
+4. `./bewerten.sh` bewertet die neuen Decks und die Comebacks mit dem frischen Stand.
+5. In `tool`: `node build_v2.js`, `node wirkung.js "$PWD/wirkung.json" 6` und noch einmal `node build_v2.js`.
+
+Die Schritte 3 und 4 dauern zusammen ein bis zwei Minuten und brauchen Python mit numpy und scipy (`requirements.txt`).
 
 Für die Frage, ob eine Kombination schon einmal gespielt wurde, zählen auch die Turniere vor Set B3. `python3 hol_b1.py <Ordner>` lädt sie, `node zaehl_b1.js <Ordner>` schreibt daraus die Zählung `kerne_b1.json`.
 
@@ -70,7 +75,7 @@ Das Tool zählt für jedes Deck, in wie vielen echten Turnierlisten seit Oktober
 ## Wie die Siegquoten entstehen
 
 1. Der Simulator spielt jede Liste gegen die 30 häufigsten Turnierdecks. Eine KI sucht dabei jeden Zug nach der besten Folge von Aktionen, ein kleines neuronales Netz bewertet die Stellung.
-2. Eine Eichung an 130.291 echten Partien rechnet die Simulatorwerte in echte Siegquoten um.
+2. Eine Eichung an rund 130.000 echten Partien rechnet die Simulatorwerte in echte Siegquoten um.
 3. An 491 seltenen Turnierdecks, die nicht in der Eichung stecken, stimmt die Vorhersage im Mittel auf einen Punkt genau. Diesen Punkt zieht die Bewertung bei neuen Decks ab.
 
 Grenzen: Siegquoten neuer Decks haben etwa ±1,6 Punkte Unsicherheit. Einige Karten ohne Einfluss auf das Brett (zum Beispiel Handlupe oder Rotom-Dex) tun im Simulator nichts. Das Einscannen der QR-Codes im Spiel ist hier nicht getestet, das Format ist aber von drei unabhängigen Projekten bestätigt.

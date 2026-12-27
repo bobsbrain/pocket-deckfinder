@@ -22,8 +22,9 @@ Antworten, Oberfläche und Texte sind auf Deutsch. Kartennamen immer mit dem deu
 
 ## Bewertung der Decks
 
-- `modell6.py` eicht den Simulator an 130.291 echten Partien (`eichung6.json`). `vorhersage6.py` rechnet Simulatorwerte in Siegquoten gegen das heutige Feld um.
+- `modell6.py` eicht den Simulator an rund 130.000 echten Partien (`eichung6.json`). `vorhersage6.py` rechnet Simulatorwerte in Siegquoten gegen das heutige Feld um.
 - Neue Decks: `bewertung.py` zieht einen Punkt ab (gemessen an 491 seltenen Turnierdecks, die nicht in der Eichung stecken) und schrumpft Ausreißer. Unsicherheit etwa ±1,6 Punkte.
+- Seltene Turnierdecks zeigen je Pokémon, wo der Simulator zu gut oder zu schlecht liegt (`seltenpkm.py` -> `wn` und `wt` in `eichung6.json`). Diese Werte gelten nur für Decks außerhalb der Eichung. `wt` nennt die Energietypen, in denen ein Pokémon in echten Listen vorkam; ein positiver Wert zählt nur dort.
 - Auswahlglück prüfen: Die Besten einer Suche immer mit neuem `SEED` nachspielen, bevor sie ins Tool kommen.
 - Gruppen im Tool, `build_v2.js` zählt sie selbst aus: **nie** (Bereich „Neue Decks“, alle End-Pokémon zusammen in keiner Turnierliste seit Oktober 2025), **selten** (ebenda, in höchstens 100 Listen), **tipp** (Comeback, früher öfter gespielt, steht unter „Decks“). „Nie gespielt“ nie ohne diese Zählung behaupten. Gegenprobe: `haeufig.py` (nur seit B3).
 - „Unangenehmstes Drittel“ (Beständigkeit) hängt von der Zahl der Partien ab. Nur Decks mit ähnlich vielen Partien vergleichen, neue Decks mit mindestens 180 je Gegner.
@@ -35,9 +36,9 @@ Mehr gute Trainer als üblich helfen nicht. Kein Deck belohnt gutes Spiel messba
 
 ## Daten im Tool erneuern
 
-1. Neue Turniere einlesen (siehe README), dann `bestand.py`, `feld.js`, `rang.py`, `szen7.py` und `startvorteil.py` in `data/ltcg`.
+1. In `data/ltcg`: `python3 hol_neu.py` (neue Turniere laden), `./erneuern.sh` (Eichung, Feld, Rangliste, Wochenprognose), `./bewerten.sh` (neue Decks und Comebacks). Kommt ein Deck neu ins Feld, meldet `feld.js` das: Dann müssen alle Listen erst gegen dieses Deck simuliert werden (`sim/umfeld.js`).
 2. Auswahl der neuen Decks steht in `data/ltcg/wahl7.json`, `endauswahl.py` schreibt daraus `neu2.json` und `tipp_modern.json`.
-3. Decktexte: `tool/texte2.js` (Meta), `texte_tipp.js` und `tipp_neu.js` (Comebacks und seltene Decks), `texte_neu.js` und `texte_vier.js` (neue Decks), Seite „Wissen“: `info2.js`. Zahlen zu Paaren nicht von Hand eintragen, sondern mit Platzhaltern wie `{S:Hoopa ex+Mega Absol ex}` (Turniersiege), die `build_v2.js` füllt.
+3. Decktexte: `tool/texte2.js` (Meta), `texte_tipp.js` und `tipp_neu.js` (Comebacks und seltene Decks), `texte_neu.js` und `texte_vier.js` (neue Decks), Seite „Wissen“: `info2.js`. Zahlen nicht von Hand eintragen, sondern mit Platzhaltern, die `build_v2.js` füllt: `{S:Hoopa ex+Mega Absol ex}` (Turniersiege eines Paars), `{t.n}` und `{t.sp}` (Listen und Leute eines Comebacks). Gesamtzahlen und Anteile für „Wissen“ kommen aus `zahlen8.py`.
 4. In `tool`: `node build_v2.js`, `node wirkung.js "$PWD/wirkung.json" 6`, noch einmal `node build_v2.js`, dann `python3 werte_check.py` und `npm run test:ui`.
 
 ## Texte

@@ -1,8 +1,11 @@
 """Meta-Prognose: Anteile der 30 Felddecks in einer Woche. Spieler wechseln zu Decks, die gewinnen, so schnell wie in acht Sets gemessen (dynamik.json).
-   Erst rang.py laufen lassen, dann python3 szen7.py [Tage] -> szen.json (heute, in einer Woche, alle gleich), danach rang.py noch einmal"""
+   python3 szen7.py heute, dann rang.py, dann python3 szen7.py [Tage] -> szen.json (heute, in einer Woche, alle gleich), danach rang.py noch einmal (siehe erneuern.sh)"""
 import json,math,sys
 from collections import defaultdict
-TAGE=int(sys.argv[1]) if len(sys.argv)>1 else 7; F=json.load(open('feld_c2.json')); R=json.load(open('rang.json')); DY=json.load(open('dynamik.json')); eta=DY['c'][1]/DY['T']; Z=json.load(open('szen.json')); K=[f['k'] for f in F]
+F=json.load(open('feld_c2.json')); W=sum(f['w'] for f in F)
+if sys.argv[1:]==['heute']: # Anteile von heute aus dem Feld eintragen, die Prognose folgt nach rang.py
+    json.dump({f['k']:[round(100*f['w']/W,2),round(100*f['w']/W,2),round(100/len(F),2)] for f in F},open('szen.json','w')); print('szen.json: Anteile von heute für',len(F),'Decks'); sys.exit()
+TAGE=int(sys.argv[1]) if len(sys.argv)>1 else 7; R=json.load(open('rang.json')); DY=json.load(open('dynamik.json')); eta=DY['c'][1]/DY['T']; Z=json.load(open('szen.json')); K=[f['k'] for f in F]
 P=defaultdict(lambda:[0.0,[0.0]*len(K)])
 for o in R:
     if o['s']!='C2' or o['k'] not in K or not o.get('n'): continue
