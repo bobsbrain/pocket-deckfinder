@@ -48,6 +48,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## Weitere Quellen
 
-- QR-Leser jsQR 1.4.0 (Apache-2.0), https://github.com/cozmo/jsQR. Liegt nicht im Repo: Das Tool lädt ihn bei Bedarf von jsDelivr, die Tests holen ihn über npm.
+- QR-Leser jsQR 1.4.0 (Apache-2.0), https://github.com/cozmo/jsQR. Liegt für die öffentliche Seite in `tool/seite/jsQR.js`, der Lizenztext daneben in `jsQR-LICENSE.txt`.
+- Schrift M PLUS Rounded 1c (SIL Open Font License 1.1), https://fonts.google.com/specimen/M+PLUS+Rounded+1c. Liegt in `tool/seite/schrift/`, der Lizenztext daneben in `OFL.txt`.
 - Turnierdaten: Limitless TCG, https://play.limitlesstcg.com, über die offene Schnittstelle.
 - Zum Abgleich gelesen, ohne Code zu übernehmen: https://github.com/bcollazo/deckgym-core (AGPL-3.0), https://github.com/KevinGutowski/tcgp-deck-qr (MIT), https://github.com/Nirostar/ptcgp-deck-qr (MIT).

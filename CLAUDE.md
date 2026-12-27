@@ -43,6 +43,8 @@ Mehr gute Trainer als üblich helfen nicht. Kein Deck belohnt gutes Spiel messba
 
 Kurze, vollständige Sätze ohne Fachjargon und ohne Übertreibung. Jeden Spieltipp gegen den Kartentext prüfen (`python3 data/karten.py q <Nummer>`) und nur Karten nennen, die in der Liste stehen (`tool/textpruef.py`). Unsicherheit und Grenzen offen nennen.
 
-## Veröffentlichte Fassung
+## Veröffentlichte Fassungen
 
-Das Tool läuft als privates Claude-Artifact „Pocket Deckfinder“: https://claude.ai/artifact/4b35wGXMMAYSWvPHYKCgFf (Kennung `1d0bfd38-bb01-4eb1-a970-17c565a48b06`). Hochgeladen werden genau die Dateien aus `app/`. Die Zeile `claude:search` in `index.html` muss bleiben. Freigegebene Fähigkeiten: Downloads und eine Datenbank `partien` für das Spieltagebuch, die nur der Besitzer lesen und schreiben darf.
+Öffentliche Seite: https://bobsbrain.github.io/pocket-deckfinder/. `tool/seite_hochladen.sh "Was neu ist"` baut sie aus `app/` und `tool/seite/`, prüft sie mit `uiseite.js` und legt sie auf den Zweig `gh-pages`. Dort nie von Hand ändern. Die Seite lädt nichts von fremden Servern, läuft ohne Internet und ist mit `noindex` für Suchmaschinen gesperrt.
+
+Daneben läuft das Tool als privates Claude-Artifact „Pocket Deckfinder“: https://claude.ai/artifact/4b35wGXMMAYSWvPHYKCgFf (Kennung `1d0bfd38-bb01-4eb1-a970-17c565a48b06`). Hochgeladen werden genau die Dateien aus `app/`. Die Zeile `claude:search` in `index.html` muss bleiben. Freigegebene Fähigkeiten: Downloads und eine Datenbank `partien` für das Spieltagebuch, die nur der Besitzer lesen und schreiben darf.

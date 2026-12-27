@@ -311,7 +311,11 @@
   },
   {
    "h": "Können schlägt Deckwahl",
-   "t": "Wer spielt, sagt den Ausgang einer Partie besser voraus als das Deck. Zwischen dem besten und einem durchschnittlichen Meta-Deck liegen nur etwa vier Punkte Siegquote. Ein Deck, das du blind beherrschst, ist deshalb oft die bessere Wahl."
+   "t": "Wer spielt, sagt den Ausgang einer Partie besser voraus als das Deck. Zwischen dem besten und einem durchschnittlichen Meta-Deck liegen nur etwa vier Punkte Siegquote. Gutes Spiel bringt dabei mit jedem Deck etwa gleich viel, das zeigen rund 173.000 echte Partien. Die Rangliste gilt also für starke wie für schwächere Spieler."
+  },
+  {
+   "h": "Bleib bei deinem Deck",
+   "t": "Wer ein Deck schon auf acht oder mehr Turnieren gespielt hat, gewinnt damit rund 2 Punkte öfter als gleich starke Spieler, die es zum ersten Mal spielen. Das ist so viel wie der Abstand zwischen Platz 1 und Platz 5 der Rangliste. Zum Teil liegt es daran, dass man bei dem Deck bleibt, das einem liegt."
   },
   {
    "h": "S1GuN",
@@ -320,9 +324,9 @@
  ],
  "qr": [
   "Pokémon tragen die laufende Nummer aus den Spieldaten, zum Beispiel 12390 für Trikephalo (B1 157). Trainerkarten haben 10.000.000 plus ihre Nummer. Alle Bildvarianten einer Karte teilen sich eine Nummer.",
-  "Energie: 1 Pflanze, 2 Feuer, 3 Wasser, 4 Elektro, 5 Psycho, 6 Kampf, 7 Finsternis, 8 Metall. Feuer, Wasser, Elektro, Kampf und Finsternis stehen in echten Codes. Pflanze, Psycho und Metall folgen aus der Reihenfolge und sind im Spiel noch nicht getestet. Für diese Decks zeigt ein Knopf unter dem QR-Code auch die Fassung ohne Energie, wie Limitless sie schreibt.",
+  "Energie: 1 Pflanze, 2 Feuer, 3 Wasser, 4 Elektro, 5 Psycho, 6 Kampf, 7 Finsternis, 8 Metall. Ein unabhängiges Projekt hat jeden dieser Werte im Spiel eingescannt und bestätigt. Drachen-Energie (10) lässt sich zwar einlesen, das Spiel stürzt damit aber im Kampf ab. Diese Seite schreibt sie nie, und beim Einlesen fällt sie weg.",
   "Codes aus dem Spiel sortieren Trainerkarten nach Item, Ausrüstung, Unterstützer, Stadion und tragen die Energie ein. Limitless sortiert alles nach Nummer und lässt die Energie weg. Diese Seite schreibt die Form aus dem Spiel.",
-  "Geprüft: Alle sechs S1GuN-Codes entstehen Byte für Byte neu, und die erzeugten Bilder lesen zwei unabhängige Programme. Das Einscannen im Spiel selbst konnte ich nicht testen."
+  "Geprüft: Alle sechs S1GuN-Codes entstehen Byte für Byte neu, und die erzeugten Bilder lesen zwei unabhängige Programme. Drei weitere Projekte beschreiben genau dasselbe Format, und mit einem davon erzeugte Codes wurden im Spiel schon erfolgreich eingelesen. Die Bilder dieser Seite selbst konnte ich im Spiel nicht testen."
  ],
  "sim": [
   "Eigener Regelsimulator mit allen 2.573 Karten: Energiezone, Entwicklung, Schwäche +20, Zustände, Punkte, drei Bankplätze, Unentschieden nach Zug 30.",
@@ -333,6 +337,7 @@
   "Suche nach neuen Decks: rund 88.000 Kombinationen aus bewährten Bausteinen, den stärksten Pokémon und allen neuen Karten, in vier Runden ausgesiebt. Die besten hat ein Optimierer Karte für Karte verfeinert. Danach spielten zwei verschiedene KIs mit frischen Zufallszahlen je Deck rund 5.400 Partien.",
   "Prognose für nächste Woche: Wer über 50 % gewinnt, wird öfter nachgebaut. In acht Sets wuchs der Anteil eines Decks je Punkt über 50 % um etwa 5 % pro Woche. Früheres Wachstum sagt dagegen nichts voraus.",
   "Die Siegchance beim Zusehen und Selbstspielen stimmt mit dem Ausgang überein. In 17.302 geprüften Zügen gewann, wer laut Anzeige bei 20 bis 30 % stand, in 25 % der Fälle, und bei 70 bis 80 % in 74 %.",
+  "Turnier: sieben Runden mit 128 Leuten, in denen Spieler mit gleich vielen Niederlagen aufeinandertreffen, danach die Top 8 im K.-o.-System. So bleiben von Runde zu Runde stärkere Decks und bessere Spieler übrig. Geprüft an 71 echten Turnieren mit 6.837 Teilnahmen: Wo die Rechnung 7 % ansagte, kamen 7,5 % in die Endrunde, bei 30 % waren es 30,2 % und bei 50 % 51,5 %.",
   "Siegesserien: Jeder Gegner wird zufällig aus der Mischung gezogen. Aus der mittleren Siegquote folgt dann direkt, wie oft lange Serien vorkommen."
  ],
  "lim": [
@@ -377,6 +382,11 @@
    "Kartentexte: TCGdex",
    "https://github.com/tcgdex/cards-database",
    "MIT-Lizenz, © 2021 TCGdex. Fehlende deutsche Texte habe ich im selben Stil übersetzt"
+  ],
+  [
+   "QR-Format: tcgp-deck-qr",
+   "https://github.com/KevinGutowski/tcgp-deck-qr/blob/main/docs/format.md",
+   "unabhängig entschlüsselt und im Spiel geprüft, kein Code übernommen"
   ],
   [
    "QR-Leser: jsQR",

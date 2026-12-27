@@ -12,6 +12,7 @@ svg{fill:currentColor;display:block}
 .wrap{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw)}
 .band{padding-block:clamp(28px,4vw,56px)}
 .mut{color:var(--mut)}
+footer{padding-block:20px 36px}footer small{display:block;max-width:68ch}
 .scroll{overflow-x:auto;scrollbar-width:none}.scroll>*{flex:none}
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:6px max(16px,4vw);background:var(--bg);border-bottom:1px solid var(--line)}
 header strong{font-weight:800;font-size:18px;margin-right:auto}

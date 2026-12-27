@@ -2,9 +2,11 @@
 
 Findet starke Decks für Pokémon-Sammelkartenspiel-Pocket und erzeugt auf Knopfdruck den QR-Code fürs Spiel. Dahinter stecken ein eigener Kampfsimulator mit KI und die Ergebnisse von 602 Turnieren auf Limitless.
 
+**Direkt öffnen: https://bobsbrain.github.io/pocket-deckfinder/** – auf dem Handy über „Zum Startbildschirm hinzufügen“ auch als App und ohne Internet.
+
 ## Loslegen
 
-Das Tool läuft komplett im Browser, ohne Server und ohne Bauen:
+Das Tool läuft komplett im Browser. So startest du es auf dem eigenen Rechner:
 
 ```bash
 npm start          # oder: python3 -m http.server 8123 --directory app
@@ -29,7 +31,7 @@ npm run test:ui    # alle Oberflächentests, etwa fünf Minuten
 | `sim/` | Der Simulator für die Kommandozeile: Decks gegeneinander antreten lassen, Listen optimieren, KI trainieren. |
 | `data/` | Kartendaten, KI-Gewichte (`v5d.json`, `v5b.json`) und die Suche nach neuen Kombinationen. |
 | `data/ltcg/` | Turnierdaten und alles, was darauf aufbaut: Meta, Prognose, Eichung, Bewertung der Decks. |
-| `tool/` | Bau der Tool-Daten, Decktexte und alle Tests. |
+| `tool/` | Bau der Tool-Daten, Decktexte, die öffentliche Seite (`seite/`, `seite_bauen.js`) und alle Tests. |
 
 ## Wichtige Befehle
 
@@ -43,6 +45,7 @@ Alle aus dem jeweils genannten Ordner starten.
 | Wurde eine Kombination schon gespielt? | in `data/ltcg`: `python3 belege.py "Hoopa ex + Mega Absol ex"` |
 | Karte nachschlagen | in `data`: `python3 karten.py q 20640` |
 | Daten des Tools neu bauen | in `tool`: `node build_v2.js` |
+| Öffentliche Seite bauen, prüfen und hochladen | `tool/seite_hochladen.sh` |
 
 Python braucht die Pakete aus `requirements.txt`. Der Simulator nutzt mit der Umgebungsvariable `W=4` vier Prozessorkerne.
 
