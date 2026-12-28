@@ -8,6 +8,8 @@ const {CARDS}=E, SIZE=20;
 const LT={G:0,R:1,W:2,L:3,P:4,F:5,D:6,M:7,C:8,N:9};
 const byName=new Map(); CARDS.forEach((c,i)=>{ if(!byName.has(c.name)) byName.set(c.name,[]); byName.get(c.name).push(i); });
 const trainer=n=>(byName.get(n)||[])[0];
+/* Eingeschränkter Kartenpool, zum Beispiel für den Limitierten Kampf: nur diese Kartenindizes sind erlaubt, null = alle */
+let FREI=null; const frei=i=>!FREI||FREI.has(i), setPool=s=>{ FREI=s?new Set(s):null; };
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const MON=[...new Set(CARDS.filter(c=>c.P||c.fossil).map(c=>c.name))].sort((a,b)=>b.length-a.length);
 const MON_RE=new RegExp('(?<![A-Za-zé])('+MON.map(esc).join('|')+')(?![A-Za-zé])','g');
@@ -25,7 +27,7 @@ function trainerPool(poke,ez){
   const some=f=>cs.some(f), eevee=E.nid('Eevee'), pre=new Set(cs.map(c=>c.from)), end=[...new Map(cs.filter(c=>!pre.has(c.n)).map(c=>[c.n,c])).values()], halb=f=>2*end.filter(f).length>=end.length;
   const typ=t=>c=>c.ty===t||c.ty2===t, nutzt=t=>ty.has(t)&&(!ez||ez.includes(t)||halb(typ(t))||end.some(c=>typ(t)(c)&&(c.mega||(t===8&&/ ex$/.test(c.name)))));
   CARDS.forEach((c,i)=>{
-    if(c.P||c.fossil||seen.has(c.n)) return; seen.add(c.n);
+    if(c.P||c.fossil||!frei(i)||seen.has(c.n)) return; seen.add(c.n);
     if(SKIP.has(c.name)||c.name==='Draco Meteor') return;
     const x=c.text||'', named=(x.replace(/Special Conditions?/g,'').match(MON_RE)||[]).filter(n=>n!==c.name);
     if(c.name==='Eevee Bag'){ if(!some(d=>d.from===eevee)) return; }
@@ -59,7 +61,7 @@ function energyOf(cards){
 }
 const pre=i=>CARDS[i].from<0?[]:byName.get(E.NAMES[CARDS[i].from])||[];
 const strength=i=>E.pw(i)+CARDS[i].hp*0.15+(CARDS[i].ab?6:0);
-const bestPre=i=>pre(i).slice().sort((a,b)=>strength(b)-strength(a))[0];
+const bestPre=i=>pre(i).filter(frei).sort((a,b)=>strength(b)-strength(a))[0];
 /* Entwicklungslinie: [[Karte, mindestens, höchstens], ...] oder null, wenn eine Vorstufe fehlt */
 function line(i,min){
   const c=CARDS[i]; min=min||1;
@@ -67,18 +69,18 @@ function line(i,min){
   const a=bestPre(i); if(a===undefined) return null;
   if(CARDS[a].fossil||c.stage===1) return [[a,2,2],[i,min,2]];
   const b=bestPre(a); if(b===undefined) return null;
-  return [[b,2,2],[a,0,2],[i,min,2]];
+  return [[b,2,2],[a,frei(trainer('Rare Candy'))?0:2,2],[i,min,2]]; /* ohne Sonderbonbon im Kartenpool geht es nur über die Phase 1 */
 }
 /* bis zu drei Alternativen gleichen Namens, damit der Optimierer die beste Vorstufe wählen kann */
 function variants(i){
   const c=CARDS[i]; if(!CARDS.some(d=>d.P&&d.from===c.n)) return [i];
-  const l=(byName.get(c.name)||[]).filter(x=>CARDS[x].stage===c.stage).sort((a,b)=>strength(b)-strength(a)).slice(0,3);
+  const l=(byName.get(c.name)||[]).filter(x=>CARDS[x].stage===c.stage&&frei(x)).sort((a,b)=>strength(b)-strength(a)).slice(0,3);
   return [...new Set([i,...l])];
 }
 /* starke Basis-Pokémon, die mit der Energie des Decks angreifen können (ranked: Kartenindizes, beste zuerst) */
 function techs(ez,used,ranked,n){
   const names=new Set(used.map(i=>CARDS[i].n)), r=[];
-  for(const i of ranked){ const c=CARDS[i]; if(c.stage!==0||names.has(c.n)) continue; if(!c.atks.some(a=>a.cl.every(([t])=>t>7||ez.includes(t)))) continue; r.push(i); names.add(c.n); if(r.length>=n) break; }
+  for(const i of ranked){ const c=CARDS[i]; if(c.stage!==0||!frei(i)||names.has(c.n)) continue; if(!c.atks.some(a=>a.cl.every(([t])=>t>7||ez.includes(t)))) continue; r.push(i); names.add(c.n); if(r.length>=n) break; }
   return r;
 }
 
@@ -173,7 +175,7 @@ class Optimizer{
 }
 /* Wert des 1. und 2. Exemplars jeder Trainerkarte gegenüber der üblichen Zahl: was fehlt oder schadet zählt mit neg, was darüber hinausgeht mit pos (Punkte geteilt durch skala) */
 function bonusOf(v,ref,neg,pos,skala){ const o={}; for(const q in v){ const f=n=>{ const d=v[q]*(n-(ref[q]||0)); return d*(d<0?neg:pos)/skala; }; o[q]=[f(1)-f(0),f(2)-f(1)]; } return o; }
-return {byName,trainer,trainerPool,energyOf,line,variants,techs,Optimizer,bonusOf};
+return {byName,trainer,setPool,trainerPool,energyOf,line,variants,techs,Optimizer,bonusOf};
 }
 if(typeof module!=='undefined'&&module.exports) module.exports=install; else root.PFinder=install;
 })(typeof globalThis!=='undefined'?globalThis:this);

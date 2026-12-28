@@ -144,7 +144,7 @@ function calc(s,p,a,i,x,ctx){ const o=1-p, d=s.p[o].m[i]; if(!d||x<=0) return 0;
   const b=sab(s,d); if(b){ if(b.safeEx&&CARDS[a.c].ex) return 0; if(b.disg&&!d.dg) return ctx.est?x*0.5:-1; }
   if(ctx.est&&b){ if(b.cPrev) x*=0.5; else if(b.cRed) x=x*0.5+Math.max(0,x-b.cRed)*0.5; }
   return x; }
-function benchSafe(s,o,d,i){ if(i===0) return false; if(s.stad&&stadN(s)===K['Sunken Temple']) return true; if(d.t&&hasTool(d,K['Protective Poncho'])) return true; const b=sab(s,d); return !!(b&&b.bShield); }
+function benchSafe(s,o,d,i,eigen){ if(i===0) return false; if(!eigen&&s.stad&&stadN(s)===K['Sunken Temple']) return true; /* der Tempel hält nur Schaden durch den Gegner ab */ if(d.t&&hasTool(d,K['Protective Poncho'])) return true; const b=sab(s,d); return !!(b&&b.bShield); }
 function hit(s,p,i,x,ctx){ // wendet Angriffsschaden an (p Angreifer)
   const o=1-p, d=s.p[o].m[i], a=ctx.a; if(!d) return 0; let v=calc(s,p,a,i,x,ctx); if(v===0) return 0;
   if(v===-1){ d.dg=1; return 0; }
@@ -158,7 +158,7 @@ function hit(s,p,i,x,ctx){ // wendet Angriffsschaden an (p Angreifer)
     if(d.t){ const f=tn=>{ if(tn===K['Rocky Helmet']) ctx.back+=20; else if(tn===K['Poison Barb']) ctx.backP=1; else if(tn===K['Giant Bomb']&&v>=120) ctx.back+=80; else if(tn===K['Dark Pendant']&&isType(CARDS[d.c],6)) handToDeck(s,p,1); }; f(CARDS[d.t-1].n); if(d.t2) f(CARDS[d.t2-1].n); } }
   return v; }
 function rawDmg(s,o,i,x,src){ // Schaden durch Fähigkeiten/Trainer (keine Attacke)
-  const d=s.p[o].m[i]; if(!d||x<=0) return; if(src!=='self'&&benchSafe(s,o,d,i)) return; d.d+=x; }
+  const d=s.p[o].m[i]; if(!d||x<=0) return; if(src!=='self'&&benchSafe(s,o,d,i,src==='eigen')) return; d.d+=x; }
 /* Vorgegebene Münzwürfe: Die Suche rechnet damit alle Fälle genau durch (FP = Folge 1 Kopf / 0 Zahl, FI = nächster Wurf, FD = höchstens so viele Würfe aufzählen). */
 let FP=null,FI=0,FD=3; const flips=(P,d)=>{ FP=P; FI=0; if(d) FD=d; };
 function flip1(){ if(FP){ const k=FI++; if(k<FP.length) return FP[k]===1; if(k<FD){ FP.push(1); return true; } } return rnd()<0.5; }
@@ -434,9 +434,9 @@ const AR=[
  [/^This attack also does (\d+) damage to each of your opponent's Benched Pokémon that has damage on it\./,(m,A)=>{const d=N(m[1]);A.ex=d*0.6;A.X.push(x=>{for(let i=1;i<4;i++){const y=x.s.p[1-x.p].m[i];if(y&&y.d>0) hit(x.s,x.p,i,d,x);}});}],
  [/^This attack also does (\d+) damage to each of your opponent's Benched Pokémon that has any Energy attached\./,(m,A)=>{const d=N(m[1]);A.ex=d*0.6;A.X.push(x=>{for(let i=1;i<4;i++){const y=x.s.p[1-x.p].m[i];if(y&&y.e) hit(x.s,x.p,i,d,x);}});}],
  [/^This attack also does (\d+) damage to each of your opponent's Benched Pokémon\./,(m,A)=>{const d=N(m[1]);A.ex=d*1.2;A.X.push(x=>{for(let i=1;i<4;i++) hit(x.s,x.p,i,d,x);});}],
- [/^This attack also does (\d+) damage to each of your Benched Pokémon\./,(m,A)=>{const d=N(m[1]);A.X.push(x=>{for(let i=1;i<4;i++) if(x.s.p[x.p].m[i]) rawDmg(x.s,x.p,i,d);});}],
- [/^This attack also does (\d+) damage to 1 of your (?:Benched )?Pokémon\./,(m,A)=>{const d=N(m[1]);A.X.push(x=>{const pl=x.s.p[x.p];let b=-1,bv=-1;for(let i=1;i<4;i++) if(pl.m[i]){const r=remHP(x.s,x.p,pl.m[i]);if(r>bv){bv=r;b=i;}}if(b>0) rawDmg(x.s,x.p,b,d);});}],
- [/^This Pokémon also does (\d+) damage to itself and (\d+) damage to all Benched Pokémon \(both yours and your opponent's\)\./,(m,A)=>{const d=N(m[1]),k=N(m[2]);A.ex=k*0.5;A.X.push(x=>{x.a.d+=d;for(let i=1;i<4;i++){hit(x.s,x.p,i,k,x);if(x.s.p[x.p].m[i]) rawDmg(x.s,x.p,i,k);}});}],
+ [/^This attack also does (\d+) damage to each of your Benched Pokémon\./,(m,A)=>{const d=N(m[1]);A.X.push(x=>{for(let i=1;i<4;i++) if(x.s.p[x.p].m[i]) rawDmg(x.s,x.p,i,d,'eigen');});}],
+ [/^This attack also does (\d+) damage to 1 of your (?:Benched )?Pokémon\./,(m,A)=>{const d=N(m[1]);A.X.push(x=>{const pl=x.s.p[x.p];let b=-1,bv=-1;for(let i=1;i<4;i++) if(pl.m[i]){const r=remHP(x.s,x.p,pl.m[i]);if(r>bv){bv=r;b=i;}}if(b>0) rawDmg(x.s,x.p,b,d,'eigen');});}],
+ [/^This Pokémon also does (\d+) damage to itself and (\d+) damage to all Benched Pokémon \(both yours and your opponent's\)\./,(m,A)=>{const d=N(m[1]),k=N(m[2]);A.ex=k*0.5;A.X.push(x=>{x.a.d+=d;for(let i=1;i<4;i++){hit(x.s,x.p,i,k,x);if(x.s.p[x.p].m[i]) rawDmg(x.s,x.p,i,k,'eigen');}});}],
  [/^1 of your opponent's Pokémon is chosen at random (\d) times\. For each time a Pokémon was chosen, do (\d+) damage to it\./,(m,A)=>{const n=N(m[1]),d=N(m[2]);A.rand=1;A.sn=n*d*0.75;const dr=/Draco Meteor/.test(A.name);A.X.push(x=>{randHits(x,n+(dr?x.s.p[x.p].drayd===x.s.turn?1:0:0),d,0);});}],
  [/^1 of your opponent's Pokémon is chosen at random for each \[(\w)\] Energy attached to this Pokémon\. For each time a Pokémon was chosen, do (\d+) damage to it\./,(m,A)=>{const t=LT[m[1]],d=N(m[2]);A.rand=1;A.scale=1;A.D.push(x=>{x.snE=eCnt(x.a.e,t)*d*0.75;});A.sn=d;A.X.push(x=>{randHits(x,eCnt(x.a.e,t),d,0);});}],
  [/^1 of your opponent's Pokémon is chosen at random\. Do (\d+) damage to it\./,(m,A)=>{const d=N(m[1]);A.rand=1;A.sn=d*0.8;A.X.push(x=>{randHits(x,1,d,0);});}],
