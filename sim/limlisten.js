@@ -1,0 +1,12 @@
+/* Listen für den eingeschränkten Kartenpool (Limitierter Kampf) abstimmen: node limlisten.js <pool.json> <feld.json> <kerne.json> <aus.json> [von] [bis]
+   Kern: {name, ez, mons:[q,...], start:[20 Karten]|null}. Vorwissen über Trainerkarten: data/ltcg/lim/vorwissen.json (Einsatz im Turnier „Dual Fusion only“, 303 Listen).
+   Hängt an und setzt fort (Schlüssel name|ez). env LWF, EPC (KI), RO (Optimierer), SEED, W */
+const WURZEL=require('path').resolve(__dirname,'..')+'/', fs=require('fs'); const {EvalPool}=require('./evalpool.js'), {E}=require('./lib.js'), F=require(WURZEL+'app/finder.js')(E), {CARDS}=E, I=q=>E.BYQ.get(q).i, J=f=>JSON.parse(fs.readFileSync(f));
+const [,,PF,FF,KF,OUT,VON,BIS]=process.argv; F.setPool(J(PF).q.map(I)); const K=J(KF).slice(+VON||0,BIS?+BIS:undefined), field=J(FF).map(d=>({name:d.k,cards:d.q.map(I),ez:d.ez,w:d.w||1})), PR=J(WURZEL+'data/ltcg/lim/vorwissen.json'), RO=Object.assign({rounds:4,lists:40,per:24,finals:5,p1:10,p2:24},JSON.parse(process.env.RO||'{}'));
+let out=[]; try{ out=J(OUT); }catch{}
+(async()=>{ const P=new EvalPool(field,+(process.env.W||4)); for(const k of K){ const key=k.name+'|'+k.ez; if(out.some(x=>x.key===key)) continue; const t0=Date.now(); E.setSeed(+(process.env.SEED||23)+out.length);
+  const core=[]; let ok=true; for(const q of k.mons){ const l=F.line(I(q),1); if(!l){ ok=false; break; } for(const x of l) if(!core.some(y=>y[0]===x[0])) core.push(x.slice()); } if(!ok){ console.log(key,'Vorstufe fehlt'); continue; }
+  const have=new Set(core.map(x=>x[0])), start=k.start?k.start.map(I):null; if(start) for(const i of new Set(start)) if(CARDS[i].P&&!have.has(i)){ core.push([i,0,2]); have.add(i); }
+  try{ const o=new F.Optimizer(P,k.ez,core,[],start,out.length*31+(+(process.env.SEED||5)),PR,3000,1200,-0.02,null), R=await o.run(RO); if(!R||!R.length) throw new Error('keine Liste');
+    out.push({key,name:k.name,ez:k.ez,mons:k.mons,best:R.map(x=>({wr:x.wr,se:x.se,q:x.cards.map(i=>CARDS[i].q),st:!!x.start})),sek:Math.round((Date.now()-t0)/1000)}); fs.writeFileSync(OUT,JSON.stringify(out)); const g=new Map(); for(const i of R[0].cards) g.set(CARDS[i].de||CARDS[i].name,(g.get(CARDS[i].de||CARDS[i].name)||0)+1); console.log((100*R[0].wr).toFixed(1),'±'+(196*R[0].se).toFixed(1),key,((Date.now()-t0)/1000).toFixed(0)+'s |',[...g].map(([n,c])=>c+' '+n).join(', ')); }catch(e){ console.log(key,'Fehler',e.stack.slice(0,300)); } }
+  P.close(); console.log('LIMLISTEN FERTIG'); process.exit(0); })();

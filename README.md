@@ -7,7 +7,7 @@ Findet starke Decks für Pokémon-Sammelkartenspiel-Pocket und erzeugt auf Knopf
 ## Was es kann
 
 - **Decks und neue Decks:** Meta-Decks aus aktuellen Turnieren, vergessene Decks und eigene Kombinationen, die noch niemand oder kaum jemand gespielt hat. Zu jedem gibt es die erwartete Siegquote, Spieltipps, das beste Startpokémon und den QR-Code.
-- **Meta:** Rangliste für lange Siegesserien, für Beständigkeit und für Turniere, eine Prognose für die nächste Woche, eine eigene Gegnermischung und ein Spieltagebuch.
+- **Meta:** Rangliste für lange Siegesserien, für Beständigkeit, für Turniere und für den schnellsten Aufstieg in den Meisterball, eine Prognose für die nächste Woche, eine eigene Gegnermischung und ein Spieltagebuch.
 - **Gegner erkennen:** Gesehene Pokémon antippen und erfahren, welches Deck der Gegner wahrscheinlich spielt und welche Karten noch kommen.
 - **Finden:** Sucht im Browser nach neuen Listen, zum Beispiel rund um ein bestimmtes Pokémon.
 - **Bauen:** Deck aus einem QR-Bild oder Code einlesen, testen, verbessern, fehlende Karten ersetzen und als Bild oder Link teilen.
@@ -65,7 +65,7 @@ Python braucht die Pakete aus `requirements.txt`. Der Simulator nutzt mit der Um
 
 1. In `data/ltcg` einmal das Archiv `roh/rohdaten_c1_c2.tar.xz` entpacken (`tar -xJf roh/rohdaten_c1_c2.tar.xz`).
 2. `python3 hol_neu.py` lädt alle Turniere nach, die noch fehlen. Es hält die Grenze von 50 Abfragen in 5 Minuten selbst ein.
-3. `./erneuern.sh` rechnet sie in Eichung, Gegnerfeld, Rangliste und Wochenprognose ein. Neue Listen spielen dabei gegen das ganze Feld.
+3. `./erneuern.sh` rechnet sie in Eichung, Gegnerfeld, Rangliste und Wochenprognose ein. Neue Listen spielen dabei gegen das ganze Feld. Meldet es neue Gegner im Feld, spielt `./neue_gegner.sh` die fehlenden Partien nach.
 4. `./bewerten.sh` bewertet die neuen Decks und die Comebacks mit dem frischen Stand.
 5. In `tool`: `node build_v2.js`, `node wirkung.js "$PWD/wirkung.json" 6` und noch einmal `node build_v2.js`.
 

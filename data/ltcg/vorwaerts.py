@@ -17,7 +17,7 @@ try:
     shutil.copy(H+'modell6.py',O); neu={}; N=[]
     for i,l in enumerate(L2):
         if l[4]<=T: neu[i]=len(N); N.append(l)
-    json.dump({**D,'L':N,'M':[[neu[a],neu[b],y] for a,b,y in M2 if a in neu and b in neu]},open(O+'alle.json','w')); os.chdir(O); os.environ.update(SIMS='s910',OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',SDS='[{"mon":0.06,"stage":0.03,"arch":0.06,"rest":0.12,"lw":1.0}]')
+    json.dump({**D,'L':N,'M':[[neu[a],neu[b],y] for a,b,y in M2 if a in neu and b in neu]},open(O+'alle.json','w')); os.chdir(O); os.environ.update(SIMS='s910',OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',SDS='[{"mon":0.035,"stage":0.015,"arch":0.05,"rest":0.045,"lw":1.0}]')
     subprocess.run([sys.executable,'modell6.py'],check=True,stdout=subprocess.DEVNULL); sys.argv=['modell6.py']; src=open('modell6.py').read().split("PR=[(i,j,w/n,n,o/n)")[0].replace('__file__',repr(O+'modell6.py'))
     with contextlib.redirect_stdout(io.StringIO()): exec(src)
     E=json.load(open('eichung6.json')); SK6=json.load(open('skill6.json'))

@@ -22,7 +22,7 @@ def skill():
             if k in keys: r.append(n); c.append(keys[k]); v.append(s)
             r.append(n); c.append(nd+pl[L[i][2]]); v.append(s)
         y.append(x)
-    X=sp.csr_matrix((v,(r,c)),shape=(len(M),nd+len(pl)),dtype=float); y=np.array(y); lam=np.concatenate([np.full(nd,1/0.25**2),np.full(len(pl),1/0.4**2)])
+    X=sp.csr_matrix((v,(r,c)),shape=(len(M),nd+len(pl)),dtype=float); y=np.array(y); SKSD=float(os.environ.get('SKILLSD','0.28')); lam=np.concatenate([np.full(nd,1/0.25**2),np.full(len(pl),1/SKSD**2)])
     def f(b):
         z=X@b; p=sg(z); return (np.logaddexp(0,z)-y*z).sum()+0.5*(lam*b*b).sum(), X.T@(p-y)+lam*b
     b=minimize(f,np.zeros(X.shape[1]),jac=True,method='L-BFGS-B',options=dict(maxiter=500)).x; return pl,b[nd:]

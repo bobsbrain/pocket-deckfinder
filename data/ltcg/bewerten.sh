@@ -9,6 +9,7 @@ import json
 a=json.load(open('gem7/gem.json')); b=[o for o in json.load(open('loh/gem.json')) if o['k']=='Kern: Castform Sunny Form + Heatmor + Mega Blaziken ex']+json.load(open('gross/gem.json')); json.dump(a+b,open('gem.json','w')); print('gem.json:',len(a),'+',len(b),'Einträge')
 PY
 python3 tipp_real.py > /dev/null
+python3 mutau.py # Mittel und Streuung der neuen Decks unter der aktuellen Eichung
 G=gem7/umf_plus.json,umf7_neu.json,umf_gem2.json
 python3 bewertung.py kand_best.json $G,umf_best_d.json umf7_neu_b.json,umf_best_b.json best7.json > /dev/null
 python3 bewertung.py kand8.json $G,umf_best_d.json,umf8_d.json umf7_neu_b.json,umf_best_b.json,umf8_b.json best8.json > /dev/null

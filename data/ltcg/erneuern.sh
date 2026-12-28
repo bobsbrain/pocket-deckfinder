@@ -5,7 +5,7 @@
 #   cd ../../tool; node build_v2.js; node wirkung.js "$PWD/wirkung.json" 6; node build_v2.js      Tool bauen
 set -eo pipefail; cd "$(dirname "$0")"; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MODELL=6 SIMD=s910 SEL=sel; SETS="C2 C1 B4b B4a B4"; D='{"beam":14,"depth":10,"smp":2,"maxN":1000,"ds":4,"ef":7,"nch":1,"mz":3}'
 [ -d st ] && node export.js || echo "ohne Rohdaten: alle.json bleibt, wie sie ist"
-SIMS=s910 SDS='[{"mon":0.06,"stage":0.03,"arch":0.06,"rest":0.12,"lw":1.0}]' python3 modell6.py | grep "^gewählt\|^fertig" | cut -c1-260
+SIMS=s910 SDS='[{"mon":0.035,"stage":0.015,"arch":0.05,"rest":0.045,"lw":1.0}]' python3 modell6.py | grep "^gewählt\|^fertig" | cut -c1-260
 python3 seltenfit.py schreiben $SETS | tail -1; python3 seltenpkm.py schreiben $SETS | tail -1; python3 duelle.py
 python3 bestand.py > /dev/null; python3 zahlen8.py | tail -1 | cut -c1-200; python3 bau.py > /dev/null; python3 zusatz.py > /dev/null; python3 vorwaerts.py | head -1 | cut -c1-240 || true; python3 serien.py alle > /dev/null; node feld.js | grep "decken\|ACHTUNG"; python3 szen7.py heute; node listen.js
 [ -f umf_listen_neu.json ] || echo "{}" > umf_listen_neu.json
