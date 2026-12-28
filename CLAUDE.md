@@ -65,6 +65,20 @@ Die Rangliste „Aufstieg“ (`S.env.mode==='rang'` in `app.js`) rechnet aus Sie
 - Ablauf: `sim/limsuche.js` sucht Kombinationen im Pool und nennt am Ende, wie viele verschiedene es wirklich gespielt hat (nur diese Zahl darf als „geprüft“ ins Tool, `KEYS=<Datei>` schreibt sie auf, um mehrere Läufe zu vereinigen), `lim/finderkerne.py` macht daraus die Vorschläge im Finder, `sim/limlisten.js` stimmt Listen ab. `lim/feldbau.py neue.json` baut das Feld der Gegner: 40 Prozent echte Decks vom November aus `c1_kerne.json`, 50 Prozent Decks mit neuen Karten, 10 Prozent die drei Leihdecks aus `leih.json`. Diese Anteile sind geschätzt. Leihdecks enthalten Karten außerhalb des Pools (Kennzeichen `leih`). Offiziell gelten sie in allen Kampfarten, für den Limitierten Kampf selbst ist das nicht ausdrücklich bestätigt. `sim/umfeld.js` (Kandidaten) und `sim/simpaare.js` (Gegner untereinander) spielen mit neuem `SEED`, `lim/wert.py` rechnet das mit `eichung.json` in Siegquoten um. Danach `tool/limit.js`, `LIMIT=1 node ../sim/start.js …/lim/start.json 4000`, `LIMIT=1 node wirkung.js …/lim/wirkung.json 6`, noch einmal `limit.js`, dann `build_v2.js`.
 - `lim/eichung.py <Kerne> <Partien aus simpaare.js>` eicht den Simulator an den echten Einzelspielen und nennt den Gewinn gegenüber einer Rechnung ohne Simulator. Daran neue Netze messen, nicht nur am direkten Vergleich der KIs.
 - `sim/limlernen.sh` trainiert die KI auf den Pool nach (Übungsdecks: `lim/uebungsdecks.py`). Alle Karteneffekte des Pools prüft `sim/effekt_lim_test.js`. Browsertests: `tool/uilimit.js` (Seite) und `tool/uilimfind.js` (Finder und Deckbauer).
+- Eigene KI für diesen Pool: `data/v5m.json` (Feld `fx` 24 schaltet zwei Korrekturen in `app/play.js` ein: schlafende oder geschützte aktive Pokémon entwickeln sich nicht mehr automatisch, Ausrüstungen gehen auch an Pokémon, bei denen nur zählt, dass eine angelegt ist). Im direkten Duell 51,5 ±1,2 Prozent gegen `v5l.json`. `eichung.json` gehört zum Mittel aus beiden Netzen (`c1_sim_v5l.json` und `c1_sim_v5m.json`, Decks `c1_feld26.json`, Paarungen `c1_paare26.json`), darum Endwerte immer mit beiden Netzen spielen. Gewinn gegenüber einer Rechnung ohne Simulator: 28,9, mit nur einem Netz 26,6 bis 26,8.
+- `sim/ordnung.js` misst, wie gut ein Netz die Züge desselben Moments sortiert, `sim/ausspiel.js` erzeugt Übungsstellungen durch Ausspielen, `ply2` und `t2` in `play.js` schauen zwei und drei Züge weit.
+- Bekannte Schwäche: Decks mit Mimigma und Knuddeluff gewinnen im Simulator rund 27 bis 38 Prozent, im echten Turnier waren es 57,8 (64 Spiele). Mehr Vorausschau hilft nur, wenn eine Seite sie allein hat. Die Eichung gleicht das je Pokémon teilweise aus.
+
+### Stand vom 28. Dezember 2026: noch nicht fertig
+
+Der Limitierte Kampf ist gebaut, aber nicht freigeschaltet: `app/limit.json` fehlt, darum zeigt die Seite nichts davon. Das Event läuft vom 1. Januar 2027, 7 Uhr, bis 15. Januar, 6:59 Uhr (deutsche Zeit). Offen in dieser Reihenfolge:
+
+1. `sim/limkette.sh` (etwa 50 Minuten): Listen der neuen Gegner, Feld, Suche. Kurze Probe mit `KURZ=1` lief durch, der volle Lauf noch nie.
+2. Beste Kombinationen mit `sim/limlisten.js` abstimmen, dann mit neuem `SEED` und beiden Netzen gegen das Feld spielen (`sim/umfeld.js`, `sim/simpaare.js`), `lim/wert.py`, `lim/finderkerne.py` (Zahl der Kombinationen aus `keys.json`).
+3. `WAHL` und `DECKS` in `tool/texte_limit.js` schreiben (noch leer), `node tool/netzpack.js data/v5m.json app/weights_lim.json`, Seite bauen wie oben.
+4. Alle Browsertests (`tool/alle_tests.sh`), denn seit den Änderungen an `app.js`, `engine.js` und `play.js` lief nur `npm test`. Erst danach Seite und Artifact aktualisieren.
+
+Erlaubte Trainerkarten: Offiziell heißt es nur „bestimmte Trainerkarten“. Die sieben in `pool.json` stammen vom Vorgänger-Event (C1) und sollten zum Start geprüft werden.
 
 ## Booster, Teilen, Sammlung
 
