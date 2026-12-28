@@ -99,7 +99,15 @@ Erlaubte Trainerkarten: Offiziell heißt es nur „bestimmte Trainerkarten“. D
 
 Ergebnis für Entei ex mit Glurak (28. Dezember 2026): Von 43 Karten verbessert nur Schutz statt Regenbogenhöhle die Liste, und das hängt vom Gegner ab. Schutz ist stark gegen Suicune mit Turtok, im Spiegel und gegen Hoopa, schwach gegen Mega Altaria (wirkt nur auf Basis-Pokémon). Die Höhle ist stark gegen Mega Diancie und Mega Altaria, im Spiegel nutzt sie auch dem Gegner. Echte Partien reichen nicht, um das zu bestätigen. Der Simulator sagt echte Unterschiede zwischen Listen dieses Decks nur schwach voraus (Steigung 0,1 bis 0,3).
 
-Offen: Die KI spielt Sonderbonbon immer sofort (`EVOFIX` 2), auch wenn Glutexo beim Entwickeln eine Energie brächte. Ohne diesen Zwang schneiden Listen mit Sonderbonbon rund 3 bis 4 Punkte besser ab. Betrifft Decks, deren Phase 1 beim Entwickeln etwas auslöst.
+Sonderbonbon: Die KI setzte es immer sofort ein (`EVOFIX` 2), auch wenn Glutexo beim Entwickeln eine Energie brächte. Schalter 32 (`evoWahl` in `app/play.js`, also `ef` 39 statt 7) überlässt das der Suche. Er ist getestet, aber noch nicht Standard. Kein Deck im Tool oder im Feld ist betroffen, nur Listen mit Sonderbonbon und Glutexo, Phlegleon oder Amphizel.
+
+### Welches Deck ist das beste? (Stand 28. Dezember 2026)
+
+- Vorn liegen praktisch gleichauf Entei ex mit Glurak und Hoopa ex mit Mega Zobiris ex. Glurak hat kaum schlechte Paarungen und ist auch bei anderem Gegnerfeld gut. Hoopa ist stärker gegen Trikephalo, Mega Altaria und Entei, aber schwach gegen Dedenne mit Servol, Lucario und Rocara. Die Chance, dass ein bestimmtes Deck wirklich das beste ist, liegt für keines über etwa 15 Prozent.
+- Beste gefundene Hoopa-Fassung: 2 Hoopa ex, je 1 Mega Zobiris ex, Darkrai ex und Servol ex, dazu Sabrina statt X-Initiative und Pokémon-Center-Dame (`#bauen/D5iWnpiWnpiWqJiWqJiXKpiXwJiXwJiX8piY4piaXpiapJiapJibgJiccJiccAUAD0YALv4AS74AUKAAUKABBw`). Diese Pokémon standen zusammen nur in 4 von 69.014 Turnierlisten.
+- Unterschiede zwischen Listen desselben Decks sind in echten Partien klein (Streuung höchstens 1 bis 2 Punkte). Der Simulator sagt sie nur schwach voraus: Steigung 0,19 ±0,09 aus 2.792 Listen und 12.084 Partien (`listentest.py steigung`). Drei Punkte Vorsprung im Simulator sind also echt etwa ein halber.
+- `echtrang.py` ordnet Pokémon-Zusammenstellungen nur nach echten Partien.
+- `arch.js` lässt Energien weg, die kein Pokémon der Liste braucht. Vorher hatte Honweisel mit Pottrott durch den Eintrag eines Spielers fälschlich Metall dabei.
 
 Der Finder bietet Trainerkarten eines Energietyps nur an, wenn das Deck ihn wirklich spielt (`trainerPool` in `app/finder.js`, Test `tool/pooltest.js`).
 

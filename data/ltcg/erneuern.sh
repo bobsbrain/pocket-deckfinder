@@ -11,4 +11,4 @@ python3 bestand.py > /dev/null; python3 zahlen8.py | tail -1 | cut -c1-200; pyth
 [ -f umf_listen_neu.json ] || echo "{}" > umf_listen_neu.json
 CFG="$D" LWF=v5d.json SEED=${SEED:-4711} W=${W:-4} SCHON=umf7_listen_plus.json node ../../sim/umfeld.js listen_c2.json feld_c2.json umf_listen_neu.json 8 | tail -1
 python3 pool7.py umf7_listen_plus.json umf7_listen.json,umf_feld_d.json,umf_listen_neu.json
-python3 rang.py umf7_listen_plus.json umf7_kand2.json > /dev/null; python3 szen7.py 7 | tail -2 | cut -c1-420; python3 rang.py umf7_listen_plus.json umf7_kand2.json > /dev/null; python3 auswahl.py 10 | head -12
+python3 rang.py umf7_listen_plus.json umf7_kand2.json > /dev/null; python3 szen7.py 7 | tail -2 | cut -c1-420; python3 rang.py umf7_listen_plus.json umf7_kand2.json > /dev/null; python3 auswahl.py 10 | sed -n 1,12p

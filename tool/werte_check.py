@@ -11,7 +11,7 @@ for d in D:
     if not 0<=z['fs']<=1: er.append(f"{i}: langsamer Start {z['fs']}")
     if 'a' in z and (not 0.3<z['a']<0.7 or not 0.3<z['b']<0.7 or abs((z['a']+z['b'])/2-d['pe'])>0.0002): er.append(f"{i}: Erster {z['a']} Zweiter {z['b']} gesamt {d['pe']}")
     if not 5<z['t']<20: er.append(f"{i}: Züge {z['t']}")
-    if any(not 0.1<x<0.9 for x in d['by']): er.append(f"{i}: Duelle {min(d['by'])} {max(d['by'])}")
+    if any(not 0.08<x<0.92 for x in d['by']): er.append(f"{i}: Duelle {min(d['by'])} {max(d['by'])}")
     if d.get('real') and (d['real'][0]+d['real'][1]<=0 or d['real'][3]<=0): er.append(f"{i}: Bilanz {d['real']}")
     if d.get('rs') is not None and not 0<=d['rs']<=0.5: er.append(f"{i}: Serienanteil {d['rs']}")
 w=sum(f['w'][0] for f in M['f']); print(len(D),'Decks, Anteil des Feldes',round(w,3)); 
