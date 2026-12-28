@@ -47,6 +47,7 @@ if __name__=='__main__':
         if best is None or ll>best[0]: best=(ll,(tm,tr,tp),b,H)
     ll,(tm,tr,tp),b,H=best; C=np.linalg.inv(H); se=np.sqrt(np.diag(C)); T.sort(reverse=True); print('Streuungen Pokémon %.2f, Deck %.2f, Leute %.2f | nächstbeste:'%(tm,tr,tp),[(round(t[0]-ll,1),)+t[1:] for t in T[1:6]])
     print('Steigung Deck %.2f ±%.2f, Paarung %.2f ±%.2f, Können %.2f ±%.2f'%(b[0],se[0],b[1],se[1],b[2],se[2]))
+    Xo=X.copy(); Xo[:,:2]=0; ohne=max(laplace(y,np.zeros(N),Xo,lam(*t[1:]))[0] for t in T[:1]+[(0,a,b_,c_) for a in (0.1,0.2,0.3) for b_ in (0.1,0.3) for c_ in (0.2,0.35)]); print('Randwahrscheinlichkeit %.1f, ohne Simulator %.1f: Gewinn %.1f'%(ll,ohne,ll-ohne))
     um=dict(zip(mons,b[3:3+len(mons)])); ur=b[3+len(mons):3+len(mons)+n]; cnt=np.abs(A).sum(0); print('Pokémon (Punkte):',', '.join(f'{m} {25*v:+.1f} ({int(cnt[mi[m]])})' for m,v in sorted(um.items(),key=lambda x:-abs(x[1]))[:24]))
     u=np.array([sum(um[m] for m in f['k'].split(' + ')) for f in F])+ur; ges=b[0]*D+u; ges=ges-(ges*w).sum()/w.sum(); erg=[]
     for i in np.argsort(-ges):

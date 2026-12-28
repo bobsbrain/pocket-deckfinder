@@ -25,7 +25,7 @@ def rechne(K,RR,UM,aus=None,zeig=20):
         if i<nf: by[i]=0.5
         nn=d.get('n') or sum(R[min(i,j),max(i,j)][1] for j in range(nf) if j!=i); pe=float((by*w).sum()/w.sum()); se=25*math.sqrt(vu[i]+(E['se'][0]*(D[i]-(D[:nf]*w).sum()/w.sum()))**2+E['sd']**2*4/max(nn,1))
         out[d['k']+'#'+str(d.get('r','feld'))]=dict(k=d['k'],q=d['q'],ez=d['ez'],pe=round(pe,4),se=round(se,1),by=[round(float(x),4) for x in by],n=int(nn),roh=round(float(sg(D[i])),4),u=round(float(25*u[i]),1))
-    if aus: json.dump(dict(feld=[f['k'] for f in F],d=out),open(aus,'w'),ensure_ascii=False)
+    if aus: json.dump(dict(feld=[f['k'] for f in F],fa=[round(float(x),4) for x in D[:nf]],fo=[round(float(x),4) for x in u[:nf]],t=round(sr*sr,4),d=out),open(aus,'w'),ensure_ascii=False) # fa, fo, t braucht der Finder im Tool (limEich in app.js)
     for k,v in sorted(out.items(),key=lambda x:-x[1]['pe'])[:zeig]:
         s=sorted(zip(v['by'],w)); t=0; a=0
         for b,x in s:
