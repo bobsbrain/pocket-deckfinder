@@ -1,8 +1,8 @@
 /* Texte und Auswahl für die Seite „Limitierter Kampf“ (limit.js). Schlüssel wie in data/ltcg/lim/wert.json: 'Kern#Nummer'. Jeder Spieltipp ist gegen den Kartentext geprüft (python3 data/karten.py q <Nummer>). */
-const NAMEN={'Azumarill + Lopunny + Raboot':'Azumarill, Schlapor und Kickerlo'};
+const NAMEN={'Azumarill + Lopunny + Raboot':'Azumarill, Schlapor und Kickerlo','Eiscue + Lugia ex + Piplup ex':'Leihdeck Lugia ex','Fuecoco ex + Mega Delphox ex + Torkoal':'Leihdeck Mega Fennexis ex','Bisharp + Gholdengo + Liepard':'Leihdeck Astor'};
 /* {se} füllt limit.js: üblicher Fehler der ausgewählten Decks */
 const TXT='Zu den neuen Karten gibt es in diesem Format noch keine echten Ergebnisse. Die Werte stammen aus dem Simulator, geeicht an rund 1.000 Spielen eines großen Turniers, das im November nur mit „Duale Fusion“ gespielt wurde. Rechne mit etwa ±{se} Punkten.';
-const FELD='Das ist eine Schätzung, denn in diesem Format hat noch niemand gespielt. 45 von 100 Gegnern spielen darin ein Deck, das schon im November beliebt war, die anderen eins mit den neuen Karten. Dazu zählen Decks wie die drei Leihdecks (Lugia ex, Mega Fennexis ex und Astor) und die stärksten Funde aus der eigenen Suche.';
+const FELD='Das ist eine Schätzung, denn in diesem Format hat noch niemand gespielt. 40 von 100 Gegnern spielen darin ein Deck, das schon im November beliebt war, 50 eins mit den neuen Karten und 10 eins der drei Leihdecks. Die neuen Decks stammen aus Ratgebern und aus der eigenen Suche.';
 /* Geprüft gegen pool.json (28 Trainerkarten) und c1.json: Siegquoten der Listen mit der Karte gegen Listen ohne sie: Honig 42,7, Trank 43,4, X-Initiative 52,5, Evolith 52,7 */
 const ANDERS=['Sonderbonbon fehlt. Ein Phase-2-Pokémon braucht seine Zwischenstufe und kommt frühestens in deinem dritten Zug ins Spiel.',
  'Sabrina und Zyrus fehlen. Von den Trainerkarten holt nur Blaus Provokation ein Pokémon von der gegnerischen Bank, und auch nur, wenn du Bisaflor, Glurak, Turtok oder Tauboss im Spiel hast. Verletzte Pokémon sind auf der Bank deshalb recht sicher.',

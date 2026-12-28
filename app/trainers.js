@@ -15,8 +15,12 @@ const attE=(m,t,n)=>{ m.e=(m.e+eOne(t)*n)|0; };
 const healT=(k,f)=>({can:(s,p)=>dam(s,p,f).length>0,tg:(s,p)=>dam(s,p,f),run:(s,p,t)=>heal(s,s.p[p].m[t],k)});
 const boost=(n,f,k)=>({pre:1,can:(s,p)=>!f||f(CARDS[A(s,p).c]),run:(s,p)=>mod(s,p,ca=>(!f||f(ca))?n:0)});
 const shield=(n,f)=>({can:(s,p)=>own(s,p,(m,c)=>!f||f(c)).length>0,run:(s,p)=>prot(s,p,{f:(cd)=>(!f||f(cd))?n:0})});
-const oneHead=(s,p)=>coin(s,p);
-const tilTails=(s,p)=>{ let h=0; while(h<12&&coin(s,p)) h++; return h; };
+/* Monetigo (Luxury Coin): Wer es im Spiel hat, darf einmal pro Zug alle Münzen einer eigenen Trainerkarte neu werfen. neuWurf verbraucht das */
+const luxDa=(s,p)=>{ const pl=s.p[p]; if(pl.lux===s.turn||s.cur!==p) return false; for(let i=0;i<4;i++){ const m=pl.m[i],b=m&&E.sab(s,m); if(b&&b.lux) return true; } return false; };
+const neuWurf=(s,p)=>{ if(!luxDa(s,p)) return false; s.p[p].lux=s.turn; return true; };
+const oneHead=(s,p)=>coin(s,p)||(neuWurf(s,p)&&coin(s,p));
+const wieder=(s,p,wurf,schlecht)=>{ const h=wurf(); return schlecht(h)&&neuWurf(s,p)?wurf():h; };
+const tilTails=(s,p)=>wieder(s,p,()=>{ let h=0; while(h<12&&coin(s,p)) h++; return h; },h=>h<1);
 const vals=E.vals=(s,p,c)=>{ // grober Kartenwert für Auswahl (Serenas Wahl, Kommunikation ...)
   const f=E.cardNeed; return f?f(s,p,c):1; };
 const best=(s,p,L)=>{ let b=-1,bv=-1e9; for(const c of L){ const v=vals(s,p,c); if(v>bv){bv=v;b=c;} } return b; };
@@ -40,16 +44,16 @@ const T={
 'Elemental Switch':{can:(s,p)=>energies(s,p,t=>t>=1&&t<=3).length>0,tg:(s,p)=>energies(s,p,t=>t>=1&&t<=3),run:moveE},
 'Squirt Bottle':{auto:1,can:(s,p)=>eCnt(O(s,p).e,1)>0,run:(s,p)=>dropE(s,1-p,O(s,p),1,1)},
 'Prank Spinner':{can:(s,p)=>s.p[1-p].hand.length>=s.p[p].hand.length+2,run:(s,p)=>{const a=s.p[p].hand.length,b=s.p[1-p].hand.length;if(ri(a+b)<b) handToDeck(s,1-p,1);else handToDeck(s,p,1);}},
-'Hitting Hammer':{auto:1,info:1,can:(s,p)=>O(s,p).e!==0,run:(s,p)=>{if(s.sim){s.p[p].bn+=5;return;}const x=coin(s,p),y=coin(s,p);if(x&&y) dropRand(s,1-p,O(s,p),1);}},
+'Hitting Hammer':{auto:1,info:1,can:(s,p)=>O(s,p).e!==0,run:(s,p)=>{if(s.sim){s.p[p].bn+=5;return;}if(wieder(s,p,()=>{const x=coin(s,p),y=coin(s,p);return x&&y;},h=>!h)) dropRand(s,1-p,O(s,p),1);}},
 'Flame Patch':{can:(s,p)=>eCnt(s.p[p].ed,1)>0&&isType(CARDS[A(s,p).c],1),run:(s,p)=>{const pl=s.p[p];pl.ed=(pl.ed-eOne(1))|0;attE(A(s,p),1,1);}},
 "Clemont's Backpack":{pre:1,can:(s,p)=>nm('Magneton','Heliolisk')(CARDS[A(s,p).c]),run:(s,p)=>{const f=nm('Magneton','Heliolisk');const g=ca=>f(ca)?20:0;g.all=1;mod(s,p,g);}},
 'Quick-Grow Extract':{can:(s,p)=>s.turn>2&&growT(s,p).length>0,tg:(s,p)=>growT(s,p),info:1,run:(s,p,t)=>evoFromDeck(s,p,t,c=>isType(c,0))},
-'Lucky Ice Pop':{can:(s,p)=>A(s,p).d>0,run:(s,p,t,ci)=>{const h=heal(s,A(s,p),20);if(h>0){if(s.sim) s.p[p].bn+=5;else if(coin(s,p)){const pl=s.p[p];const k=pl.disc.lastIndexOf(ci);if(k>=0&&pl.hand.length<10){pl.disc.splice(k,1);pl.hand.push(ci);}}}},info:1},
-'Electric Generator':{auto:1,info:1,can:(s,p)=>own(s,p,(m,c,i)=>i>0&&isType(c,3)).length>0,run:(s,p)=>{if(s.sim||coin(s,p)) giveE(s,p,3,1,'bench',c=>isType(c,3),2);}},
+'Lucky Ice Pop':{can:(s,p)=>A(s,p).d>0,run:(s,p,t,ci)=>{const h=heal(s,A(s,p),20);if(h>0){if(s.sim) s.p[p].bn+=5;else if(oneHead(s,p)){const pl=s.p[p];const k=pl.disc.lastIndexOf(ci);if(k>=0&&pl.hand.length<10){pl.disc.splice(k,1);pl.hand.push(ci);}}}},info:1},
+'Electric Generator':{auto:1,info:1,can:(s,p)=>own(s,p,(m,c,i)=>i>0&&isType(c,3)).length>0,run:(s,p)=>{if(s.sim||oneHead(s,p)) giveE(s,p,3,1,'bench',c=>isType(c,3),2);}},
 'Nasty Notice':{can:(s,p)=>s.p[1-p].hand.length>4,run:(s,p)=>{const h=s.p[1-p].hand;while(h.length>4){const i=worstHand(s.p[1-p]);const c=h[i];h.splice(i,1);if(c>=0) s.p[1-p].disc.push(c);}}},
 'Maintenance':{info:1,can:(s,p)=>s.p[p].hand.length>=2&&s.p[p].deck.length>0,run:(s,p)=>{const pl=s.p[p];for(let k=0;k<2;k++){let b=0,bv=1e9;pl.hand.forEach((c,i)=>{const v=c<0?10:vals(s,p,c);if(v<bv){bv=v;b=i;}});const c=pl.hand[b];pl.hand.splice(b,1);if(c>=0) pl.deck.push(c);}draw(s,p,1);}},
 'Field Blower':{can:(s,p)=>own(s,1-p,m=>m.t>0).length>0||(s.stad>0&&!eigenStad(s,p)),tg:(s,p)=>{const r=own(s,1-p,m=>m.t>0);if(s.stad&&!eigenStad(s,p)) r.push(9);return r;},run:(s,p,t)=>{if(t===9) s.stad=0;else{const m=s.p[1-p].m[t];s.p[1-p].disc.push(m.t-1);m.t=m.t2;m.t2=0;checkKO(s,null,p);}}},
-'Order Pad':{auto:1,info:1,can:(s,p)=>inDeck(s.p[p],c=>c.sub==='Item'),run:(s,p)=>{if(s.sim){s.p[p].bn+=6;return;}if(coin(s,p)) fetch(s,p,c=>c.sub==='Item',1);}},
+'Order Pad':{auto:1,info:1,can:(s,p)=>inDeck(s.p[p],c=>c.sub==='Item'),run:(s,p)=>{if(s.sim){s.p[p].bn+=6;return;}if(oneHead(s,p)) fetch(s,p,c=>c.sub==='Item',1);}},
 "Team Rocket's Thieving Machine":{auto:1,info:1,can:(s,p)=>s.p[1-p].disc.some(c=>CARDS[c].sub==='Item'&&CARDS[c].n!==nid("Team Rocket's Thieving Machine")),run:(s,p)=>{const o=s.p[1-p],ix=[];o.disc.forEach((c,i)=>{if(CARDS[c].sub==='Item'&&CARDS[c].n!==nid("Team Rocket's Thieving Machine")) ix.push(i);});if(!ix.length||s.p[p].hand.length>=10) return;const i=ix[ri(ix.length)];s.p[p].hand.push(s.sim?UNK:o.disc[i]);o.disc.splice(i,1);}},
 "Team Rocket's Goo-zooka":{can:(s,p)=>true,run:(s,p)=>{O(s,p).gt=s.turn+1;}},
 'Sweet Honey':{info:1,can:(s,p)=>dam(s,p).length>0,tg:(s,p)=>dam(s,p),run:(s,p,t)=>heal(s,s.p[p].m[t],20*(s.sim?1:tilTails(s,p)))},
@@ -108,7 +112,7 @@ const T={
 'Skyla':{can:(s,p)=>CARDS[A(s,p).c].stage===1&&benchCount(s.p[p])>0,tg:(s,p)=>own(s,p,(m,c,i)=>i>0),run:(s,p,t)=>swap(s,p,t)},
 'Rising Star':{can:(s,p)=>{if(!benchCount(s.p[p])) return false;const S=new Set();for(let i=0;i<4;i++){const m=s.p[p].m[i];if(m) S.add(CARDS[m.c].ty);}return S.size>=3;},tg:(s,p)=>own(s,p,(m,c,i)=>i>0),run:(s,p,t)=>swap(s,p,t)},
 'Silver':{info:1,can:(s,p)=>s.p[1-p].hand.length>0,run:(s,p)=>{const o=s.p[1-p];if(s.sim){s.p[p].bn+=Math.min(12,4+o.hand.length*1.6);return;}const L=[];o.hand.forEach((c,i)=>{if(c>=0&&CARDS[c].sub==='Supporter') L.push(i);});if(L.length){let b=L[0],bv=-1;for(const i of L){const v=/Research|Copycat/.test(CARDS[o.hand[i]].name)?1:2;if(v>bv){bv=v;b=i;}}o.deck.push(o.hand[b]);o.hand.splice(b,1);}}},
-'Fisher':{info:1,can:(s,p)=>s.p[p].disc.some(c=>CARDS[c].P&&isType(CARDS[c],2)),run:(s,p)=>{let h=0;for(let k=0;k<3;k++) if(coin(s,p)) h++;if(s.sim) h=Math.min(h,1);fromDisc(s,p,c=>c.P&&isType(c,2),h);}},
+'Fisher':{info:1,can:(s,p)=>s.p[p].disc.some(c=>CARDS[c].P&&isType(CARDS[c],2)),run:(s,p)=>{let h=wieder(s,p,()=>{let h=0;for(let k=0;k<3;k++) if(coin(s,p)) h++;return h;},h=>h<2);if(s.sim) h=Math.min(h,1);fromDisc(s,p,c=>c.P&&isType(c,2),h);}},
 'Jasmine':shield(50,nm('Steelix','Skarmory ex')),
 'Whitney':{can:(s,p)=>dam(s,p,nm('Miltank')).length>0,tg:(s,p)=>dam(s,p,nm('Miltank')),run:(s,p,t)=>{const m=s.p[p].m[t];heal(s,m,60);m.st&=~(SLP|PAR|CNF);}},
 'Traveling Merchant':{info:1,can:(s,p)=>inDeck(s.p[p],c=>c.sub==='Tool'),run:(s,p)=>top4(s,p,c=>c.sub==='Tool',4)},
@@ -140,17 +144,18 @@ const T={
 'Drayden':{pre:1,can:(s,p)=>CARDS[A(s,p).c].atks.some(a=>a.name==='Draco Meteor'),run:(s,p)=>{s.p[p].drayd=s.turn;}},
 'Wally':{can:(s,p)=>own(s,p,(m,c)=>c.stage===2).length>0,tg:(s,p)=>own(s,p,(m,c)=>c.stage===2),run:(s,p,t)=>{const m=s.p[p].m[t],c=CARDS[m.c];let b=-1;for(let y=0;y<8;y++) if(!c.atks.some(a=>a.ct[y])&&!s.p[p].ez.includes(y)){b=y;break;}E.zone(s,p,t,b<0?0:b,1);}},
 "Team Rocket's Researcher":{info:1,can:(s,p)=>inDeck(s.p[p],c=>c.P&&c.tr),run:(s,p)=>fetch(s,p,c=>c.P&&c.tr,s.sim?1:tilTails(s,p))},
-"Team Rocket's Master Plan":{info:1,can:(s,p)=>!(O(s,p).st&CNF),run:(s,p)=>{status(s,1-p,O(s,p),CNF);if(s.sim){s.p[p].bn-=8;return;}if(!coin(s,p)) status(s,p,A(s,p),CNF);}},
+"Team Rocket's Master Plan":{info:1,can:(s,p)=>!(O(s,p).st&CNF),run:(s,p)=>{status(s,1-p,O(s,p),CNF);if(s.sim){s.p[p].bn-=8;return;}if(!oneHead(s,p)) status(s,p,A(s,p),CNF);}},
 "Team Rocket's Boss":{info:1,can:(s,p)=>freeSlot(s.p[1-p])>0&&s.p[1-p].hand.length>1,run:(s,p)=>{if(s.sim){s.p[p].bn+=2;return;}const o=s.p[1-p];const L=o.hand.filter(c=>c>=0&&CARDS[c].P&&CARDS[c].stage===0&&CARDS[c].hp<=60);if(L.length&&freeSlot(o)>0){E.rmHand(o,L[0]);putBench(s,1-p,L[0]);}}},
 "Serena's Choice":{info:1,can:(s,p)=>s.p[p].deck.length>0,run:(s,p)=>{const pl=s.p[p];if(pl.hand.length>=10) return;if(s.sim){pl.hand.push(UNK);pl.bn+=9;return;}const L=pl.deck.slice(),t=[];for(let k=0;k<3&&L.length;k++){const i=ri(L.length);t.push(L[i]);L.splice(i,1);}const b=best(s,p,t);pl.deck.splice(pl.deck.indexOf(b),1);pl.hand.push(b);}},
 'Rika':{can:(s,p)=>own(s,p,(m,c)=>nm('Whiscash','Paldean Clodsire')(c)).length>0,tg:(s,p)=>own(s,p,(m,c)=>nm('Whiscash','Paldean Clodsire')(c)),run:(s,p,t)=>E.zone(s,p,t,5,2)},
 'Poké Mart Guy':{info:1,can:(s,p)=>inDeck(s.p[p],nm('Super Potion','Max Repel','Full Heal')),run:(s,p)=>fetch(s,p,nm('Super Potion','Max Repel','Full Heal'),2)},
 'Canari':{info:1,can:(s,p)=>inDeck(s.p[p],c=>c.P&&c.stage===0&&isType(c,3)),run:(s,p)=>fetch(s,p,c=>c.P&&c.stage===0&&isType(c,3),2)},
-'Grimsley':{info:1,pre:1,can:(s,p)=>nm('Liepard','Bisharp')(CARDS[A(s,p).c]),run:(s,p)=>{const f=nm('Liepard','Bisharp');if(s.sim){mod(s,p,ca=>f(ca)?50:0);return;}if(coin(s,p)) mod(s,p,ca=>f(ca)?100:0);}},
+'Grimsley':{info:1,pre:1,can:(s,p)=>nm('Liepard','Bisharp')(CARDS[A(s,p).c]),run:(s,p)=>{const f=nm('Liepard','Bisharp');if(s.sim){const w=luxDa(s,p)?75:50;mod(s,p,ca=>f(ca)?w:0);return;}if(oneHead(s,p)) mod(s,p,ca=>f(ca)?100:0);}},
 'Young Expeditioner':shield(20,c=>c.stage===0),
 };
 /* Stadion stammt aus dem eigenen Deck (und nicht auch aus dem des Gegners) */
 const eigenStad=(s,p)=>{const L=s.p[p].list,O=s.p[1-p].list;return !!(s.stad&&L&&L.cnt&&L.cnt.has(s.stad-1)&&!(O&&O.cnt&&O.cnt.has(s.stad-1)));};
+const stadKopf=(s,p)=>eigenStad(s,p)?oneHead(s,p):coin(s,p);
 const pup=c=>c.P&&c.atks.some(a=>a.name==='Puppy Pile');
 const megas=s=>{let k=0;for(let q=0;q<2;q++) for(let i=0;i<4;i++){const m=s.p[q].m[i];if(m&&CARDS[m.c].mega) k++;}return k;};
 const growT=(s,p)=>own(s,p,(m,c)=>isType(c,0)&&m.inp<s.turn&&s.p[p].deck.some(x=>x>=0&&CARDS[x].P&&CARDS[x].from===c.n&&isType(CARDS[x],0)));
@@ -162,14 +167,14 @@ E.recMask=recMask;
 function nutzen(s,p,t){ let b=0; for(let i=0;i<4;i++){ const m=s.p[p].m[i]; if(m) b=Math.max(b,E.eNeed(s,p,m,t)); } return b; }
 function caveOK(s,p){ const pl=s.p[p]; if(!pl.list) return false; const one=pl.ez.length===1, rec=recMask(pl.list)>>pl.ec&1; if(one) return !!rec; const n1=nutzen(s,p,pl.en); if(rec) return n1>0||pl.en===pl.ec; return n1>0&&pl.en!==pl.ec&&nutzen(s,p,pl.ec)===0; }
 const S={
-'Mesagoza':{info:1,auto:1,can:(s,p)=>inDeck(s.p[p],c=>c.P)&&s.p[p].hand.length<10,run:(s,p)=>{if(s.sim){s.p[p].bn+=7;return;}if(coin(s,p)) fetch(s,p,c=>c.P,1);}},
+'Mesagoza':{info:1,auto:1,can:(s,p)=>inDeck(s.p[p],c=>c.P)&&s.p[p].hand.length<10,run:(s,p)=>{if(s.sim){s.p[p].bn+=7;return;}if(stadKopf(s,p)) fetch(s,p,c=>c.P,1);}},
 'Fragrant Forest':{info:1,auto:1,can:(s,p)=>inDeck(s.p[p],c=>c.P&&c.stage===0&&isType(c,0))&&s.p[p].hand.length<10,run:(s,p)=>fetch(s,p,c=>c.P&&c.stage===0&&isType(c,0),1)},
 'Area Zero':{info:1,can:(s,p)=>benchCount(s.p[p])===3&&s.p[p].hand.some(c=>c>=0&&CARDS[c].P&&CARDS[c].stage===0),run:(s,p)=>{const pl=s.p[p];const c=pl.hand.find(c=>c>=0&&CARDS[c].P&&CARDS[c].stage===0);if(c===undefined) return;E.rmHand(pl,c);draw(s,p,1);pl.deck.push(c);}},
 "Kid's Room":{info:1,can:(s,p)=>s.p[p].hand.length>0&&inDeck(s.p[p],c=>c.sub==='Tool'),run:(s,p)=>{const pl=s.p[p];let b=-1,bv=1e9;pl.hand.forEach((c,i)=>{const v=c<0?10:vals(s,p,c);if(v<bv){bv=v;b=i;}});if(b<0||bv>9) return;const c=pl.hand[b];pl.hand.splice(b,1);fetch(s,p,q=>q.sub==='Tool',1);if(c>=0) pl.deck.push(c);}},
 /* Regenbogenhöhle: die erzeugte Energie geht in den Ablagestapel (wichtig für Dragonir, Flammenflicken, Silberfeder, Antiqua), die nächste wird erzeugt */
 'Rainbow Cave':{info:1,auto:1,can:(s,p)=>s.p[p].ec>=0&&caveOK(s,p),run:(s,p)=>{const pl=s.p[p];E.addED(pl,pl.ec,1);pl.ec=pl.en;pl.en=pl.ez[ri(pl.ez.length)];}},
-'Arcade':{info:1,auto:1,can:(s,p)=>s.p[p].hand.length<7,run:(s,p)=>{if(s.sim){s.p[p].bn+=5;return;}let h=0;for(let k=0;k<3;k++) if(coin(s,p)) h++;if(h===3) draw(s,p,7-s.p[p].hand.length);}},
-'Abandoned Station':{info:1,auto:1,can:(s,p)=>s.p[p].deck.length>0&&s.p[p].hand.length<10,run:(s,p)=>{if(s.sim){s.p[p].bn+=6;return;}if(coin(s,p)) draw(s,p,1);}},
+'Arcade':{info:1,auto:1,can:(s,p)=>s.p[p].hand.length<7,run:(s,p)=>{if(s.sim){s.p[p].bn+=5;return;}const z=()=>{let h=0;for(let k=0;k<3;k++) if(coin(s,p)) h++;return h;};if((z()===3)||(eigenStad(s,p)&&neuWurf(s,p)&&z()===3)) draw(s,p,7-s.p[p].hand.length);}},
+'Abandoned Station':{info:1,auto:1,can:(s,p)=>s.p[p].deck.length>0&&s.p[p].hand.length<10,run:(s,p)=>{if(s.sim){s.p[p].bn+=6;return;}if(stadKopf(s,p)) draw(s,p,1);}},
 };
 // ------- Ausrüstung: für wen sinnvoll? -------
 const TU={'Giant Cape':()=>1,'Rocky Helmet':(c,i)=>1,'Lum Berry':()=>0.5,'Poison Barb':()=>1,'Leaf Cape':c=>isType(c,0),'Electrical Cord':c=>isType(c,3),'Beastite':c=>c.ub,'Leftovers':()=>0.8,'Steel Apron':c=>isType(c,7),'Dark Pendant':c=>isType(c,6),
