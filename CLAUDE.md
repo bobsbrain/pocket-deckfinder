@@ -93,6 +93,14 @@ Erlaubte Trainerkarten: Offiziell heißt es nur „bestimmte Trainerkarten“. D
 3. `sim/umfeld.js` lässt die besten Listen mit neuem `SEED` und beiden KIs gegen das Feld spielen, `bewertung.py` rechnet daraus die Vorhersage. Für das Tool zählt nur ein letzter Lauf, der nicht für die Auswahl benutzt wurde (zuletzt `kand12.json`, `best12.json`, für die beiden Hoopa-Decks mit Darkrai ex `kand14.json`, `best14.json`).
 4. `gross/` enthält Decks, die früher in über 420 Listen standen. `kernsim.py` überspringt solche, darum sind sie eigens geprüft.
 
+### Eine einzelne Liste verbessern
+
+`data/ltcg/listentest.py` (Anleitung im Kopf der Datei) tauscht in 1.500 Nachbarlisten zufällig 1 bis 3 Karten, `sim/listentest.js` spielt sie gegen das Feld, und eine Regression liest ab, was jede Karte bringt. `echt` stellt dieselbe Frage an echte Turnierlisten. Danach die besten Fassungen mit neuem `SEED` und beiden KIs direkt vergleichen (`direkt`).
+
+Ergebnis für Entei ex mit Glurak (28. Dezember 2026): Von 43 Karten verbessert nur Schutz statt Regenbogenhöhle die Liste, und das hängt vom Gegner ab. Schutz ist stark gegen Suicune mit Turtok, im Spiegel und gegen Hoopa, schwach gegen Mega Altaria (wirkt nur auf Basis-Pokémon). Die Höhle ist stark gegen Mega Diancie und Mega Altaria, im Spiegel nutzt sie auch dem Gegner. Echte Partien reichen nicht, um das zu bestätigen. Der Simulator sagt echte Unterschiede zwischen Listen dieses Decks nur schwach voraus (Steigung 0,1 bis 0,3).
+
+Offen: Die KI spielt Sonderbonbon immer sofort (`EVOFIX` 2), auch wenn Glutexo beim Entwickeln eine Energie brächte. Ohne diesen Zwang schneiden Listen mit Sonderbonbon rund 3 bis 4 Punkte besser ab. Betrifft Decks, deren Phase 1 beim Entwickeln etwas auslöst.
+
 Der Finder bietet Trainerkarten eines Energietyps nur an, wenn das Deck ihn wirklich spielt (`trainerPool` in `app/finder.js`, Test `tool/pooltest.js`).
 
 ## Texte
