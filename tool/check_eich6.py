@@ -11,9 +11,8 @@ names=json.loads(subprocess.run(['node','-e',"console.log(JSON.stringify(Object.
 fk=[names[d['id']] for d in F]; inp=[]; ref=[]
 for g in G[:60]:
     r=UG.get(key(g['q'],g['ez']))
-    if not r or any(k not in r['by'] for k in fk): continue
-    ns={r['by'][k][1] for k in fk}
-    if len(ns)>1: continue
+    if not r: continue
+    ns=[x[1] for x in r['by'].values()]; n0=max(set(ns),key=ns.count); r=dict(r,by={k:r['by'][k] if (r['by'].get(k) or [0,0])[1]==n0 else [n0/2,n0] for k in fk}); ns={n0} # hier zählt nur, ob beide Fassungen gleich rechnen: Gegner, die später ins Feld kamen, gelten als ausgeglichen
     p=dict(zip([f['k'] for f in V.F],V.neu(r,g['q'],ez=g['ez']))); inp.append(dict(q=g['q'],ez=g['ez'],by=[r['by'][k][0]/r['by'][k][1] for k in fk],n=ns.pop())); ref.append(([p[k] for k in fk],g.get('k')))
 NM={}
 for c in V.C.values(): NM.setdefault(c['n'],c)

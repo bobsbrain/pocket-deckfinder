@@ -23,10 +23,11 @@ Antworten, Oberfläche und Texte sind auf Deutsch. Kartennamen immer mit dem deu
 ## Bewertung der Decks
 
 - `modell6.py` eicht den Simulator an rund 130.000 echten Partien (`eichung6.json`). `vorhersage6.py` rechnet Simulatorwerte in Siegquoten gegen das heutige Feld um.
-- Neue Decks: `bewertung.py` zieht einen Punkt ab (gemessen an 491 seltenen Turnierdecks, die nicht in der Eichung stecken) und schrumpft Ausreißer. Unsicherheit etwa ±1,6 Punkte.
+- Neue Decks: `bewertung.py` zieht einen Punkt ab (gemessen an 491 seltenen Turnierdecks, die nicht in der Eichung stecken) und schrumpft Ausreißer. Unsicherheit etwa ±1,6 Punkte. Mittelwert und Streuung der Grundgesamtheit misst `mutau.py` an allen feinabgestimmten Listen (`mutau.json`), es läuft in `bewerten.sh` mit.
 - Seltene Turnierdecks zeigen je Pokémon, wo der Simulator zu gut oder zu schlecht liegt (`seltenpkm.py` -> `wn` und `wt` in `eichung6.json`). Diese Werte gelten nur für Decks außerhalb der Eichung. `wt` nennt die Energietypen, in denen ein Pokémon in echten Listen vorkam; ein positiver Wert zählt nur dort.
 - Den Turnierwert eines bekannten Decks (`META.own`) bekommt eine Liste nur, wenn auch ihre übrigen Pokémon dort üblich sind (`zusatz.py`, mindestens 10 Prozent der Listen). Listen mit ungewöhnlichen Zusätzen schnitten in echten Turnieren im Schnitt 3,7 ±0,4 Punkte schlechter ab. Sie zählen deshalb als unbekanntes Deck (`bekannt` in `app.js`).
-- Vorwärtsprobe (`vorwaerts.py`, läuft in `erneuern.sh` mit): Eichung mit älterem Stand wiederholen und die Turniere danach vorhersagen. Am 27. Dezember 2026: 2.680 Partien, Korrelation je Deck 0,78, Abweichung 2,4 Punkte bei 2,4 allein durch Zufall, Steigung 1,11 ±0,24. Weicht die Steigung künftig deutlich von 1 ab, stimmt etwas mit der Eichung nicht.
+- Vorwärtsprobe für viele Stichtage (`rollend.py`, etwa 5 Minuten): Die Eichung sieht nur ältere Partien und sagt die nächsten vier Tage vorher. Damit sind die Einstellungen in `modell6.py` (`SDS`, `SKILLSD` 0,28) gewählt. Stand 28. Dezember 2026: 51 Stichtage, rund 99.000 Partien, Steigung je Deck 0,93 ±0,05, Duelle 0,98, Können 0,97. `rollfehler.py` trennt davon den Zufall: Die Vorhersage für ein bekanntes Deck liegt im Schnitt 2,0 Punkte daneben. Die angezeigte Unsicherheit (`se`) muss dazu passen. Mit den alten Einstellungen zählte der eigene Turnierwert eines Decks etwa dreimal zu stark. Eine stärkere Gewichtung der jüngsten Tage bringt nichts.
+- `vorwaerts.py` (läuft in `erneuern.sh` mit) prüft nur die jüngsten Tage. Ein einzelner Zeitraum schwankt stark: vom 24. bis 27. Dezember lag die Vorhersage 3,6 Punkte daneben bei 2,4 durch Zufall, einen Tag früher begonnen (noch mit den alten Einstellungen) 2,5 bei 2,3. Erst wenn `rollend.py` schlechter wird, stimmt etwas mit der Eichung nicht.
 - Auswahlglück prüfen: Die Besten einer Suche immer mit neuem `SEED` nachspielen, bevor sie ins Tool kommen.
 - Gruppen im Tool, `build_v2.js` zählt sie selbst aus: **nie** (Bereich „Neue Decks“, alle End-Pokémon zusammen in keiner Turnierliste seit Oktober 2025), **selten** (ebenda, in höchstens 100 Listen), **tipp** (Comeback, früher öfter gespielt, steht unter „Decks“). „Nie gespielt“ nie ohne diese Zählung behaupten. Gegenprobe: `haeufig.py` (nur seit B3).
 - „Unangenehmstes Drittel“ (Beständigkeit) hängt von der Zahl der Partien ab. Nur Decks mit ähnlich vielen Partien vergleichen, neue Decks mit mindestens 180 je Gegner.
@@ -35,7 +36,7 @@ Antworten, Oberfläche und Texte sind auf Deutsch. Kartennamen immer mit dem deu
 
 ## Schon geprüft und verworfen
 
-Mehr gute Trainer als üblich helfen nicht. Kein Deck belohnt gutes Spiel messbar stärker als ein anderes. Decks mit vielen verschiedenen Pokémon werden nicht überschätzt. Neue Decks je Energie, Stand 27. Dezember 2026: Finsternis bis 55, Elektro bis 54, Psycho bis 54 (ohne Mega Altaria 51), Wasser bis 53, Kampf bis 51, Pflanze bis 49, Feuer und Metall nur um 45. Kapoera mit Mega Lucario verliert ohne Schlaf zu viele Duelle hoch. In echten Turnieren schwach waren Omot mit Hoopa und Mega Zobiris, Suicune mit Rattikarl, Palkia mit Ho-Oh, Baojian mit Plinfa.
+Mehr gute Trainer als üblich helfen nicht. Kein Deck belohnt gutes Spiel messbar stärker als ein anderes. Decks mit vielen verschiedenen Pokémon werden nicht überschätzt. Neue Decks je Energie, Stand 27. Dezember 2026: Finsternis bis 55, Elektro bis 54, Psycho bis 54 (ohne Mega Altaria 51), Wasser bis 53, Kampf bis 51, Pflanze bis 49, Feuer und Metall nur um 45. Kapoera mit Mega Lucario verliert ohne Schlaf zu viele Duelle hoch. In echten Turnieren schwach waren Omot mit Hoopa und Mega Zobiris, Suicune mit Rattikarl, Palkia mit Ho-Oh, Baojian mit Plinfa. Seltene Turnierdecks mit guter Bilanz (`seltenreal.py`, 31 Kerne in `kand15.json`) halten im Simulator nicht mit: Nur Darkrai mit Fluffeluff und Milotic ex kam auf 51,6, alle anderen auf höchstens 50. Auch Turtok mit Lugia ex und Mauzi, am 27. Dezember Zweiter unter 171 Leuten, landet nur bei 48,8.
 
 ## Daten im Tool erneuern
 
@@ -50,6 +51,17 @@ Mehr gute Trainer als üblich helfen nicht. Kein Deck belohnt gutes Spiel messba
 - `en` in `decks.json` (Wohin mit den ersten drei Energien) zählt `wirkung.js` mit.
 - `app/gegner.json` für die Seite `#gegner` baut `tool/gegner.js`, `build_v2.js` ruft es mit auf. Neue Trainerkarten, die den Gegner treffen oder einen K.o. verhindern, dort in `WIRKUNG` eintragen, geprüft gegen den Kartentext. `node gegner.js` nennt Trainerkarten ohne Eintrag. Die angezeigte Sicherheit ist Treffer durch (Listen + 1), das stimmt mit der echten Trefferquote überein.
 - Auswertung nach dem Selbstspielen: `auswerten` in `app/film.js`. Verluste werden mit drei Vierteln angezeigt, weil Nachspielen im Schnitt so viel ergab (`tool/auswtest.js`, dort werden die unbekannten Karten des Gegners jedes Mal neu verteilt).
+
+## Rangliste „Aufstieg“ und Ranked-Season
+
+Die Rangliste „Aufstieg“ (`S.env.mode==='rang'` in `app.js`) rechnet aus Siegquote, Serienbonus (+3, +6, +9, +12) und Spieldauer aus, wie viele Partien und Stunden ein Deck bis zum Meisterball braucht und was es im Meisterball je Partie bringt. Die Regeln stehen in `punkte()`, der Zeitraum der Season in der Konstante `SEASON`. Beides vor jeder neuen Season prüfen: Beginn und Ende, Punktgrenze des Meisterballs (C2: 930), Punktabzug bei Niederlagen. `tool/uiaufstieg.js` spielt den Aufstieg nach und vergleicht.
+
+## Limitierter Kampf (eingeschränkter Kartenpool)
+
+- Seite `#limit` und Hinweis auf „Decks“ erscheinen nur, wenn es `app/limit.json` gibt, und nur bis zum Ende des Zeitraums darin. Bauen: `tool/limit.js` aus `data/ltcg/lim/` und `tool/texte_limit.js`.
+- `data/ltcg/lim/pool.json`: erlaubte Karten. `c1.json`: 303 echte Listen und 1.526 Einzelspiele vom Turnier „Dual Fusion only“ (14. November 2026), der einzigen großen Quelle für dieses Format. `vorwissen.json`: Einsatz der Trainerkarten dort.
+- `F.setPool(Liste)` in `app/finder.js` beschränkt Finder und Optimierer auf einen Kartenpool, `setPool(null)` hebt es auf.
+- `sim/limsuche.js` sucht Kombinationen im Pool, `sim/limlisten.js` stimmt Listen ab, `sim/limlernen.sh` trainiert die KI auf den Pool nach (Übungsdecks: `data/ltcg/lim/uebungsdecks.py`). Alle Karteneffekte des Pools prüft `sim/effekt_lim_test.js`.
 
 ## Booster, Teilen, Sammlung
 
