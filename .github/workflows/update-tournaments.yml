@@ -1,0 +1,138 @@
+name: Turnierdaten aktualisieren & deployen
+
+on:
+  schedule:
+    - cron: '15 4 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Neu bauen, auch wenn keine neuen Turniere vorliegen'
+        type: boolean
+        default: false
+      dry_run:
+        description: 'Nur testen, nicht auf main oder gh-pages pushen'
+        type: boolean
+        default: false
+
+concurrency:
+  group: update-tournaments
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Neue Turniere prüfen
+        id: fetch
+        run: |
+          out=$(bash tool/update_tournaments.sh --fetch-only)
+          echo "$out"
+          new_count=$(echo "$out" | awk -F= '/^NEW_COUNT=/{print $2}' | tail -n 1)
+          echo "new_count=${new_count:-0}" >> "$GITHUB_OUTPUT"
+
+      - name: Python-Abhängigkeiten installieren
+        if: steps.fetch.outputs.new_count != '0' || inputs.force == true
+        run: pip install "numpy>=2.0" "scipy>=1.14"
+
+      - name: Node-Abhängigkeiten & Playwright installieren
+        if: steps.fetch.outputs.new_count != '0' || inputs.force == true
+        run: npm ci && npx playwright install --with-deps chromium
+
+      - name: Auswertung, Build & Tests ausführen
+        if: steps.fetch.outputs.new_count != '0' || inputs.force == true
+        run: |
+          mkdir -p "$RUNNER_TEMP/seite"
+          W=4 FORCE=1 bash tool/update_tournaments.sh \
+            --skip-fetch \
+            --fallback-out "$RUNNER_TEMP/fallbacks.json" \
+            --build-site "$RUNNER_TEMP/seite"
+
+      - name: Änderungen auf main committen & pushen
+        if: (steps.fetch.outputs.new_count != '0' || inputs.force == true) && inputs.dry_run != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ app/ tool/start.json tool/wirkung.json
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen auf main."
+          else
+            git commit -m "Turnierdaten aktualisiert ($(date -u +%Y-%m-%d))"
+            for i in 1 2 3; do
+              git push origin main && break
+              git pull --rebase origin main
+              sleep $((2**i))
+            done
+          fi
+
+      - name: Öffentliche Seite auf gh-pages deployen
+        if: (steps.fetch.outputs.new_count != '0' || inputs.force == true) && inputs.dry_run != true
+        run: |
+          Z="$RUNNER_TEMP/ghp"
+          git fetch -q origin gh-pages:refs/remotes/origin/gh-pages 2>/dev/null || true
+          if git show-ref -q refs/remotes/origin/gh-pages; then
+            git worktree add -q -f -B gh-pages "$Z" origin/gh-pages
+          else
+            git worktree add -q -f --orphan -b gh-pages "$Z"
+          fi
+          find "$Z" -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          cp -a "$RUNNER_TEMP/seite/." "$Z/"
+          git -C "$Z" add -A
+          if git -C "$Z" diff --cached --quiet; then
+            echo "Keine Änderung an gh-pages."
+          else
+            git -C "$Z" config user.name "github-actions[bot]"
+            git -C "$Z" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git -C "$Z" commit -q -m "Seite aktualisiert ($(date -u +%Y-%m-%d))" -m "Gebaut aus $(git rev-parse --short HEAD)"
+            for i in 1 2 3 4; do
+              git -C "$Z" push -u origin gh-pages && break
+              sleep $((2**i))
+            done
+          fi
+          git worktree remove --force "$Z" || true
+
+      - name: Issue für neue Decks ohne handgeschriebene Beschreibung
+        if: (steps.fetch.outputs.new_count != '0' || inputs.force == true) && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/fallbacks.json" ]; then exit 0; fi
+          COUNT=$(node -e "console.log(JSON.parse(require('fs').readFileSync('$RUNNER_TEMP/fallbacks.json','utf8')).length)")
+          if [ "$COUNT" -eq 0 ]; then exit 0; fi
+          BODY="$RUNNER_TEMP/issue.md"
+          node -e "
+            const L = JSON.parse(require('fs').readFileSync('$RUNNER_TEMP/fallbacks.json', 'utf8'));
+            const lines = [
+              'Folgende neue Meta-Archetypen wurden automatisch mit einem Fallback-Text aufgenommen und sollten in \`tool/texte2.js\` ergänzt werden:',
+              '',
+              ...L.map(x => \`- [ ] \\\`\${x.k}\\\` → **\${x.name}** (ID: \\\`\${x.id}\\\`)\`),
+            ];
+            require('fs').writeFileSync('$BODY', lines.join('\n') + '\n');
+          "
+          EXISTING=$(gh issue list --state open --search "Neue Meta-Decks ohne Beschreibung in:title" --json number -q '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --body-file "$BODY"
+          else
+            gh issue create --title "Neue Meta-Decks ohne Beschreibung in tool/texte2.js" --body-file "$BODY"
+          fi

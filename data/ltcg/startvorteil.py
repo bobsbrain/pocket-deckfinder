@@ -2,7 +2,8 @@
    Nur Läufe, in denen Partien und Zählwerk (z) zusammenpassen; gemischte Dateien (zwei KIs, zusammengelegte Läufe) bleiben außen vor. python3 startvorteil.py"""
 import os; WURZEL=os.path.abspath(__file__).rsplit('/',3)[0]+'/'
 import json,glob,os
-os.chdir(WURZEL+'data/ltcg'); F={f['k'] for f in json.load(open('feld_c2.json'))}; key=lambda q,ez:','.join(map(str,sorted(q)))+'|'+','.join(map(str,sorted(ez)))
+from set_cfg import FILES
+os.chdir(WURZEL+'data/ltcg'); F={f['k'] for f in json.load(open(FILES['feld']))}; key=lambda q,ez:','.join(map(str,sorted(q)))+'|'+','.join(map(str,sorted(ez)))
 O={}; files=[]; seen=set()
 for f in sorted(glob.glob('*.json')+glob.glob('gem7/*.json')+glob.glob('gross/*.json')+glob.glob('loh/*.json')):
     if os.path.getsize(f)<500 or not os.path.basename(f).startswith(('umf','_pool')): continue

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pocket Deckfinder Overlay</string>
+    <string name="notif_channel_name">Kampf-Overlay</string>
+    <string name="notif_title">Pocket Deckfinder Overlay aktiv</string>
+    <string name="notif_text">Bereit für Kampf-Scan und Zugvorschläge.</string>
+</resources>

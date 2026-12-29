@@ -1,0 +1,76 @@
+name: Neue Karten, Sets & Packs prüfen
+
+on:
+  schedule:
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-cards
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Karten, Sets & Booster synchronisieren
+        run: python3 tool/hol_karten.py --report "$RUNNER_TEMP/card-report.md"
+
+      - name: Änderungen prüfen & PR erstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Keine neuen Karten, Sets oder Booster."
+            exit 0
+          fi
+
+          node tool/check_new_cards.js --report "$RUNNER_TEMP/card-report.md"
+
+          set +e
+          TEST_OUT=$(bash tool/kurztest.sh 2>&1)
+          TEST_CODE=$?
+          set -e
+          {
+            echo ""
+            echo "## Basistests (\`tool/kurztest.sh\`: Exit-Code $TEST_CODE)"
+            echo '```'
+            echo "$TEST_OUT" | tail -n 25
+            echo '```'
+          } >> "$RUNNER_TEMP/card-report.md"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B auto/sync-cards
+          git add data/ de/ app/cards.json app/texts.json app/sets.json
+          git commit -m "Neue Karten / Sets / Packs synchronisiert ($(date -u +%Y-%m-%d))"
+          git push -f origin auto/sync-cards
+
+          EXISTING=$(gh pr list --head auto/sync-cards --state open --json number -q '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh pr edit "$EXISTING" --body-file "$RUNNER_TEMP/card-report.md"
+          else
+            gh pr create --base main --head auto/sync-cards \
+              --title "Neue Karten / Sets / Packs synchronisieren" \
+              --body-file "$RUNNER_TEMP/card-report.md"
+          fi

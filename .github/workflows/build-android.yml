@@ -1,0 +1,53 @@
+name: Android Overlay APK bauen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'app/engine.js'
+      - 'app/trainers.js'
+      - 'app/play.js'
+      - 'app/cards.js'
+      - 'app/qr.js'
+      - 'app/live.js'
+      - 'app/cards.json'
+      - 'app/texts.json'
+      - 'app/weights.json'
+      - 'app/gegner.json'
+      - 'app/decks.json'
+  workflow_dispatch:
+
+concurrency:
+  group: build-android
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Java 21 einrichten
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Gradle einrichten
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.6.0'
+
+      - name: Debug-APK bauen
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+
+      - name: APK als Artifact hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocket-deckfinder-overlay-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

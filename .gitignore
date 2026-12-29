@@ -18,3 +18,10 @@ tool/tlog/
 tool/bilder/
 py/
 py2/
+# Android Build & automatisch kopierte Engine-Assets
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/engine/*.js
+android/app/src/main/assets/engine/*.json

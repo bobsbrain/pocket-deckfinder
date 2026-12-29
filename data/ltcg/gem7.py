@@ -9,7 +9,8 @@ sys.path.insert(0,WURZEL+'py')
 from vorhersage6 import Vorhersage6,sg,lg
 from vorhersage import serie
 from kand3 import kern
-SETS=('C2','C1','B4b','B4a','B4','B3b','B3a','B3'); DIR=os.environ.get('DIR_','gem7'); SD=float(os.environ.get('SD','0.09')); V=Vorhersage6(); K=json.load(open(os.environ.get('KERNE','gem7/kerne.json'))); key=lambda q,ez:','.join(map(str,sorted(q)))+'|'+','.join(map(str,sorted(ez)))
+from set_cfg import MODEL_SETS
+SETS=tuple(MODEL_SETS); DIR=os.environ.get('DIR_','gem7'); SD=float(os.environ.get('SD','0.09')); V=Vorhersage6(); K=json.load(open(os.environ.get('KERNE','gem7/kerne.json'))); key=lambda q,ez:','.join(map(str,sorted(q)))+'|'+','.join(map(str,sorted(ez)))
 if len(sys.argv)>1 and sys.argv[1]=='kand':
     O=[dict(k=k['k'],q=x['q'],ez=k['ez'],s=max(x['s'],key=x['s'].get),r=n) for k in K for n,x in enumerate(k['lists'][:int(os.environ.get('NLI','1'))])]; json.dump(O,open(DIR+'/kand.json','w')); print(len(O),'Listen'); sys.exit()
 A=json.load(open('alle.json')); B=json.load(open('alle_alt.json')); o=len(A['L']); L=A['L']+B['L']; M=[tuple(m) for m in A['M']]+[(a+o,b+o,x) for a,b,x in B['M']]; SK=json.load(open('skill6.json')); aM,aD,T2=V.aM,V.aD,V.t2; own=V.E['own']; sA=V.E['simA']; IDX={k['k']:i for i,k in enumerate(K)}

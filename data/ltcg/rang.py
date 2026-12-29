@@ -4,11 +4,12 @@ import os; WURZEL=os.path.abspath(__file__).rsplit('/',3)[0]+'/'
 import json,math,sys,os
 from collections import defaultdict
 from vorhersage import Vorhersage,serie,lg,sg
+from set_cfg import SET, FILES
 M6=os.environ.get('MODELL')=='6'; M5=os.environ.get('MODELL')=='5' or M6; SIMD=os.environ.get('SIMD','s10') # Ordner der Paarsimulation mit der neuen KI
 if M6: from vorhersage6 import Vorhersage6 as Vorhersage
 elif M5: from vorhersage5 import Vorhersage5 as Vorhersage
 V=Vorhersage(); U=json.load(open(sys.argv[1])); U2=json.load(open(sys.argv[2])) if len(sys.argv)>2 and sys.argv[2]!='-' else {}
-A=json.load(open('alle.json')); L,M=A['L'],A['M']; SK=json.load(open('skill.json')); B=json.load(open('bestand.json')); LC=json.load(open('listen_c2.json')); K2=[d for d in json.load(open('kand2.json')) if d['s']=='tool']; KN=json.load(open('c2_kn.json')); S4=json.load(open(SIMD+'/C2_sim.json' if M6 else 'c2_sim4.json'))
+A=json.load(open('alle.json')); L,M=A['L'],A['M']; SK=json.load(open('skill.json')); B=json.load(open('bestand.json')); LC=json.load(open(FILES['listen'])); K2=[d for d in json.load(open('kand2.json')) if d['s']=='tool']; KN=json.load(open(FILES['kn'])); S4=json.load(open(SIMD+'/'+SET+'_sim.json' if M6 else 'c2_sim4.json'))
 key=lambda q,ez:','.join(map(str,sorted(q)))+'|'+','.join(map(str,sorted(ez)))
 TAU_L=float(os.environ.get('TAUL','0.018')); BIN=float(os.environ.get('BIN','0'))
 LW=os.environ.get('LW','1')=='1' # echter Listenwert (lw2.py): Trainerkarten gegenüber der üblichen Liste des Decktyps, Schaden zählt voll, Nutzen kaum
@@ -19,7 +20,7 @@ if M5: _s=json.load(open('skill6.json' if M6 else 'skill5.json')); SK=[0.0]*len(
 FK=[f['k'] for f in V.F]; FW={f['k']:f['w'] for f in V.F}; TW=sum(FW.values()); IX={k['k']:i for i,k in enumerate(KN)}
 byL=defaultdict(list)
 for i,l in enumerate(L):
-    if l[3] and l[0]=='C2': byL[','.join(map(str,sorted(l[3])))].append(i)
+    if l[3] and l[0]==SET: byL[','.join(map(str,sorted(l[3])))].append(i)
 GM=defaultdict(list)
 for a,b,x in M: GM[a].append((b,x)); GM[b].append((a,1-x))
 def liste_real(q,P):
@@ -44,7 +45,7 @@ for d in K2:
     else: TL[None].append((d,r))
 def z(r):
     z=r['z']; g=z['g']; a=z['f1']/z['n1']; b=(sum(x[0] for x in r['by'].values())-z['f1'])/(g-z['n1']); return dict(fs=round(z['d3']/g,3),a=round(a,3),b=round(b,3),t=round(z['t']/g,1),e=round(z['noB']/g,3))
-def dazu(d,r,P,se,le=0,n=0,a=None,S=None): O.append(dict(k=d['k'],s=d.get('s','C2'),q=d['q'],ez=d['ez'],p=[round(x,4) for x in P],m=[round(V.mittel(P,s),4) for s in range(3)],lo=[round(V.drittel(P,s,S),4) for s in range(3)],ms=[round(x,2) for x in S] if S else None,raw=round(raw(r),4),se=round(se,2),lx=round(100*le,2),tv=round(100*tv(d['q'],d['ez'],a if a in G else None),2),ln=n,n=d.get('n'),pl=d.get('pl'),rec=[d.get('w'),d.get('l'),d.get('e')],wins=d.get('wins'),best=d.get('best'),arec=d.get('arec'),id=d.get('id'),**z(r)))
+def dazu(d,r,P,se,le=0,n=0,a=None,S=None): O.append(dict(k=d['k'],s=d.get('s',SET),q=d['q'],ez=d['ez'],p=[round(x,4) for x in P],m=[round(V.mittel(P,s),4) for s in range(3)],lo=[round(V.drittel(P,s,S),4) for s in range(3)],ms=[round(x,2) for x in S] if S else None,raw=round(raw(r),4),se=round(se,2),lx=round(100*le,2),tv=round(100*tv(d['q'],d['ez'],a if a in G else None),2),ln=n,n=d.get('n'),pl=d.get('pl'),rec=[d.get('w'),d.get('l'),d.get('e')],wins=d.get('wins'),best=d.get('best'),arec=d.get('arec'),id=d.get('id'),**z(r)))
 for a,ls in G.items():
     pool={k:[sum(r['by'][k][0] for _,r in ls),sum(r['by'][k][1] for _,r in ls)] for k in FK}
     if a in IX: # Paarsimulation der Hauptliste dazu
@@ -62,7 +63,7 @@ json.dump(O,open('rang.json','w')); print(len(O),'Listen bewertet')
 if __name__=='__main__':
     best={}
     for o in O:
-        if o['s']=='C2' and (o['pl'] or 0)>=int(os.environ.get('MINP','2')) and (o['k'] not in best or o['m'][0]>best[o['k']]['m'][0]): best[o['k']]=o
+        if o['s']==SET and (o['pl'] or 0)>=int(os.environ.get('MINP','2')) and (o['k'] not in best or o['m'][0]>best[o['k']]['m'][0]): best[o['k']]=o
     print('Beste Liste je Archetyp: heute | Trend | gleich | schlechtestes Drittel | 5er 7er 10er | Fehlstart | ± | Simulator roh | Liste echt')
     for o in sorted(best.values(),key=lambda o:-o['m'][0])[:45]:
         m=o['m'][0]; b=B.get(o['k'],{}); print(f"{o['k']:36s} {100*m:5.1f} {100*o['m'][1]:5.1f} {100*o['m'][2]:5.1f} | {100*o['lo'][0]:5.1f} | {100*serie(m,5):3.0f} {100*serie(m,7):3.0f} {100*serie(m,10):4.1f} | {100*o['fs']:3.0f}% | ±{o['se']:.1f} | {100*o['raw']:5.1f} | {o['rec']} n{o['n']} Sp{o['pl']} lx {o['lx']:+.1f} | Tage {b.get('gut')}/{b.get('tage')} x{b.get('faktor')} S{b.get('sieg')}")

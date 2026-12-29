@@ -4,6 +4,7 @@
 import os; WURZEL=os.path.abspath(__file__).rsplit('/',3)[0]+'/'
 import json,sys
 from collections import Counter,defaultdict
+from set_cfg import SET
 P=WURZEL+'data/ltcg/'; C={c['q']:c for c in json.load(open(WURZEL+'app/cards.json'))}
 NEG,POS,NEGA,POSA=0.8,0.31,1.7,0.31
 stufe=lambda q:max((C[x].get('s',0) for x in q if x<1e7),default=0)
@@ -25,7 +26,7 @@ class Listenwert:
         J=json.load(open(f)); i=lambda d:{int(k):x for k,x in d.items()}; s.v=i(J['v']); s.typ={k:i(d) for k,d in J['typ'].items()}; s.arch={k:(i(d),m) for k,(d,m) in J['arch'].items()}; s.J=J
     def typwert(s,q,ez): return wert(q,s.typ[f'{ez[0]}|{stufe(q)}'],s.v,s.J['neg'],s.J['pos'])
     def teile(s,q,ez): return teile(q,s.typ[f'{ez[0]}|{stufe(q)}'],s.v)
-    def archwert(s,q,ez,a,st='C2'):
+    def archwert(s,q,ez,a,st=SET):
         "Punkte gegenüber einer durchschnittlichen Liste desselben Decks; unbekanntes Deck: None"
         r=s.arch.get(st+'|'+a)
         return None if r is None else wert(q,r[0],s.v,s.J['negA'],s.J['posA'])-r[1]
@@ -34,7 +35,7 @@ if __name__=='__main__':
     # Typ-Referenz aus C2 und C1 (C2 dreifach), je Decktyp höchstens wie 150 Listen, geschrumpft auf Energie und Stufe
     cell=defaultdict(Counter); n=Counter(); na=Counter((l[0],l[1]) for l in A)
     for l in A:
-        w=(3 if l[0]=='C2' else 1)*min(1,150/na[(l[0],l[1])]); t=[x for x in l[3] if x>=1e7]; e,s=l[10][0],stufe(l[3])
+        w=(3 if l[0]==SET else 1)*min(1,150/na[(l[0],l[1])]); t=[x for x in l[3] if x>=1e7]; e,s=l[10][0],stufe(l[3])
         for k in (f'{e}|{s}',f'{e}|*',f'*|{s}','*|*'):
             n[k]+=w
             for x in t: cell[k][x]+=w
@@ -55,8 +56,8 @@ if __name__=='__main__':
     json.dump(dict(v=v,typ=typ,arch=arch,neg=NEG,pos=POS,negA=NEGA,posA=POSA),open(P+'lw2.json','w')); print(len(v),'Kartenwerte',len(typ),'Typ-Referenzen',len(arch),'Decks; Listen je Zelle',{k:int(x) for k,x in n.items() if '*' not in k})
     L=Listenwert(); de=lambda q:C[q].get('d') or C[q]['n']
     for a in ('Charizard + Entei ex','Hydreigon + Mega Absol ex','Hoopa ex + Mega Sableye ex'):
-        if 'C2|'+a not in L.arch: print('fehlt',a); continue
-        ls=G[('C2',a)]; x=sorted(((L.archwert(l[3],l[10],a),l) for l in ls),key=lambda z:-z[0]); print(a,'Mittel',L.arch['C2|'+a][1],'beste',round(x[0][0],2),'Median',round(x[len(x)//2][0],2),'schlechteste',round(x[-1][0],2),'| Typwert der besten',round(L.typwert(x[0][1][3],x[0][1][10]),2),'der schlechtesten',round(L.typwert(x[-1][1][3],x[-1][1][10]),2))
-        print('   übliche Karten:',', '.join(f'{de(q)} {n}' for q,n in sorted(L.arch['C2|'+a][0].items(),key=lambda z:-z[1])[:16]))
+        if SET+'|'+a not in L.arch: print('fehlt',a); continue
+        ls=G[(SET,a)]; x=sorted(((L.archwert(l[3],l[10],a),l) for l in ls),key=lambda z:-z[0]); print(a,'Mittel',L.arch[SET+'|'+a][1],'beste',round(x[0][0],2),'Median',round(x[len(x)//2][0],2),'schlechteste',round(x[-1][0],2),'| Typwert der besten',round(L.typwert(x[0][1][3],x[0][1][10]),2),'der schlechtesten',round(L.typwert(x[-1][1][3],x[-1][1][10]),2))
+        print('   übliche Karten:',', '.join(f'{de(q)} {n}' for q,n in sorted(L.arch[SET+'|'+a][0].items(),key=lambda z:-z[1])[:16]))
     print('Typ Feuer Stufe 2:',', '.join(f'{de(q)} {n}' for q,n in sorted(L.typ['1|2'].items(),key=lambda z:-z[1])[:18]))
     print('Typ Pflanze Stufe 0:',', '.join(f'{de(q)} {n}' for q,n in sorted(L.typ['0|0'].items(),key=lambda z:-z[1])[:18]))

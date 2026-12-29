@@ -7,7 +7,8 @@ import sys; sys.path.insert(0,WURZEL+'py')
 import json,math,time,subprocess,numpy as np,scipy.sparse as sp
 from scipy.optimize import minimize
 from collections import Counter,defaultdict
-t0=time.time(); sg=lambda x:1/(1+np.exp(-x)); lg=lambda p:np.log(p/(1-p)); SETS=os.environ.get('SETS','C2,C1,B4b,B4a,B4,B3b,B3a,B3').split(','); NURC='nurC' in sys.argv
+from set_cfg import MODEL_SETS
+t0=time.time(); sg=lambda x:1/(1+np.exp(-x)); lg=lambda p:np.log(p/(1-p)); SETS=os.environ.get('SETS',','.join(MODEL_SETS)).split(','); NURC='nurC' in sys.argv
 CARD={c['q']:c for c in json.load(open(WURZEL+'app/cards.json'))}
 A=json.load(open('alle.json')); L,M=A['L'],[tuple(m) for m in A['M']]
 if not NURC and os.path.exists('alle_alt.json'):

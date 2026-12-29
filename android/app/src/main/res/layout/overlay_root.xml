@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/overlayContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#E6101726"
+        android:padding="8dp">
+
+        <!-- Kompakte Pill-Leiste (immer sichtbar, verschiebbar) -->
+        <LinearLayout
+            android:id="@+id/layoutPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingEnd="8dp">
+
+                <TextView
+                    android:id="@+id/tvPillDeck"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxWidth="215dp"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:text="Gegner-Tracker"
+                    android:textColor="#FFFFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvPillThreat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxWidth="215dp"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:text="Auto-Scan aktiv · warten..."
+                    android:textColor="#FF93C5FD"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnScan"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="10dp"
+                android:text="Scan"
+                android:textSize="12sp"
+                android:textColor="#FFFFFFFF"
+                android:backgroundTint="#FF2563EB" />
+
+            <Button
+                android:id="@+id/btnToggle"
+                android:layout_width="36dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="4dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="4dp"
+                android:text="▼"
+                android:textSize="12sp"
+                android:textColor="#FFFFFFFF"
+                android:backgroundTint="#FF334155" />
+        </LinearLayout>
+
+        <!-- Erweitertes Tracker-Panel -->
+        <ScrollView
+            android:id="@+id/layoutExpanded"
+            android:layout_width="320dp"
+            android:layout_height="430dp"
+            android:layout_marginTop="8dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Steuerleiste -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="6dp">
+
+                    <Button
+                        android:id="@+id/btnAutoScan"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="8dp"
+                        android:text="Auto: AN"
+                        android:textSize="11sp"
+                        android:textColor="#FFFFFFFF"
+                        android:backgroundTint="#FF16A34A" />
+
+                    <Button
+                        android:id="@+id/btnAddCard"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="4dp"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="8dp"
+                        android:text="+ Karte"
+                        android:textSize="11sp"
+                        android:textColor="#FFFFFFFF"
+                        android:backgroundTint="#FF0284C7" />
+
+                    <Button
+                        android:id="@+id/btnResetMatch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="4dp"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="8dp"
+                        android:text="Neue Partie"
+                        android:textSize="11sp"
+                        android:textColor="#FFFFFFFF"
+                        android:backgroundTint="#FF475569" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <Button
+                        android:id="@+id/btnCollapse"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="4dp"
+                        android:text="▲"
+                        android:textSize="11sp"
+                        android:textColor="#FFFFFFFF"
+                        android:backgroundTint="#FF334155" />
+                </LinearLayout>
+
+                <!-- Letzter Scan-Status -->
+                <TextView
+                    android:id="@+id/tvScanStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Bereit — tippe auf Scan oder starte einen Kampf."
+                    android:textColor="#FFCBD5E1"
+                    android:textSize="11sp"
+                    android:layout_marginBottom="6dp" />
+
+                <!-- Gegner-Deck Vorhersage -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="#FF1E293B"
+                    android:padding="8dp"
+                    android:layout_marginBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Mögliches Gegner-Deck"
+                            android:textColor="#FF93C5FD"
+                            android:textStyle="bold"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btnEnergyToggle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:minWidth="0dp"
+                            android:paddingHorizontal="8dp"
+                            android:text="Energie: Auto"
+                            android:textSize="10sp"
+                            android:textColor="#FFFFFFFF"
+                            android:backgroundTint="#FF334155" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvDeckPrediction"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Noch keine Karte erkannt."
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Kann er noch spielen -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Kann er noch spielen (+1× antippen)"
+                    android:textColor="#FFFDE047"
+                    android:textStyle="bold"
+                    android:textSize="12sp"
+                    android:layout_marginBottom="4dp" />
+
+                <LinearLayout
+                    android:id="@+id/containerRemaining"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- Schon gespielt / gesehen -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Schon gespielt / gesehen"
+                    android:textColor="#FF86EFAC"
+                    android:textStyle="bold"
+                    android:textSize="12sp"
+                    android:layout_marginBottom="4dp" />
+
+                <LinearLayout
+                    android:id="@+id/containerPlayed"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Inline Modal zum schnellen Hinzufügen einer Gegner-Karte -->
+        <LinearLayout
+            android:id="@+id/layoutAddModal"
+            android:layout_width="320dp"
+            android:layout_height="380dp"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical"
+            android:background="#FF0F172A"
+            android:padding="8dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="6dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Gegner-Karte hinzufügen"
+                    android:textColor="#FFFFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnCloseAddModal"
+                    android:layout_width="34dp"
+                    android:layout_height="32dp"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="4dp"
+                    android:text="✕"
+                    android:textSize="12sp"
+                    android:textColor="#FFFFFFFF"
+                    android:backgroundTint="#FF475569" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/etCardSearch"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:hint="Kartenname suchen (z.B. Zyrus, Sabrina)..."
+                android:textColor="#FFFFFFFF"
+                android:textColorHint="#FF94A3B8"
+                android:background="#FF1E293B"
+                android:paddingHorizontal="8dp"
+                android:singleLine="true"
+                android:textSize="12sp"
+                android:layout_marginBottom="6dp" />
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <LinearLayout
+                    android:id="@+id/containerSearchResults"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

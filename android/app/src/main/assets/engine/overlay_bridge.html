@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>Pocket Opponent Tracker Bridge</title>
+</head>
+<body>
+  <script src="engine.js"></script>
+  <script src="trainers.js"></script>
+  <script src="play.js"></script>
+  <script src="cards.js"></script>
+  <script src="live.js"></script>
+  <script>
+    (async function () {
+      try {
+        const [cards, texts, gegner, decks] = await Promise.all([
+          fetch('cards.json').then(r => r.json()),
+          fetch('texts.json').then(r => r.json()),
+          fetch('gegner.json').then(r => r.json()),
+          fetch('decks.json').then(r => r.json()),
+        ]);
+        PLive.init({
+          engine: window.PocketEngine || null,
+          cards,
+          texts,
+          weights: null,
+          gegner,
+          decks,
+        });
+        window.BridgeReady = true;
+        if (window.AndroidBridge && window.AndroidBridge.onReady) {
+          window.AndroidBridge.onReady('ok');
+        }
+      } catch (err) {
+        window.BridgeError = String(err && err.stack ? err.stack : err);
+        if (window.AndroidBridge && window.AndroidBridge.onReady) {
+          window.AndroidBridge.onReady('error:' + window.BridgeError);
+        }
+      }
+    })();
+
+    window.Bridge = {
+      analyzeOpponent: function (playedJson, oppEnergy) {
+        const played = playedJson ? JSON.parse(playedJson) : [];
+        const energy = typeof oppEnergy === 'number' ? oppEnergy : -1;
+        return JSON.stringify(PLive.analyzeOpponent(played, energy));
+      },
+      matchCards: function (reqJson) {
+        const req = JSON.parse(reqJson || '{}');
+        const matches = PLive.extractCardsFromOcrLines(req.lines || [], {
+          filter: req.filter || 'all',
+          hp: req.hp || 0,
+          preferMeta: !!req.preferMeta,
+          minScore: req.minScore,
+          max: req.max || 12,
+        });
+        return JSON.stringify({ matches });
+      },
+      searchCards: function (query) {
+        return JSON.stringify(PLive.searchGegnerCards(query || '', 20));
+      },
+    };
+  </script>
+</body>
+</html>

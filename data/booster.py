@@ -2,6 +2,7 @@
 python3 -I data/booster.py <cards.json von flibustier/pokemon-tcg-pocket-database>
 Fünfter Eintrag je Set: [[deutsche Boosternamen], Ziffernfolge]; die Ziffer an Stelle n gehört zur Kartennummer n+1 und sagt als Bitmuster, in welchen Boostern sie steckt (1 = erster, 2 = zweiter, 4 = dritter)."""
 import json
+import os
 import sys
 from collections import defaultdict
 
@@ -18,8 +19,13 @@ for s in sets:
     if len(namen) < 2 or s[0].startswith('PROMO'):
         continue
     unbekannt = [p for p in namen if p not in NAME]
-    assert not unbekannt and len(namen) < 4, (s[0], unbekannt)
+    if unbekannt:
+        if os.environ.get('ALLOW_UNKNOWN') == '1':
+            print('UNBEKANNTE_BOOSTER:', s[0], ', '.join(unbekannt))
+        else:
+            assert not unbekannt, (s[0], unbekannt)
+    assert len(namen) < 4, (s[0], namen)
     k = P[s[0]]
-    s.append([[NAME[p] for p in namen], ''.join(str(sum(1 << i for i, p in enumerate(namen) if p in k.get(n, []))) for n in range(1, max(k) + 1))])
+    s.append([[NAME.get(p, p) for p in namen], ''.join(str(sum(1 << i for i, p in enumerate(namen) if p in k.get(n, []))) for n in range(1, max(k) + 1))])
     print(s[0], s[4][0], len(s[4][1]), 'Karten')
 open(W + 'app/sets.json', 'w').write('[\n' + ',\n'.join(json.dumps(s, ensure_ascii=False, separators=(',', ':')) for s in sets) + '\n]\n')

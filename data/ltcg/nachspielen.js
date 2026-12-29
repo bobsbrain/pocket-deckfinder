@@ -3,7 +3,8 @@
    node nachspielen.js los <Dateien…>      spielen (W = Prozesse, MAX = höchstens so viele Partien je Gegner, SEED)
    Partien je neuem Gegner = Schnitt der anderen Gegner dieser Liste. KI nach Dateiname: …_b.json ist v5b, alles andere v5d. */
 const fs = require('fs'), os = require('os'), path = require('path'), { spawnSync } = require('child_process'); process.chdir(__dirname);
-const [, , was, ...dateien] = process.argv, MAX = +(process.env.MAX || 96), F = JSON.parse(fs.readFileSync('feld_c2.json')), KI = { d: ['v5d.json', '{"beam":14,"depth":10,"smp":2,"maxN":1000,"ds":4,"ef":7,"nch":1,"mz":3}'], b: ['v5b.json', '{"beam":8,"depth":10,"smp":2,"maxN":500,"ds":4,"ef":7,"nch":1,"mz":3}'] };
+const { FILES } = require('./set_cfg.js');
+const [, , was, ...dateien] = process.argv, MAX = +(process.env.MAX || 96), F = JSON.parse(fs.readFileSync(FILES.feld)), KI = { d: ['v5d.json', '{"beam":14,"depth":10,"smp":2,"maxN":1000,"ds":4,"ef":7,"nch":1,"mz":3}'], b: ['v5b.json', '{"beam":8,"depth":10,"smp":2,"maxN":500,"ds":4,"ef":7,"nch":1,"mz":3}'] };
 if (!['zahl', 'los'].includes(was) || !dateien.length) { console.log('node nachspielen.js zahl|los <Dateien…>'); process.exit(1); }
 const STUFEN = [8, 16, 24, 32, 48, 64, 80, 96, 128, 180], J = new Map(); let summe = 0; const Z = {};
 for (const f of dateien) {

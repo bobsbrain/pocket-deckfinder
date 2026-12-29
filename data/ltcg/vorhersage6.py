@@ -3,6 +3,7 @@
 import os; WURZEL=os.path.abspath(__file__).rsplit('/',3)[0]+'/'
 import json,math,random
 from lw2 import Listenwert
+from set_cfg import SET as CUR_SET, FILES
 sg=lambda x:1/(1+math.exp(-x)); lg=lambda p:math.log(p/(1-p))
 # Kartenwerte, die nur mit der eigenen Energie verdient wurden: Zeraora kann ohne Elektro-Energie nie angreifen, Entei ex ohne Feuer nur Karten ziehen -> (Energietyp, Anteil in anderen Decks)
 FREMD={'Zeraora':(3,0.0),'Entei ex':(1,0.3)}
@@ -11,10 +12,10 @@ SYN=[('Suicune ex','Baxcalibur',-0.042)]
 def syn(namen): return sum(v for a,b,v in SYN if a in namen and b not in namen)
 def fremd_abzug(w,namen,ez): return sum(w.get(n,0.0)*(1-FREMD[n][1]) for n in namen if n in FREMD and FREMD[n][0] not in ez and w.get(n,0.0)>0)
 class Vorhersage6:
-    def __init__(s,eich='eichung6.json',feld='feld_c2.json',szen='szen.json',off='c2_off.json',st='C2'):
+    def __init__(s,eich='eichung6.json',feld=FILES['feld'],szen='szen.json',off=FILES['off'],st=CUR_SET):
         s.E=json.load(open(eich)); s.F=json.load(open(feld)); s.Z=json.load(open(szen)); s.aM=s.E['aM'][0]; s.aN=s.E.get('aN',s.aM); s.cN=s.E.get('cN',0.0); # aN, cN: Steigung und Versatz für Decks außerhalb der Eichung (seltenfit.py)
         s.aD=s.E['aD'][0]; s.own=s.E['own']; s.sA={k:v[0] for k,v in s.E['simA'].items()}; s.tau=max(0.04,s.E['tau']); s.st=st
-        K=json.load(open('s8/C2_kn.json')); s.ix={k['k']:i for i,k in enumerate(K)}; s.R={tuple(map(int,k.split(','))):v for k,v in json.load(open(off)).items()}; s.C={c['q']:c for c in json.load(open(WURZEL+'app/cards.json'))}; s.t2=0.17; s.LW=Listenwert()
+        K=json.load(open(FILES['s8_kn'] if st==CUR_SET else f's8/{st}_kn.json')); s.ix={k['k']:i for i,k in enumerate(K)}; s.R={tuple(map(int,k.split(','))):v for k,v in json.load(open(off)).items()}; s.C={c['q']:c for c in json.load(open(WURZEL+'app/cards.json'))}; s.t2=0.17; s.LW=Listenwert()
     def unsicher(s,k):
         "Streuung (Logit) der eigenen Stärke im aktuellen Set, bevor dessen Partien zählen: Rest je Set + Unsicherheit des Archetyp-Effekts aus den anderen Sets"
         if not hasattr(s,'ngs'): s.ngs=s.E.get('ngs',{})

@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF0F172A">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pocket Gegner-Tracker"
+            android:textColor="#FFFFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Erkennt automatisch das Gegner-Deck, zählt gespielte Karten (Feld, Ablage, Trainer, Stadion) und zeigt, was der Gegner noch spielen kann."
+            android:textColor="#FFCBD5E1"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvOverlayStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Overlay-Berechtigung prüfen..."
+            android:textColor="#FFFDE047"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnGrantOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Overlay-Berechtigung erteilen"
+            android:backgroundTint="#FF0284C7"
+            android:textColor="#FFFFFFFF" />
+
+        <Button
+            android:id="@+id/btnStartOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Tracker-Overlay starten"
+            android:backgroundTint="#FF16A34A"
+            android:textColor="#FFFFFFFF" />
+
+        <Button
+            android:id="@+id/btnStopOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Overlay stoppen"
+            android:backgroundTint="#FF475569"
+            android:textColor="#FFFFFFFF" />
+
+        <!-- Over-the-Air Meta-Daten -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical"
+            android:background="#FF1E293B"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/tvMetaStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Meta-Stand wird geladen..."
+                android:textColor="#FFCBD5E1"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnUpdateMeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Meta-Daten aktualisieren"
+                android:backgroundTint="#FF0284C7"
+                android:textColor="#FFFFFFFF" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="18dp"
+            android:background="#FF334155" />
+
+        <Button
+            android:id="@+id/btnTestScreenshot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Kampf-Screenshot testen"
+            android:backgroundTint="#FF2563EB"
+            android:textColor="#FFFFFFFF" />
+
+        <TextView
+            android:id="@+id/tvTestResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Wähle einen Screenshot aus einem Kampf, um Deck-Erkennung und Restkarten-Analyse direkt zu testen."
+            android:textColor="#FFCBD5E1"
+            android:textSize="12sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="18dp"
+            android:background="#FF334155" />
+
+        <TextView
+            android:id="@+id/tvStatsTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Gegner-Deck-Statistik (0 Partien)"
+            android:textColor="#FFFFFFFF"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/btnFilterAll"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="10dp"
+                android:text="Alle"
+                android:textSize="11sp"
+                android:textColor="#FFFFFFFF"
+                android:backgroundTint="#FF2563EB" />
+
+            <Button
+                android:id="@+id/btnFilter7d"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginStart="4dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="10dp"
+                android:text="7 Tage"
+                android:textSize="11sp"
+                android:textColor="#FFFFFFFF"
+                android:backgroundTint="#FF334155" />
+
+            <Button
+                android:id="@+id/btnFilterToday"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginStart="4dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="10dp"
+                android:text="Heute"
+                android:textSize="11sp"
+                android:textColor="#FFFFFFFF"
+                android:backgroundTint="#FF334155" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/btnExportCsv"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="10dp"
+                android:text="Export"
+                android:textSize="11sp"
+                android:textColor="#FFFFFFFF"
+                android:backgroundTint="#FF0284C7" />
+
+            <Button
+                android:id="@+id/btnClearHistory"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginStart="4dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="10dp"
+                android:text="Löschen"
+                android:textSize="11sp"
+                android:textColor="#FFFFFFFF"
+                android:backgroundTint="#FF475569" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/containerDeckStats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="vertical" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Letzte Partien"
+            android:textColor="#FF93C5FD"
+            android:textStyle="bold"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/containerMatchHistory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical" />
+    </LinearLayout>
+</ScrollView>

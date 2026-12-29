@@ -1,0 +1,25 @@
+{
+  "current": "C2",
+  "release_date": "2026-12-16",
+  "sets": [
+    {"code": "C2", "start": "2026-12-16"},
+    {"code": "C1", "start": "2026-10-29"},
+    {"code": "B4b", "start": "2026-09-30"},
+    {"code": "B4a", "start": "2026-08-27"},
+    {"code": "B4", "start": "2026-07-30"},
+    {"code": "B3b", "start": "2026-06-30"},
+    {"code": "B3a", "start": "2026-05-28"},
+    {"code": "B3", "start": "2026-04-28"}
+  ],
+  "folge": ["B1", "B1a", "B2", "B2a", "B2b", "B3", "B3a", "B3b", "B4", "B4a", "B4b", "C1", "C2"],
+  "selten_sets": ["C2", "C1", "B4b", "B4a", "B4"],
+  "model_sets": ["C2", "C1", "B4b", "B4a", "B4", "B3b", "B3a", "B3"],
+  "files": {
+    "feld": "feld_c2.json",
+    "listen": "listen_c2.json",
+    "kn": "c2_kn.json",
+    "s8_kn": "s8/C2_kn.json",
+    "off": "c2_off.json",
+    "roh_archiv": "roh/rohdaten_c1_c2.tar.xz"
+  }
+}

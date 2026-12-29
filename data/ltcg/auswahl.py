@@ -1,9 +1,10 @@
 """Auswahl für das Tool: beste Meta-Decks (konstant UND stark) und je Archetyp die empfohlene echte Liste -> auswahl.json"""
 import json,sys,math
-R=json.load(open('rang.json')); B=json.load(open('bestand.json')); F={f['k'] for f in json.load(open('feld_c2.json'))}
+from set_cfg import SET, FILES
+R=json.load(open('rang.json')); B=json.load(open('bestand.json')); F={f['k'] for f in json.load(open(FILES['feld']))}
 best={}; VS=lambda o:o['m'][0]-0.5*0.018*math.sqrt(1-(o.get('ln') or 0)/((o.get('ln') or 0)+0.25/0.018**2))+0.010*min(1,sum(x or 0 for x in (o.get('rec') or [0]))/80)*(1 if (o.get('rec') or [0,0])[0]>=(o.get('rec') or [0,0])[1] else 0.3) # vorsichtiger Wert: wenig gespielte Listen müssen klar besser aussehen
 for o in R:
-    if o['s']!='C2' or not o.get('n'): continue
+    if o['s']!=SET or not o.get('n'): continue
     if (o['pl'] or 0)<2 and (o['n'] or 0)<4: continue
     k=o['k']
     if k not in best or VS(o)>VS(best[k]): best[k]=o

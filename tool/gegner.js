@@ -60,7 +60,8 @@ const WIRKUNG={
 'Ilima':[3,'holt ein beschädigtes farbloses Pokémon auf die Hand zurück'],
 'Professor Turo':[3,'mischt ein Zukunfts-Pokémon ins Deck, bevor du es besiegst'],
 };
-function bauen(D){ const SET='C2', C=J('app/cards.json'), KC=new Map(C.map(c=>[c.q,c])), DE=new Map(C.map(c=>[c.n,c.d||c.n])), TY=new Map(C.filter(c=>!c.u).map(c=>[c.n,c.t])); const T=require('./texte2.js');
+const {SET}=require('../data/ltcg/set_cfg.js');
+function bauen(D){ const C=J('app/cards.json'), KC=new Map(C.map(c=>[c.q,c])), DE=new Map(C.map(c=>[c.n,c.d||c.n])), TY=new Map(C.filter(c=>!c.u).map(c=>[c.n,c.t])); const T=require('./texte2.js');
   const L=J('data/ltcg/alle.json').L.filter(l=>l[0]===SET&&l[1]&&l[3]&&l[3].length===20&&l[3].every(q=>KC.has(q)));
   const zq=new Map(), za=new Map(); for(const l of L) for(const q of l[3]){ const n=KC.get(q).n; zq.set(q,(zq.get(q)||0)+1); za.set(n,(za.get(n)||0)+1); }
   const N=[...za.keys()].sort((a,b)=>za.get(b)-za.get(a)), ix=new Map(N.map((n,i)=>[n,i])), k=N.map(n=>[...zq.keys()].filter(q=>KC.get(q).n===n).sort((a,b)=>zq.get(b)-zq.get(a))[0]);

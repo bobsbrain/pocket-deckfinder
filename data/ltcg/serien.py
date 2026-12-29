@@ -3,9 +3,9 @@ import os; WURZEL=os.path.abspath(__file__).rsplit('/',3)[0]+'/'
 import sys; sys.path.insert(0,WURZEL+'py')
 import json,os,numpy as np
 from collections import defaultdict
-S=sys.argv[1] if len(sys.argv)>1 else 'C2'; MIN=int(sys.argv[2]) if len(sys.argv)>2 else 30
+from set_cfg import SET as CUR_SET, per
+S=sys.argv[1] if len(sys.argv)>1 else CUR_SET; MIN=int(sys.argv[2]) if len(sys.argv)>2 else 30
 D=json.load(open('alle.json')); KEY={(l[11],l[2]):l for l in D['L']}
-per=lambda d:'C2' if d>='2026-12-16' else 'C1' if d>='2026-10-29' else 'alt'
 T={t['id']:t for t in json.load(open('tournaments.json'))}
 A=defaultdict(lambda:dict(n=0,w=0,g=0,runs=[],start=[],best=[]))
 for f in os.listdir('pa'):

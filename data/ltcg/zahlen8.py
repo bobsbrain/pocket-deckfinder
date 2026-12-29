@@ -2,7 +2,8 @@
    python3 zahlen8.py [alle.json] [aus.json]"""
 import json,sys
 from collections import Counter,defaultdict
-EIN=sys.argv[1] if len(sys.argv)>1 else 'alle.json'; AUS=sys.argv[2] if len(sys.argv)>2 else 'zahlen8.json'; SET='C2'
+from set_cfg import SET
+EIN=sys.argv[1] if len(sys.argv)>1 else 'alle.json'; AUS=sys.argv[2] if len(sys.argv)>2 else 'zahlen8.json'
 A=[json.load(open(f)) for f in ('alle_alt.json',EIN)]; L=[l for a in A for l in a['L']]; N=[l for l in L if l[0]==SET]
 sieg=Counter(l[1] for l in N if l[1] and l[6]==1 and l[5]>=16); tag=defaultdict(Counter)
 for l in N: tag[l[4]][l[1] or '?']+=1
