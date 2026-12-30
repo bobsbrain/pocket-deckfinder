@@ -15,8 +15,10 @@ while True:
     L=get(f'{B}?game=POCKET&limit=100&page={s}'); x=[t for t in L if t['id'] not in da]; neu+=x
     if len(x)<len(L) or not L: break # ab hier ist alles bekannt
     s+=1
-print(len(neu),'neue Turniere',flush=True)
-for t in neu:
+# Lücken schließen: bekannte Turniere der beiden jüngsten Sets, deren Rohdaten im Archiv fehlen (älteres Set wie in hol.py erst ab 32 Spielern)
+S2=json.load(open('../set_config.json'))['sets'][:2]; offen=lambda t: t['format'] is None and t['date'][:10]>=S2[1]['start'] and t['players']>=(8 if t['date'][:10]>=S2[0]['start'] else 32) and not all(os.path.exists(f"{o}/{t['id']}.json") for o in ('st','pa')); luecke=[t for t in T if offen(t)]
+print(len(neu),'neue Turniere,',len(luecke),'mit fehlenden Rohdaten',flush=True)
+for t in neu+luecke:
     print(t['date'][:16],t['players'],t['format'] or 'Standard',t['name'][:60],flush=True)
     if t['format'] is not None or t['players']<8: continue
     for k,o in (('standings','st'),('pairings','pa')):
