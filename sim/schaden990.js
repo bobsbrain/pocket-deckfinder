@@ -1,7 +1,9 @@
 /* Wie oft schafft ein Deck einen einzelnen Angriff mit 990 Schaden? LWF=v5b.json node schaden990.js [Partien] [passiv|leicht|turnier]
    Fester Spielplan statt KI: Seedraking (30 je [W]-Energie), Milotic ex lädt sich selbst auf, Aquana (A1a) schiebt alle [W]-Energien nach vorn, „Abgegrenztes Feld“ verdoppelt gegen Pokémon mit [W]-Schwäche. Nötig sind 17 Energien mit, 33 ohne Verdopplung.
    Die Engine zählt nur 15 Energien je Typ und Pokémon. Der Übertrag läuft in das Feld für [L] und wird hier als eine Zahl gelesen (W()), deshalb darf dieses Deck keine [L]-Energie haben und die Aktionen von Aquana und der Angriff laufen über eigene Zeilen.
-   Ergebnis am 30. Dezember 2026: Gegner greift nicht an 96 % (Feuer, um Zug 17) und 85 % (andere, um Zug 26); leichte Feuerdecks mit schwacher KI 60 bis 68 %; leichtes Pflanzendeck 19 %; Turnierdecks 0 bis 2 %. */
+   Ergebnis am 30. Dezember 2026: Gegner greift nicht an 96 % (Feuer, um Zug 17) und 85 % (andere, um Zug 26); leichte Feuerdecks mit schwacher KI 60 bis 68 %; leichtes Pflanzendeck 19 %; Turnierdecks 0 bis 2 %.
+   Das Skript kennt die Zugzeit im Spiel nicht: Aquana verschiebt je Tippen nur eine Energie, 17 auf einmal schafft man kaum (Rückmeldung des Nutzers). Ab 12 Energien Seedraking nach vorn und höchstens 8 Verschiebungen je Zug: 33 bis 41 % gegen leichte Feuerdecks.
+   Ohne Verschieben, nur gegen Gegner, die nicht angreifen: Seedraking mit 2 Espinodon (legt direkt an das aktive Pokémon an) 99 % gegen Feuer um Zug 20, gegen leichte Feuerdecks 12 %; Miraidon ex mit Magneton und Pamomamo (holt beim Ausspielen alle Energien auf einmal, 24 nötig, Gegner mit [L]-Schwäche) 92 % gegen Wasser um Zug 18, gegen leichte Wasserdecks 7 bis 21 %. */
 const {E}=require('./lib.js'); const A=E.A, C=E.CARDS; const fs=require('fs');
 const [,,N0,MODE]=process.argv; const N=+(N0||500); const W=m=>m?(m.e>>>8)&255:0, sub=(m,n)=>{ m.e=(m.e-256*n)|0; }, addW=(m,n)=>{ m.e=(m.e+256*n)|0; };
 const ix=q=>E.BYQ.get(q).i; const mk=(q,ez)=>{ const c=q.map(ix); return {cards:c,ez,list:E.mkList(c)}; };

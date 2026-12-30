@@ -40,6 +40,9 @@ Mehr gute Trainer als üblich helfen nicht. Kein Deck belohnt gutes Spiel messba
 
 ## Daten im Tool erneuern
 
+**Alles in einem Lauf:** `tool/update_tournaments.sh` lädt neue Turniere, packt das Archiv neu und führt alle Schritte unten samt Prüfungen aus (`--skip-fetch`, `--fetch-only`, `--build-site <Ordner>`, `W=4`, `FORCE=1`). Der Workflow `update-tournaments.yml` macht das täglich um 04:15 UTC, schreibt nach `main` und erneuert die Seite. Vor eigenen Änderungen also immer erst `git fetch`. Welches Set gerade gilt und wie die Dateien heißen, steht zentral in `data/set_config.json` (gelesen über `data/ltcg/set_cfg.js` und `.py`).
+**Rohdaten immer mit einchecken:** Wer `tournaments.json` ändert, muss auch `roh/rohdaten_c1_c2.tar.xz` neu packen. Sonst gelten Turniere als bekannt, deren Listen fehlen (so am 28. Dezember 2026 mit fünf Turnieren geschehen). `hol_neu.py` schließt solche Lücken jetzt selbst: laufendes Set ab 8 Spielern, das davor ab 32, wie in `hol.py`. Die kleinen älteren Turniere bleiben absichtlich draußen, darunter sind viele mit Sonderregeln.
+
 1. In `data/ltcg`: `python3 hol_neu.py` (neue Turniere laden), `./erneuern.sh` (Eichung, Feld, Rangliste, Wochenprognose), `./bewerten.sh` (neue Decks und Comebacks). Kommt ein Deck neu ins Feld, meldet `feld.js` das: Dann vor `bewerten.sh` erst `./neue_gegner.sh` laufen lassen, es spielt in allen Ergebnisdateien nur die fehlenden Gegner nach (`nachspielen.js`, etwa 100 Partien je Sekunde). Ohne das bricht `bewertung.py` ab und `gem.json` bleibt leer.
 2. Auswahl der neuen Decks steht in `data/ltcg/wahl7.json` (`Kern#Liste`), `endauswahl.py` schreibt daraus `neu2.json` und `tipp_modern.json`. Keine zwei Decks aufnehmen, die sich nur in einem Pokémon unterscheiden und gleich gespielt werden, sonst wird die Liste eintönig. Welche Comebacks erscheinen, steht in `WAHL` in `tool/texte_neu.js`.
 3. Decktexte: `tool/texte2.js` (Meta), `texte_tipp.js` und `tipp_neu.js` (Comebacks und seltene Decks), `texte_neu.js` und `texte_vier.js` (neue Decks), Seite „Wissen“: `info2.js`. Zahlen nicht von Hand eintragen, sondern mit Platzhaltern, die `build_v2.js` füllt: `{S:Hoopa ex+Mega Absol ex}` (Turniersiege eines Paars), `{t.n}` und `{t.sp}` (Listen und Leute eines Comebacks), `{NK}` und `{P}` (geprüfte Kombinationen, Partien je neues Deck). Welche Energien wie weit kamen, rechnet `build_v2.js` selbst aus (`typ` in `meta.json`). Gesamtzahlen und Anteile für „Wissen“ kommen aus `zahlen8.py`.
@@ -100,6 +103,14 @@ Erlaubte Trainerkarten: Offiziell heißt es nur „bestimmte Trainerkarten“. D
 Ergebnis für Entei ex mit Glurak (28. Dezember 2026): Von 43 Karten verbessert nur Schutz statt Regenbogenhöhle die Liste, und das hängt vom Gegner ab. Schutz ist stark gegen Suicune mit Turtok, im Spiegel und gegen Hoopa, schwach gegen Mega Altaria (wirkt nur auf Basis-Pokémon). Die Höhle ist stark gegen Mega Diancie und Mega Altaria, im Spiegel nutzt sie auch dem Gegner. Echte Partien reichen nicht, um das zu bestätigen. Der Simulator sagt echte Unterschiede zwischen Listen dieses Decks nur schwach voraus (Steigung 0,1 bis 0,3).
 
 Sonderbonbon: Die KI setzte es immer sofort ein (`EVOFIX` 2), auch wenn Glutexo beim Entwickeln eine Energie brächte. Schalter 32 (`evoWahl` in `app/play.js`, also `ef` 39 statt 7) überlässt das der Suche. Er ist getestet, aber noch nicht Standard. Kein Deck im Tool oder im Feld ist betroffen, nur Listen mit Sonderbonbon und Glutexo, Phlegleon oder Amphizel.
+
+### Seite „Analyse“ gegen echte Turniere prüfen
+
+`tool/build_analyse.js` schreibt `app/analyse.json` aus Simulatorläufen, die nur auf dem Rechner des Nutzers liegen (hier nicht ausführbar). `wr` ist dort der rohe Simulatorwert und keine Prognose. `data/ltcg/analyse_echt.py` spielt jede Liste mit beiden KIs gegen das heutige Feld, rechnet die geeichte Turnierquote `tw` aus und zählt echte Turnierlisten mit genau denselben Pokémon (`real`, bereinigt `rw`). Läuft im Turnier-Update mit; `--nur` wertet ohne neue Partien aus. Nach einem neuen Lauf von `build_analyse.js` muss es noch einmal laufen, sonst zeigt die Seite nur Simulatorwerte. Die fünf Event-Decks bekommen keine Turnierquote, weil sie zum Limitierten Kampf gehören.
+
+### 990 Schaden in einem Angriff
+
+`sim/schaden990.js`: Deck um Seedraking für die Statistik, nicht zum Gewinnen. Ergebnis und Erklärung stehen im Kopf der Datei.
 
 ### Welches Deck ist das beste? (Stand 28. Dezember 2026)
 

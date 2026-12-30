@@ -2,7 +2,7 @@
 # Automatischer Durchlauf für neue Turnierdaten:
 #   1. Rohdaten entpacken, hol_neu.py ausführen, Archiv aktualisieren
 #   2. erneuern.sh (+ ggf. neue_gegner.sh und erneuern.sh), bewerten.sh
-#   3. build_v2.js, start.js, wirkung.js, build_v2.js
+#   3. analyse_echt.py (Decks der Seite #analyse gegen das heutige Feld), build_v2.js, start.js, wirkung.js, build_v2.js
 #   4. werte_check.py, textpruef.py, kurztest.sh (+ optional seite_bauen.js & uiseite.js)
 #
 # Optionen:
@@ -86,6 +86,9 @@ fi
 
 echo "Starte bewerten.sh..."
 ./bewerten.sh
+
+echo "Prüfe die Decks der Analyse-Seite gegen das echte Turnierfeld..."
+python3 analyse_echt.py
 
 cd "$TOOL"
 FALLBACK_OUT="$FALLBACK_OUT" node build_v2.js

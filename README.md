@@ -9,6 +9,7 @@ Findet starke Decks für Pokémon-Sammelkartenspiel-Pocket und erzeugt auf Knopf
 - **Decks und neue Decks:** Meta-Decks aus aktuellen Turnieren, vergessene Decks und eigene Kombinationen, die noch niemand oder kaum jemand gespielt hat. Zu jedem gibt es die erwartete Siegquote, Spieltipps, das beste Startpokémon und den QR-Code.
 - **Meta:** Rangliste für lange Siegesserien, für Beständigkeit, für Turniere und für den schnellsten Aufstieg in den Meisterball, eine Prognose für die nächste Woche, eine eigene Gegnermischung und ein Spieltagebuch.
 - **Gegner erkennen:** Gesehene Pokémon antippen und erfahren, welches Deck der Gegner wahrscheinlich spielt und welche Karten noch kommen.
+- **Analyse:** Fünf starke Kerne aus dem Simulator mit je drei Alternativen, dazu die erwartete Quote in echten Turnieren.
 - **Finden:** Sucht im Browser nach neuen Listen, zum Beispiel rund um ein bestimmtes Pokémon.
 - **Bauen:** Deck aus einem QR-Bild oder Code einlesen, testen, verbessern, fehlende Karten ersetzen und als Bild oder Link teilen.
 - **Selbst spielen:** Partien gegen die KI mit Tipp und Siegchance. Danach zeigt eine Auswertung, welche Züge am meisten gekostet haben.
@@ -62,6 +63,8 @@ Alle aus dem jeweils genannten Ordner starten.
 Python braucht die Pakete aus `requirements.txt`. Der Simulator nutzt mit der Umgebungsvariable `W=4` vier Prozessorkerne.
 
 ## Neue Turniere einlesen
+
+Das läuft täglich von selbst (`.github/workflows/update-tournaments.yml`). Von Hand macht `tool/update_tournaments.sh` alle Schritte in einem Lauf. Einzeln gehen sie so:
 
 1. In `data/ltcg` einmal das Archiv `roh/rohdaten_c1_c2.tar.xz` entpacken (`tar -xJf roh/rohdaten_c1_c2.tar.xz`).
 2. `python3 hol_neu.py` lädt alle Turniere nach, die noch fehlen. Es hält die Grenze von 50 Abfragen in 5 Minuten selbst ein.
