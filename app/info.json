@@ -59,7 +59,7 @@
   "t": "Punkte Siegquote gegenüber der üblichen Liste desselben Decks, aus 42.600 Turnierlisten seit Ende April. Das Können der Spieler ist herausgerechnet. Jeder Wert kann um etwa einen Punkt danebenliegen. Bei allen übrigen Karten ist kein klarer Unterschied messbar."
  },
  "bau": {
-  "n": 3586,
+  "n": 3633,
   "mon": 7.4,
   "bas": 4.8,
   "sup": 6.3,
@@ -73,7 +73,7 @@
   ],
   [
    10000030,
-   0.964,
+   0.963,
    1.89
   ],
   [
@@ -88,12 +88,12 @@
   ],
   [
    10000320,
-   0.612,
+   0.613,
    1.07
   ],
   [
    10000480,
-   0.412,
+   0.413,
    1.88
   ],
   [
@@ -103,7 +103,7 @@
   ],
   [
    10001060,
-   0.272,
+   0.268,
    1.29
   ],
   [
@@ -113,27 +113,27 @@
   ],
   [
    10000430,
-   0.235,
+   0.234,
    1.02
   ],
   [
    10001730,
-   0.197,
+   0.196,
    1.57
   ],
   [
    10001280,
-   0.177,
+   0.178,
    1.01
   ],
   [
    10001590,
-   0.164,
+   0.163,
    1.25
   ],
   [
    10001830,
-   0.149,
+   0.148,
    1.65
   ],
   [
@@ -144,11 +144,11 @@
   [
    10000020,
    0.141,
-   1.15
+   1.16
   ],
   [
    10000910,
-   0.135,
+   0.133,
    1.91
   ],
   [
@@ -158,13 +158,13 @@
   ],
   [
    10001160,
-   0.124,
+   0.123,
    1.89
   ],
   [
    10001030,
    0.112,
-   1.11
+   1.12
   ],
   [
    10000370,
@@ -172,18 +172,18 @@
    1
   ],
   [
+   10001810,
+   0.109,
+   1.96
+  ],
+  [
    10000610,
    0.108,
    1.01
   ],
   [
-   10001810,
-   0.107,
-   1.96
-  ],
-  [
    10001410,
-   0.103,
+   0.102,
    1.01
   ],
   [
@@ -198,23 +198,28 @@
   ],
   [
    10000710,
-   0.086,
+   0.087,
    1.64
   ],
   [
    10001580,
-   0.079,
-   1.1
+   0.081,
+   1.09
   ],
   [
    10001350,
-   0.065,
+   0.066,
    1.02
   ],
   [
    10001140,
-   0.056,
+   0.057,
    1
+  ],
+  [
+   10000530,
+   0.056,
+   1.01
   ],
   [
    10001000,
@@ -222,13 +227,8 @@
    1.03
   ],
   [
-   10000530,
-   0.055,
-   1.01
-  ],
-  [
    10001300,
-   0.044,
+   0.045,
    1.01
   ],
   [
@@ -252,22 +252,22 @@
    1.01
   ],
   [
-   10001570,
-   0.025,
-   1.07
+   10001340,
+   0.026,
+   1.76
   ],
   [
-   10001340,
-   0.025,
-   1.75
+   10001570,
+   0.026,
+   1.06
   ],
   [
    10001470,
    0.025,
-   1.75
+   1.76
   ]
  ],
- "nl": 162462,
+ "nl": 162509,
  "plan": [
   "Kern festlegen: ein Angreifer, der für ein oder zwei Energie Druck macht, und ein Partner, der ihm Energie, Heilung oder Reichweite gibt.",
   "Der beste Partner braucht die Energie des Zugs nicht. Quajutsu, Magnezone, Trikephalo, Giratina und Espinodon tauchen deshalb seit vielen Sets immer wieder neben neuen Angreifern auf.",
@@ -295,15 +295,15 @@
   },
   {
    "h": "Blick auf die nächste Woche",
-   "t": "Decks mit guter Bilanz werden nachgebaut. Zulegen dürften Trikephalo mit Mega Absol (von 7,1 auf 8,0 % des Metas), Entei mit Glurak (von 4,9 auf 5,6 %) und Mega Mewtu X mit Mega Diancie (von 6,5 auf 6,8 %). Seltener werden Miraidon mit Magnezone, Rameidon mit Tauboss und Pikachu mit Pamomamo."
+   "t": "Decks mit guter Bilanz werden nachgebaut. Zulegen dürften Trikephalo mit Mega Absol (von 7,2 auf 8,1 % des Metas), Entei mit Glurak (von 4,5 auf 5,2 %) und Mega Mewtu X mit Mega Diancie (von 6,7 auf 7,0 %). Seltener werden Miraidon mit Magnezone, Rameidon mit Tauboss und Pikachu mit Pamomamo."
   },
   {
    "h": "Welcher Typ das Meta trifft",
-   "t": "Kein Typ dominiert. Gegen Pflanze sind 20 % der Meta-Decks schwach, gegen Kampf 19 %, gegen Wasser 17 % und gegen Metall 17 %. Feuer und Psycho treffen mit je rund 3 % am seltensten auf eine Schwäche."
+   "t": "Kein Typ dominiert. Gegen Pflanze sind 20 % der Meta-Decks schwach, gegen Kampf 19 %, gegen Metall 17 % und gegen Wasser 16 %. Feuer und Psycho treffen mit je rund 3 % am seltensten auf eine Schwäche."
   },
   {
    "h": "Viel gespielt, wenig Ertrag",
-   "t": "Suicune ex mit Turtok (44,2 %), Rameidon mit Tauboss (39,6 %) und Lugia ex mit Plinfa ex (36,6 %) verlieren deutlich öfter, als sie gewinnen."
+   "t": "Suicune ex mit Turtok (44,1 %), Rameidon mit Tauboss (39,4 %) und Lugia ex mit Plinfa ex (36,4 %) verlieren deutlich öfter, als sie gewinnen."
   },
   {
    "h": "Siegesserien in echt",
@@ -319,7 +319,7 @@
   },
   {
    "h": "Bleib bei deinem Deck",
-   "t": "Wer ein Deck schon auf acht oder mehr Turnieren gespielt hat, gewinnt damit rund 2 Punkte öfter als gleich starke Spieler, die es zum ersten Mal spielen. Das ist so viel wie der Abstand zwischen Platz 1 und Platz 10 der Rangliste. Zum Teil liegt es daran, dass man bei dem Deck bleibt, das einem liegt."
+   "t": "Wer ein Deck schon auf acht oder mehr Turnieren gespielt hat, gewinnt damit rund 2 Punkte öfter als gleich starke Spieler, die es zum ersten Mal spielen. Das ist so viel wie der Abstand zwischen Platz 1 und Platz 11 der Rangliste. Zum Teil liegt es daran, dass man bei dem Deck bleibt, das einem liegt."
   },
   {
    "h": "S1GuN",
@@ -335,15 +335,15 @@
  "sim": [
   "Eigener Regelsimulator mit allen 2.573 Karten: Energiezone, Entwicklung, Schwäche +20, Zustände, Punkte, drei Bankplätze, Unentschieden nach Zug 30.",
   "Die KI plant jeden Zug als Ganzes. Sie vergleicht bis zu 1.000 Zugfolgen und rechnet Münzwürfe genau aus. Wie gut eine Stellung ist, sagt ihr ein neuronales Netz, das aus 377.549 eigenen Partien mit Decks aus acht Sets gelernt hat. Bei gleichen Decks schlägt sie die vorige Fassung dieser Seite in 61 % der Partien.",
-  "Gegner sind die 30 häufigsten Decks aus 3.586 vollständigen Turnierlisten seit dem 16. Dezember. Sie machen 72 % des Metas aus, neuere Listen zählen stärker.",
-  "Geeicht habe ich den Simulator an 131.764 echten Turnierpartien aus acht Sets. Dabei ist herausgerechnet, wie gut die Spieler sind und ob ihrer Liste übliche Karten fehlten.",
-  "Gegenprobe mit 491 seltenen Turnierdecks, die nicht in die Eichung eingingen: Bei der schwächsten Gruppe hatte der Simulator 35,0 % Siege vorhergesagt, echt waren es 34,2 %. Bei der stärksten waren es 50,1 % und 50,3 %. Grundlage sind 12.921 echte Partien.",
-  "Bei dieser Gegenprobe gewannen seltene Decks mit Mega Altaria ex oder Mega Zobiris ex weniger als vorhergesagt, solche mit Giratina ex oder Milotic ex mehr. Das rechne ich bei neuen Decks jetzt mit ein, aber nur zu einem kleinen Teil: Je Pokémon sind es bisher erst 358 bis 495 Partien.",
+  "Gegner sind die 30 häufigsten Decks aus 3.633 vollständigen Turnierlisten seit dem 16. Dezember. Sie machen 72 % des Metas aus, neuere Listen zählen stärker.",
+  "Geeicht habe ich den Simulator an 131.810 echten Turnierpartien aus acht Sets. Dabei ist herausgerechnet, wie gut die Spieler sind und ob ihrer Liste übliche Karten fehlten.",
+  "Gegenprobe mit 491 seltenen Turnierdecks, die nicht in die Eichung eingingen: Bei der schwächsten Gruppe hatte der Simulator 35,0 % Siege vorhergesagt, echt waren es 34,4 %. Bei der stärksten waren es 50,1 % und 50,1 %. Grundlage sind 12.937 echte Partien.",
+  "Bei dieser Gegenprobe gewannen seltene Decks mit Mega Altaria ex oder Mega Zobiris ex weniger als vorhergesagt, solche mit Giratina ex oder Milotic ex mehr. Das rechne ich bei neuen Decks jetzt mit ein, aber nur zu einem kleinen Teil: Je Pokémon sind es bisher erst 363 bis 506 Partien.",
   "Probe nach vorn: Für 46 Stichtage seit Mai 2026 habe ich die Eichung nur mit den Partien bis dahin wiederholt und damit die nächsten vier Tage vorhergesagt, zusammen 98.257 Partien. Bei Decks mit mindestens 100 Partien lag die Vorhersage im Schnitt 2,8 Punkte neben der echten Siegquote. Allein durch Zufall wären 2,2 Punkte zu erwarten. Der eigentliche Fehler liegt damit bei rund 2 Punkten je Deck. Einzelne Tage können schlechter passen: Vom 24. bis 28. Dezember waren es 3,5 Punkte bei 2,4 durch Zufall.",
   "Suche nach neuen Decks: rund 114.000 Kombinationen aus bewährten Bausteinen, den stärksten Pokémon und allen neuen Karten, in vier Runden ausgesiebt. Die besten hat ein Optimierer Karte für Karte verfeinert. Danach spielten zwei verschiedene KIs mit frischen Zufallszahlen je Deck 5.800 bis 13.400 Partien.",
   "Prognose für nächste Woche: Wer über 50 % gewinnt, wird öfter nachgebaut. In acht Sets wuchs der Anteil eines Decks je Punkt über 50 % um etwa 5 % pro Woche. Früheres Wachstum sagt dagegen nichts voraus.",
   "Die Siegchance beim Zusehen und Selbstspielen stimmt mit dem Ausgang überein. In 17.302 geprüften Zügen gewann, wer laut Anzeige bei 20 bis 30 % stand, in 25 % der Fälle, und bei 70 bis 80 % in 74 %.",
-  "Womit anfangen: 146.900 Starthände habe ich mit jedem Basis-Pokémon darin als erstem aktivem Pokémon durchgespielt, zusammen 319.400 Partien. Verglichen wird immer dieselbe Hand. So zählt nur die Wahl des Startpokémons und nicht, wie gut die Hand sonst war.",
+  "Womit anfangen: 149.100 Starthände habe ich mit jedem Basis-Pokémon darin als erstem aktivem Pokémon durchgespielt, zusammen 324.000 Partien. Verglichen wird immer dieselbe Hand. So zählt nur die Wahl des Startpokémons und nicht, wie gut die Hand sonst war.",
   "Partie auswerten: Nach dem Selbstspielen rechnet die KI nach, welche Züge am meisten gekostet haben. Zur Probe habe ich 112 schwache Züge aus 56 Partien nachgespielt, die unbekannten Karten des Gegners jedes Mal neu verteilt. Gemeldet waren im Schnitt 14,2 Punkte Verlust, beim Nachspielen kamen 13,7 heraus.",
   "Turnier: sieben Runden mit 128 Leuten, in denen Spieler mit gleich vielen Niederlagen aufeinandertreffen, danach die Top 8 im K.-o.-System. So bleiben von Runde zu Runde stärkere Decks und bessere Spieler übrig. Geprüft an 71 echten Turnieren mit 6.837 Teilnahmen: Wo die Rechnung 7 % ansagte, kamen 7,5 % in die Endrunde, bei 30 % waren es 30,2 % und bei 50 % 51,5 %.",
   "Siegesserien: Jeder Gegner wird zufällig aus der Mischung gezogen. Aus der mittleren Siegquote folgt dann direkt, wie oft lange Serien vorkommen."
@@ -359,7 +359,7 @@
   [
    "Limitless: Turnierdaten über die offene Schnittstelle",
    "https://play.limitlesstcg.com/api/tournaments?game=POCKET&limit=50",
-   "74.551 Listen und 198.958 Partien aus 620 Turnieren seit Ende April, Stand 30. Dezember 2026. Was schon einmal gespielt wurde, habe ich zusätzlich an 92.940 älteren Listen ab Oktober 2025 geprüft"
+   "74.709 Listen und 199.401 Partien aus 623 Turnieren seit Ende April, Stand 31. Dezember 2026. Was schon einmal gespielt wurde, habe ich zusätzlich an 92.940 älteren Listen ab Oktober 2025 geprüft"
   ],
   [
    "Limitless: Pocket-Decks",

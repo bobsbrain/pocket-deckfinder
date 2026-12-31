@@ -8,7 +8,7 @@ const TAUSCH={
 ,
 'Kern: Lugia ex + Milotic ex + Suicune ex':[['Milotic ex nimmt sich','Milotic ex nimmt sich jeden Zug eine zusätzliche Wasser-Energie. Mit drei davon macht es 80 Schaden und schläfert den Gegner ein.'],['Elima nimmt','Die Heilende Küste heilt am Ende deines Zuges jedes deiner Pokémon mit Wasser-Energie um 20.']]
 };
-const NOV={'Kern: Lugia ex + Milotic ex + Suicune ex':'Ganz frisch: Seit Heiligabend spielten es zwei Leute auf vier Turnieren, mit 19 Siegen, 10 Niederlagen und einem Unentschieden. jhove gewann damit am 25. Dezember ein Turnier mit 44 Teilnehmern.'};
+const NOV={'Kern: Lugia ex + Milotic ex + Suicune ex':'Seit Heiligabend spielten diese Pokémon zehn Leute in 15 Turnierlisten. jhove gewann damit am 25. Dezember ein Turnier mit 44 Teilnehmern. Vom 29. bis 31. Dezember lief es schlechter: 9 Siege, 20 Niederlagen.'};
 const neuer=k=>{ const t=NOV[k]?Object.assign({},T[k],{nov:NOV[k]}):T[k], x=TAUSCH[k]; if(!x) return t; return Object.assign({},t,{play:t.play.map(p=>{ const r=x.find(y=>p.startsWith(y[0])); return r?r[1]:p; })}); };
 module.exports={
 meta:'So oft gewinnt jedes Deck gegen die Mischung, die gerade in Turnieren gespielt wird, wenn beide Spieler gleich gut sind. Grundlage sind die echten Turnierpartien seit dem 16. Dezember und mehr als eine halbe Million Partien im Simulator.',

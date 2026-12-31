@@ -1,4 +1,4 @@
-/* Prüft die neue Seite #analyse (5 Kerne x Champion + Top 3 Alternativen = 20 QR-Codes per jsQR),
+/* Prüft die neue Seite #analyse (alle Kerne x Champion + Top 3 Alternativen, alle QR-Codes per jsQR),
    QR-Zoom, Theme-Toggle, Deck-Filter auf #decks sowie 360px/390px/1280px ohne Überstand. */
 const path = require('path');
 const fs = require('fs');
@@ -12,7 +12,7 @@ const ANA = JSON.parse(fs.readFileSync(WURZEL + 'app/analyse.json', 'utf8'));
   const er = [];
   let ok = 0;
 
-  // 1) 390x844 Mobile-Check + alle 20 Analyse-Decks & QR-Codes
+  // 1) 390x844 Mobile-Check + alle Analyse-Decks & QR-Codes
   const c = await b.newContext({ viewport: { width: 390, height: 844 } });
   const p = await c.newPage();
   p.on('pageerror', e => er.push('FEHLER ' + e.message));
@@ -54,7 +54,7 @@ const ANA = JSON.parse(fs.readFileSync(WURZEL + 'app/analyse.json', 'utf8'));
       if (got !== want) throw new Error(`${v.name}: Karten weichen ab`);
       if (z.e.map(x => A.EB[x]).join() !== v.ez.join()) throw new Error(`${v.name}: Energie weicht ab`);
       if (r.over > 0) throw new Error(`${v.name}: Überstand ${r.over}px`);
-      if (!r.hasSta || !r.hasMeta) throw new Error(`${v.name}: Starter-Tabelle oder Meta-Leiste fehlt`);
+      if ((k.starters.length && !r.hasSta) || !r.hasMeta) throw new Error(`${v.name}: Starter-Tabelle oder Meta-Leiste fehlt`);
       if (vi > 0 && !r.hasDiff) throw new Error(`${v.name}: Diff-Balken fehlt bei Alternative`);
       ok++;
     }
@@ -100,7 +100,7 @@ const ANA = JSON.parse(fs.readFileSync(WURZEL + 'app/analyse.json', 'utf8'));
   const dOver = await dp.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   if (dOver > 0) throw new Error(`Desktop Überstand: ${dOver}px`);
 
-  console.log(`${ok} von 20 Analyse-Decks in Ordnung`);
+  console.log(`${ok} von ${ANA.kerne.reduce((s,k)=>s+k.listen.length,0)} Analyse-Decks in Ordnung`);
   console.log(er.join(' | ') || 'ohne Fehler');
   if (er.length) process.exitCode = 1;
   await b.close();
